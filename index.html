@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="nature">
+<html lang="en" data-theme="blueprint">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,7 +14,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/lesson-flow.css">
+  <link rel="stylesheet" href="css/lesson-sections.css">
   <link rel="stylesheet" href="css/progress-pill.css">
   <link rel="stylesheet" href="css/celebration.css">
 
@@ -31,27 +31,28 @@
       <div id="progress-pill" class="progress-pill" aria-live="polite"></div>
       <nav class="nav-tabs">
         <a class="tab active" href="#">Lessons</a>
-        <a class="tab" href="#">About</a>
-        <a class="tab" href="#">GitHub</a>
+        <a class="tab" href="#about">About</a>
       </nav>
     </div>
   </header>
 
   <main class="app">
-    <!-- Lesson title -->
-    <section class="hero">
-      <h1 id="lesson-title">Loading...</h1>
-      <p id="lesson-subtitle" class="subtitle"></p>
-    </section>
+    <!-- Hero (first screen) -->
+    <section id="lesson-hero" class="lesson-hero"></section>
 
-    <!-- Step area: flashcards + line being built -->
-    <div id="step-area"></div>
-
-    <!-- Step navigation: dots, counter, Next/Back -->
-    <div id="nav-area"></div>
+    <!-- Lesson sections (vertical scroll) -->
+    <div id="sections-container" class="lesson-content"></div>
 
     <!-- Final task: code editor + Run + output -->
     <div id="task-area"></div>
+
+    <!-- About placeholder page (shown when URL is #about) -->
+    <section id="about" class="page about-page">
+      <div class="about-card">
+        <h2>About</h2>
+        <p>Coming soon.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="site">

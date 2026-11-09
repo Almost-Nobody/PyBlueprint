@@ -85,7 +85,7 @@
 }
 .line-build .piece.new {
   animation: popIn 0.5s ease-out;
-  box-shadow: 0 0 16px rgba(127, 160, 122, 0.4);
+  box-shadow: 0 0 16px var(--accent-soft);
 }
 @keyframes popIn {
   from { transform: scale(0.4); opacity: 0; }

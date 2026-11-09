@@ -33,6 +33,31 @@
   --font-mono: var(--font-code);
 }
 
+/* ---- Blueprint theme (default) — dark engineer's notebook ---- */
+[data-theme="blueprint"] {
+  --bg: #0A0E14;                  /* near-black with a slight blue tint */
+  --bg-soft: #111826;             /* raised surface: cards, panels */
+  --bg-code: #0D1119;             /* code box background */
+  --text: #E6EDF3;                /* main text */
+  --text-soft: #8B98A9;           /* muted text */
+  --text-on-code: #E6EDF3;        /* text inside code boxes */
+  --accent: #3DFF9A;              /* electric green: main accent, success, highlights */
+  --accent-soft: rgba(61, 255, 154, 0.12); /* green tint for hover/highlight */
+  --accent-warm: #2F6BFF;         /* blueprint blue: annotations, links, grid */
+  --border: rgba(47, 107, 255, 0.25); /* thin blueprint lines */
+  --error: #FF5C7A;               /* error state */
+  --shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+  --shadow-soft: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --radius: 16px;
+  --radius-sm: 10px;
+  --font-heading: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-accent: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-code: "JetBrains Mono", "Fira Code", "Consolas", "Courier New", monospace;
+  --font-sans: var(--font-body);
+  --font-mono: var(--font-code);
+}
+
 /* Future themes are structured exactly like this. */
 [data-theme="terminal"] {
   --bg: #0b1020;

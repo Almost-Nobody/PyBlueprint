@@ -1,0 +1,123 @@
+/* css/lesson-sections.css — hero + vertical lesson sections layout.
+   Hero fills first screen. Sections fade/slide in on scroll.
+   Max width 640px for readability. 25vh gap between sections.
+*/
+
+/* Hero: fills first viewport */
+.lesson-hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4vh 2vw;
+  position: relative;
+}
+.lesson-hero .ep-label {
+  font-family: var(--font-code);
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 1rem;
+}
+.lesson-hero h1 {
+  font-family: var(--font-accent);
+  font-size: clamp(2.5rem, 8vw, 6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 0 0 1rem;
+}
+.lesson-hero .hero-tagline {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  color: var(--text-soft);
+  max-width: 480px;
+  margin: 0 auto 3rem;
+}
+.lesson-hero .scroll-hint {
+  position: absolute;
+  bottom: 4vh;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-code);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-soft);
+  opacity: 1;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.lesson-hero .scroll-hint.faded { opacity: 0; }
+.lesson-hero .scroll-hint svg { width: 24px; height: 24px; animation: bounce 2s ease-in-out infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+
+/* Lesson content area */
+.lesson-content {
+  padding: 0 2vw 10vh;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+/* Section: numbered label, heading, body */
+.lesson-section {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.lesson-section.visible { opacity: 1; transform: translateY(0); }
+.lesson-section + .lesson-section { margin-top: 25vh; }
+
+.section-label {
+  font-family: var(--font-code);
+  font-size: 0.875rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent-warm);
+  margin-bottom: 0.5rem;
+}
+.lesson-section h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  color: var(--text);
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+.section-body {
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--text-soft);
+  max-width: 640px;
+}
+
+/* Code preview line in section 04 */
+.code-preview {
+  display: block;
+  margin-top: 1.5rem;
+  padding: 1rem 1.5rem;
+  background: var(--bg-code);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-code);
+  font-size: clamp(1.75rem, 5vw, 3.5rem);
+  font-weight: 600;
+  color: var(--text-on-code);
+  overflow-x: auto;
+}
+.code-preview .kw { color: var(--accent); }
+.code-preview .punct { color: var(--text-soft); }
+.code-preview .str { color: var(--accent); }
+
+/* Reduced motion: show immediately */
+@media (prefers-reduced-motion: reduce) {
+  .lesson-section { opacity: 1; transform: none; transition: none; }
+  .scroll-hint { display: none; }
+}

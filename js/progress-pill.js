@@ -1,8 +1,7 @@
-/* js/progress-pill.js — small progress pill in the top-right of the header.
-   Shows a percentage (like a phone battery). Hover or tap expands a popover
-   with the details ("Lesson 1: step 3 of 6"). Reaches 100% when the lesson is done.
-   Uses theme CSS variables. Works on phones (tap, not just hover).
-   createProgressPill() returns { update(lessonIndex, stepIdx, total) }.
+/* js/progress-pill.js — progress pill in the header top-right.
+   Shows percentage (max 90% from scroll, 100% only when task solved).
+   Tap/click expands a popover with details. Uses theme variables.
+   createProgressPill() returns { update({sectionsViewed, totalSections, taskDone}) }.
 */
 
 const LESSON_NAMES = ['print()', 'Lists', 'Loops', 'if / else'];
@@ -48,25 +47,29 @@ export function createProgressPill() {
     else if (e.key === 'Escape' && open) { toggle(); }
   });
 
-  // Close on outside click or Escape
   document.addEventListener('click', () => { if (open) toggle(); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && open) toggle();
-  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) toggle(); });
 
-  function update(lessonIndex, stepIdx, total) {
-    const safeTotal = Math.max(1, total);
-    const safeStep = Math.max(0, Math.min(safeTotal, stepIdx));
-    const percent = Math.round((safeStep / safeTotal) * 100);
+  /**
+   * Update the pill.
+   * @param {{sectionsViewed: number, totalSections: number, taskDone: boolean}} opts
+   */
+  function update({ sectionsViewed, totalSections, taskDone }) {
+    const scrollProgress = totalSections > 0 ? sectionsViewed / totalSections : 0;
+    const percent = taskDone ? 100 : Math.round(scrollProgress * 90);
 
-    fill.style.width = percent + '%';
-    pct.textContent = percent + '%';
+    const fill = pill.querySelector('.progress-pill-fill');
+    const pct = pill.querySelector('.progress-pill-pct');
+    const pop = pill.querySelector('.progress-popover');
 
-    const lessonName = LESSON_NAMES[lessonIndex] || ('Lesson ' + (lessonIndex + 1));
-    const detail = safeStep >= safeTotal
+    if (fill) fill.style.width = percent + '%';
+    if (pct) pct.textContent = percent + '%';
+
+    const lessonName = LESSON_NAMES[0] || 'Lesson 1';
+    const detail = taskDone
       ? lessonName + ' — complete'
-      : lessonName + ': step ' + safeStep + ' of ' + safeTotal;
-    pop.textContent = detail;
+      : lessonName + ': ' + sectionsViewed + ' of ' + totalSections + ' sections';
+    if (pop) pop.textContent = detail;
   }
 
   return { update };

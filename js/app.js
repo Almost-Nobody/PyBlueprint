@@ -1,86 +1,90 @@
-/* js/app.js — small starter that wires the step flow together.
-   Loads a lesson, renders its steps, runs the final task, shows celebration.
-   Imports: step-nav, step-renderer, final-task, celebration, progress-pill.
+/* js/app.js — small starter that wires the lesson page together.
+   Loads lesson data, renders hero + sections, initializes scroll animations,
+   progress pill, and final task. Under ~40 lines.
 */
 
 import * as engine from './engine.js';
-import { createStepNav } from './step-nav.js';
-import { renderStep } from './step-renderer.js';
+import * as progress from './progress.js';
+import { initScrollAnimations, getScrollProgress } from './scroll-animator.js';
+import { createProgressPill } from './progress-pill.js';
+import { renderHero, renderSections, getSectionElements } from './lesson-renderer.js';
 import { renderFinalTask } from './final-task.js';
 import { renderCelebration } from './celebration.js';
-import { createProgressPill } from './progress-pill.js';
 import { getAll } from './data/lessons.js';
 
 const ALL = getAll();
-let stepNav = null;     // step-nav instance
-let removeKeys = null;  // keydown handler remover
-let pill = null;        // progress pill helpers
+const LESSON_IDX = 0; // Lesson 1 (Episode 1)
+const lesson = ALL[LESSON_IDX];
+
+let pill = null;
+let sections = [];
+let taskDone = false;
 
 const ui = {
-  stepArea: document.getElementById('step-area'),
-  navArea: document.getElementById('nav-area'),
+  hero: document.getElementById('lesson-hero') || document.querySelector('.lesson-hero'),
+  sectionsContainer: document.getElementById('sections-container'),
   taskArea: document.getElementById('task-area'),
-  title: document.getElementById('lesson-title'),
-  subtitle: document.getElementById('lesson-subtitle'),
+  progressPill: document.getElementById('progress-pill'),
 };
 
 async function init() {
+  // Render hero + sections
+  renderHero(ui.hero || document.querySelector('.lesson-hero'), lesson);
+  renderSections(document.getElementById('sections-container'), lesson.sections);
+
+  // Scroll animations
+  sections = getSectionElements(document);
+  initScrollAnimations(sections);
+
+  // Progress pill
   pill = createProgressPill();
-  stepNav = createStepNav(1); // placeholder; updated per lesson
-  loadLesson(0);
-  // Load Pyodide in the background so the lesson shows instantly.
-  // The final task calls engine.runCode(), which waits for it on demand.
+  updatePill(); // initial paint
+
+  // Final task
+  const taskArea = document.getElementById('task-area');
+  if (taskArea) {
+    renderFinalTask(taskArea, lesson.finalTask, onTaskSolved, LESSON_IDX);
+  }
+
+  // Scroll progress for pill
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // Hide scroll hint when user scrolls
+  const hint = document.querySelector('.scroll-hint');
+  if (hint) window.addEventListener('scroll', () => hint.classList.add('faded'), { once: true });
+
+  // Pyodide in background
   engine.ensurePyodide().catch(() => {});
 }
 
-function loadLesson(idx) {
-  const lesson = ALL[idx];
-  if (!lesson) return;
-  ui.title.textContent = lesson.title || ('Lesson ' + (idx + 1));
-  ui.subtitle.textContent = lesson.subtitle || '';
-  ui.taskArea.innerHTML = '';
-  ui.stepArea.innerHTML = '';
-  ui.navArea.innerHTML = '';
-  renderStepFlow(lesson, 0);
-}
-
-function renderStepFlow(lesson, stepIdx) {
-  const total = lesson.steps.length;
-  stepNav = createStepNav(total + 1); // +1 for the final task screen
-  ui.stepArea.innerHTML = '';
-  ui.navArea.innerHTML = '';
-  ui.taskArea.innerHTML = '';
-
-  if (stepIdx < total) {
-    renderStep(ui.stepArea, lesson.steps[stepIdx], stepIdx, lesson.steps);
-    stepNav.renderNav(ui.navArea, stepIdx, total + 1, (i) => renderStepFlow(lesson, i));
-    pill.update(idxOf(lesson), stepIdx, total + 1);
-  } else if (stepIdx === total) {
-    // Final task screen
-    renderFinalTask(ui.taskArea, lesson.finalTask, onTaskSolved, idxOf(lesson), stepIdx);
-    stepNav.renderNav(ui.navArea, stepIdx, total + 1, (i) => renderStepFlow(lesson, i));
-    pill.update(idxOf(lesson), stepIdx, total + 1);
-  } else {
-    // Celebration screen
-    renderCelebration(ui.taskArea, lesson.celebration, onContinue, idxOf(lesson));
-    pill.update(idxOf(lesson), total + 1, total + 1);
+function onTaskSolved() {
+  taskDone = true;
+  updatePill();
+  // Show celebration
+  const taskArea = document.getElementById('task-area');
+  if (taskArea) {
+    renderCelebration(taskArea, lesson.celebration, onContinue, LESSON_IDX);
   }
-
-  if (removeKeys) removeKeys();
-  removeKeys = stepNav.bindKeys(stepIdx, total + 1, (i) => renderStepFlow(lesson, i));
 }
 
-function onTaskSolved(lessonIndex) {
-  const lesson = ALL[lessonIndex];
-  renderStepFlow(lesson, lesson.steps.length + 1);
+function onContinue() {
+  const next = LESSON_IDX + 1;
+  if (next < ALL.length) location.reload(); // placeholder for next lesson
 }
 
-function onContinue(lessonIndex) {
-  const next = lessonIndex + 1;
-  if (next < ALL.length) loadLesson(next);
+function onScroll() {
+  if (!taskDone) updatePill();
 }
 
-function idxOf(lesson) { return ALL.indexOf(lesson); }
+function updatePill() {
+  const totalSections = sections.length;
+  const sectionsViewed = Array.from(sections).filter(s =>
+    s.classList.contains('visible') || s.getBoundingClientRect().top < window.innerHeight * 0.8
+  ).length;
+  pill.update({ sectionsViewed, totalSections, taskDone });
+}
+
+
 
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', init);

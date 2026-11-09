@@ -1,7 +1,6 @@
-/* js/final-task.js — final coding task for a lesson.
-   The learner types their own code, presses Run, and Pyodide checks the real
-   output. On success it calls onSuccess(). On failure it shows a friendly hint.
-   Reuses engine.js (Pyodide) and progress.js (markCompleted).
+/* js/final-task.js — final coding task with attempt counter and hints.
+   Checks Python output against expected. Shows hint after 2 wrong attempts,
+   shows solution after 4 wrong attempts. Reuses engine.js (Pyodide).
 */
 
 import * as engine from './engine.js';
@@ -10,7 +9,7 @@ import * as progress from './progress.js';
 /**
  * Render the final task inside a container.
  * @param {HTMLElement} container
- * @param {{prompt:string, expected:string}} task
+ * @param {{prompt:string, expected:string, starter:string}} task
  * @param {(lessonIndex:number)=>void} onSuccess
  * @param {number} lessonIndex
  */
@@ -40,17 +39,23 @@ export function renderFinalTask(container, task, onSuccess, lessonIndex) {
   const hint = document.createElement('div');
   hint.className = 'task-hint hidden';
 
+  const solution = document.createElement('div');
+  solution.className = 'task-solution hidden';
+
   const runRow = document.createElement('div');
   runRow.className = 'run-row';
   runRow.appendChild(runBtn);
   runRow.appendChild(status);
+
   container.appendChild(prompt);
   container.appendChild(textarea);
   container.appendChild(runRow);
   container.appendChild(output);
   container.appendChild(hint);
+  container.appendChild(solution);
 
   let running = false;
+  let attempts = 0;
 
   runBtn.addEventListener('click', async () => {
     if (running) return;
@@ -59,6 +64,7 @@ export function renderFinalTask(container, task, onSuccess, lessonIndex) {
     status.textContent = 'Loading Python…';
     output.className = 'output-box hidden';
     hint.className = 'task-hint hidden';
+    solution.className = 'task-solution hidden';
 
     try {
       const { out, err } = await engine.runCode(textarea.value.trim());
@@ -66,7 +72,8 @@ export function renderFinalTask(container, task, onSuccess, lessonIndex) {
         output.textContent = err;
         output.className = 'output-box error';
         status.textContent = 'Error';
-        showHint(hint, 'Looks like Python could not run that. Try again?');
+        attempts++;
+        showHintIfNeeded();
       } else {
         const actual = out.trim();
         output.textContent = out || '(no output)';
@@ -79,21 +86,35 @@ export function renderFinalTask(container, task, onSuccess, lessonIndex) {
           progress.markCompleted(lessonIndex);
           setTimeout(() => onSuccess(lessonIndex), 900);
         } else {
-          showHint(hint, friendlyHint(task.expected, actual));
+          output.className = 'output-box error';
+          status.textContent = 'Not quite right';
+          attempts++;
+          showHintIfNeeded();
         }
       }
     } catch (e) {
       output.textContent = e instanceof Error ? e.message : String(e);
       output.className = 'output-box error';
       status.textContent = 'Exception';
-      showHint(hint, 'Something went wrong. Please reload the page and try again.');
+      attempts++;
+      showHintIfNeeded();
     } finally {
       running = false;
       runBtn.disabled = false;
     }
   });
 
-  // Tab key inserts spaces inside the task editor
+  function showHintIfNeeded() {
+    if (attempts === 2) {
+      hint.textContent = 'Hint: check the parentheses and quotation marks.';
+      hint.className = 'task-hint';
+    } else if (attempts === 4) {
+      solution.textContent = 'Solution: print("Hello World")';
+      solution.className = 'task-solution';
+    }
+  }
+
+  // Tab key inserts spaces
   textarea.addEventListener('keydown', (e) => {
     if (e.key === 'Tab') {
       e.preventDefault();
@@ -101,17 +122,4 @@ export function renderFinalTask(container, task, onSuccess, lessonIndex) {
       textarea.setRangeText('    ', s, en, 'end');
     }
   });
-}
-
-function showHint(hintEl, msg) {
-  hintEl.textContent = msg;
-  hintEl.className = 'task-hint';
-}
-
-function friendlyHint(expected, actual) {
-  if (!actual) return 'Hint: nothing printed. Make sure you use print(...) with the text inside quotes.';
-  if (actual !== expected) {
-    return 'Hint: the output should be exactly "' + expected + '". Check your quotes and spelling.';
-  }
-  return '';
 }
