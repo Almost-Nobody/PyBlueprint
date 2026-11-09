@@ -1,0 +1,15 @@
+.curriculum{max-width:1180px;margin:0 auto;padding:clamp(48px,8vw,96px) clamp(16px,3vw,32px)}
+.curriculum-label{font-family:var(--ih-mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ih-faint);margin:0 0 18px}
+.curriculum h2{font-family:var(--ih-sans);font-size:clamp(24px,3vw,34px);font-weight:500;letter-spacing:-.02em;color:var(--ih-ink);margin:0 0 8px}
+.curriculum-sub{font-size:14px;color:var(--ih-muted);margin:0 0 36px;max-width:52ch}
+.ep-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--ih-line)}
+.ep-row{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:16px;padding:20px 8px;border-bottom:1px solid var(--ih-line);text-decoration:none;transition:background-color .25s,padding-left .25s}
+.ep-row:hover{background:var(--ih-card);padding-left:16px}
+.ep-num{font-family:var(--ih-mono);font-size:12px;color:var(--ih-faint);letter-spacing:.08em}
+.ep-title{font-family:var(--ih-sans);font-size:clamp(16px,2vw,20px);color:var(--ih-ink);letter-spacing:-.01em}
+.ep-title code{font-family:var(--ih-mono);font-size:.92em;color:var(--ih-soft)}
+.ep-desc{display:block;font-size:12.5px;color:var(--ih-muted);margin-top:4px}
+.ep-status{font-family:var(--ih-mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ih-faint)}
+.ep-row.available .ep-status{color:var(--ih-inv)}
+.ep-row.locked{opacity:.55;cursor:default}
+.ep-row.locked:hover{background:none;padding-left:8px}

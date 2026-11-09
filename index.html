@@ -5,8 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PyBlueprint - Premium Hero</title>
   <link rel="stylesheet" href="css/ink-hero.css">
+<link rel="stylesheet" href="css/site-header.css">
+<link rel="stylesheet" href="css/curriculum.css">
 </head>
 <body>
+<header class="site-header">
+  <a class="wordmark" href="#">PyBlueprint</a>
+  <nav class="header-nav">
+    <a class="nav-link" href="#curriculum">Lessons</a>
+    <button class="nav-link" id="about-toggle" aria-expanded="false">About</button>
+    <div class="about-panel" id="about-panel">
+      <p class="made-by">Made by — Nobody</p>
+      <p>More about this project coming later.</p>
+    </div>
+  </nav>
+</header>
 <div class="ih-root" data-theme="dark" id="ink-hero">
   <div class="ih-shell">
     <section class="ih-sec ih-hero" aria-label="Intro" style="min-height:min(620px,100svh)">
@@ -38,6 +51,39 @@
     </section>
   </div>
 </div>
+<section class="curriculum" id="curriculum">
+  <p class="curriculum-label">The Curriculum</p>
+  <h2>Every episode, in order.</h2>
+  <p class="curriculum-sub">Each lesson uses only what the lessons before it taught. No jumps, no assumed knowledge, no old habits.</p>
+  <ul class="ep-list">
+    <li><a class="ep-row available" href="#lesson-1">
+      <span class="ep-num">EP 01</span>
+      <span class="ep-title"><code>print("Hello World")</code><span class="ep-desc">Your first program — and what every bracket, quote and comma in it actually does.</span></span>
+      <span class="ep-status">Start</span>
+    </a></li>
+    <li><span class="ep-row locked">
+      <span class="ep-num">EP 02</span>
+      <span class="ep-title">Lists<span class="ep-desc">Keeping many things in one place, in order.</span></span>
+      <span class="ep-status">Soon</span>
+    </span></li>
+    <li><span class="ep-row locked">
+      <span class="ep-num">EP 03</span>
+      <span class="ep-title">Loops<span class="ep-desc">Making the computer repeat itself so you don't have to.</span></span>
+      <span class="ep-status">Soon</span>
+    </span></li>
+    <li><span class="ep-row locked">
+      <span class="ep-num">EP 04</span>
+      <span class="ep-title">If / Else<span class="ep-desc">Teaching your program to make choices.</span></span>
+      <span class="ep-status">Soon</span>
+    </span></li>
+    <li><span class="ep-row locked">
+      <span class="ep-num">EP 05</span>
+      <span class="ep-title">The Comma<span class="ep-desc">The smallest symbol with the most jobs in Python.</span></span>
+      <span class="ep-status">Soon</span>
+    </span></li>
+  </ul>
+</section>
   <script type="module" src="js/ink-hero.js"></script>
+<script type="module" src="js/site-header.js"></script>
 </body>
 </html>
