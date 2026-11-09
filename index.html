@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/animations.css">
   <link rel="stylesheet" href="css/lesson-sections.css">
+  <link rel="stylesheet" href="css/blueprint.css">
   <link rel="stylesheet" href="css/progress-pill.css">
   <link rel="stylesheet" href="css/celebration.css">
 
@@ -38,7 +39,22 @@
 
   <main class="app">
     <!-- Hero (first screen) -->
-    <section id="lesson-hero" class="lesson-hero"></section>
+    <section id="lesson-hero" class="lesson-hero">
+      <div class="blueprint-container">
+        <div class="code-display">
+          <span class="token token-func" data-tooltip="The command that outputs text to the screen.">print</span><span class="token token-paren">(</span><span class="token token-string">"</span><span class="token token-text">Hello World</span><span class="token token-string">"</span><span class="token token-paren">)</span>
+        </div>
+        
+        <!-- Annotation Callouts -->
+        <div class="callout callout-func">
+          <div class="callout-line"></div>
+          <div class="callout-box">
+            <strong>print</strong>
+            <p>The built-in function that displays output.</p>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- Lesson sections (vertical scroll) -->
     <div id="sections-container" class="lesson-content"></div>

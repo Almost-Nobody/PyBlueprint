@@ -98,26 +98,14 @@
   max-width: 640px;
 }
 
-/* Code preview line in section 04 */
-.code-preview {
-  display: block;
-  margin-top: 1.5rem;
-  padding: 1rem 1.5rem;
-  background: var(--bg-code);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  font-family: var(--font-code);
-  font-size: clamp(1.75rem, 5vw, 3.5rem);
-  font-weight: 600;
-  color: var(--text-on-code);
-  overflow-x: auto;
-}
-.code-preview .kw { color: var(--accent); }
-.code-preview .punct { color: var(--text-soft); }
-.code-preview .str { color: var(--accent); }
-
-/* Reduced motion: show immediately */
-@media (prefers-reduced-motion: reduce) {
-  .lesson-section { opacity: 1; transform: none; transition: none; }
-  .scroll-hint { display: none; }
+.final-task-container .code-block, 
+.final-task-container textarea, 
+.final-task-container pre {
+  background-color: #111826 !important;
+  color: #E6EDF3 !important;
+  border: 1px solid rgba(47, 107, 255, 0.25) !important;
+  border-radius: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  padding: 16px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }

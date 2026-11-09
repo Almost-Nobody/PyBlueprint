@@ -24,6 +24,7 @@ export function initScrollAnimations(sections) {
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
+      console.log("Animating:", entry.target.className);
       if (entry.isIntersecting && !entry.target.classList.contains('visible')) {
         animateSection(entry.target);
         observer.unobserve(entry.target);

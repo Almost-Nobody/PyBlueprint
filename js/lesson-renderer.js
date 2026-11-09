@@ -28,7 +28,7 @@ export function renderSections(container, sections) {
   // Container IS the .lesson-content, don't nest another one
   sections.forEach((sec, i) => {
     const div = document.createElement('div');
-    div.className = 'lesson-section';
+    div.className = 'lesson-section animate-on-scroll';
     div.dataset.sectionIndex = i;
 
     let html = `
