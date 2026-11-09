@@ -1,81 +1,43 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="blueprint">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Python Teach — Learn Modern Python</title>
-  <meta name="description" content="Free, static website teaching modern Python to beginners. Hands-on coding in the browser.">
-
-  <!-- Style sheets -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
-  <link rel="stylesheet" href="css/theme.css">
-  <link rel="stylesheet" href="css/styles.css">
-  <link rel="stylesheet" href="css/components.css">
-  <link rel="stylesheet" href="css/animations.css">
-  <link rel="stylesheet" href="css/lesson-sections.css">
-  <link rel="stylesheet" href="css/blueprint.css">
-  <link rel="stylesheet" href="css/progress-pill.css">
-  <link rel="stylesheet" href="css/celebration.css">
-
-  <!-- Pyodide runtime -->
-  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.5/full/pyodide.js" defer></script>
-
-  <!-- Application -->
-  <script type="module" src="js/app.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PyBlueprint - Premium Hero</title>
+  <link rel="stylesheet" href="css/ink-hero.css">
 </head>
 <body>
-  <header class="site">
-    <div class="app" style="display:flex; justify-content:space-between; align-items:center;">
-      <div class="brand" style="font-size:1.25rem;">Python Teach</div>
-      <div id="progress-pill" class="progress-pill" aria-live="polite"></div>
-      <nav class="nav-tabs">
-        <a class="tab active" href="#">Lessons</a>
-        <a class="tab" href="#about">About</a>
-      </nav>
-    </div>
-  </header>
-
-  <main class="app">
-    <!-- Hero (first screen) -->
-    <section id="lesson-hero" class="lesson-hero">
-      <div class="blueprint-container">
-        <div class="code-display">
-          <span class="token token-func" data-tooltip="The command that outputs text to the screen.">print</span><span class="token token-paren">(</span><span class="token token-string">"</span><span class="token token-text">Hello World</span><span class="token token-string">"</span><span class="token token-paren">)</span>
+<div class="ih-root" data-theme="dark" id="ink-hero">
+  <div class="ih-shell">
+    <section class="ih-sec ih-hero" aria-label="Intro" style="min-height:min(620px,100svh)">
+      <div class="ih-hero-copy">
+        <div class="ih-band">
+          <h1 class="ih-h1">
+            <span class="ih-h1-top">Learn Python The</span>
+            <span class="ih-h1-acc" aria-live="polite"><span class="ih-word" id="ih-word">Modern Way</span></span>
+          </h1>
         </div>
-        
-        <!-- Annotation Callouts -->
-        <div class="callout callout-func">
-          <div class="callout-line"></div>
-          <div class="callout-box">
-            <strong>print</strong>
-            <p>The built-in function that displays output.</p>
+        <div class="ih-hero-body">
+          <p class="ih-lede">A free, visual course that teaches current Python — every bracket, quote and comma explained. No accounts, no ads, no old habits.</p>
+          <div class="ih-hero-ctas">
+            <button type="button" class="ih-btn ih-btn-dark" id="ih-primary">Start Lesson 1<svg class="ih-arr" width="14" height="14" viewBox="0 0 16 16"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
           </div>
         </div>
       </div>
+      <div class="ih-art"><div class="ih-art-fill">
+        <canvas id="ih-canvas" class="ios-canvas" tabindex="0" role="img" aria-label="Ink sculpture. Drag or use arrow keys to rotate; press Enter to reforge."></canvas>
+<span class="float-tag bright" style="top:18%;left:12%">print()</span>
+<span class="float-tag" style="top:30%;right:14%;animation-delay:-2s">for loops</span>
+<span class="float-tag" style="top:58%;left:9%;animation-delay:-4s">if / else</span>
+<span class="float-tag bright" style="bottom:24%;right:10%;animation-delay:-1s">f-strings</span>
+<span class="float-tag" style="bottom:14%;left:22%;animation-delay:-3s">lists</span>
+<span class="float-tag" style="top:12%;right:38%;animation-delay:-5s">def</span>
+        <div class="ios-hud ios-top"><span id="ih-heading">N 000°</span><span>FORGE · 3D</span></div>
+        <div class="ios-hud ios-bottom"><span>Drag to rotate · Click to reforge</span><span id="ih-seed">seed 00007</span></div>
+      </div></div>
     </section>
-
-    <!-- Lesson sections (vertical scroll) -->
-    <div id="sections-container" class="lesson-content"></div>
-
-    <!-- Final task: code editor + Run + output -->
-    <div id="task-area"></div>
-
-    <!-- About placeholder page (shown when URL is #about) -->
-    <section id="about" class="page about-page">
-      <div class="about-card">
-        <h2>About</h2>
-        <p>Coming soon.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site">
-    <div>Built for free on static hosting. No backend, no tracking.</div>
-    <div id="footer-warning" style="font-size:0.8rem; margin-top:6px; opacity:0.7;">
-      GitHub repo placeholder — donations coming soon.
-    </div>
-  </footer>
+  </div>
+</div>
+  <script type="module" src="js/ink-hero.js"></script>
 </body>
 </html>
