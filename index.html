@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nature">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Python Teach — Learn Modern Python</title>
+  <meta name="description" content="Free, static website teaching modern Python to beginners. Hands-on coding in the browser.">
+
+  <!-- Style sheets -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500&family=Nunito:wght@400;600;700&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/lesson-flow.css">
+  <link rel="stylesheet" href="css/progress-pill.css">
+  <link rel="stylesheet" href="css/celebration.css">
+
+  <!-- Pyodide runtime -->
+  <script src="https://cdn.jsdelivr.net/pyodide/v0.27.5/full/pyodide.js" defer></script>
+
+  <!-- Application -->
+  <script type="module" src="js/app.js" defer></script>
+</head>
+<body>
+  <header class="site">
+    <div class="app" style="display:flex; justify-content:space-between; align-items:center;">
+      <div class="brand" style="font-size:1.25rem;">Python Teach</div>
+      <div id="progress-pill" class="progress-pill" aria-live="polite"></div>
+      <nav class="nav-tabs">
+        <a class="tab active" href="#">Lessons</a>
+        <a class="tab" href="#">About</a>
+        <a class="tab" href="#">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="app">
+    <!-- Lesson title -->
+    <section class="hero">
+      <h1 id="lesson-title">Loading...</h1>
+      <p id="lesson-subtitle" class="subtitle"></p>
+    </section>
+
+    <!-- Step area: flashcards + line being built -->
+    <div id="step-area"></div>
+
+    <!-- Step navigation: dots, counter, Next/Back -->
+    <div id="nav-area"></div>
+
+    <!-- Final task: code editor + Run + output -->
+    <div id="task-area"></div>
+  </main>
+
+  <footer class="site">
+    <div>Built for free on static hosting. No backend, no tracking.</div>
+    <div id="footer-warning" style="font-size:0.8rem; margin-top:6px; opacity:0.7;">
+      GitHub repo placeholder — donations coming soon.
+    </div>
+  </footer>
+</body>
+</html>

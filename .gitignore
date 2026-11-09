@@ -1,0 +1,38 @@
+# Node / package manager
+node_modules/
+package-lock.json
+yarn.lock
+
+# Windows
+Thumbs.db
+ehthumbs.db
+*.tmp
+
+# macOS
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*.bak
+*~
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Local server / runtime caches
+.pyodide/
+.cache/
+
+# Logs
+*.log
