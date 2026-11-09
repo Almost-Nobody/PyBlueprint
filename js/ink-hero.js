@@ -20,7 +20,7 @@ if (wordEl && WORDS.length > 1 && !reduced) {
 }
 
 const go = (id) => document.getElementById(id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth" });
-document.getElementById("ih-primary")?.addEventListener("click", () => go("lesson-1"));
+document.getElementById("ih-primary")?.addEventListener("click", () => { location.href = "lesson.html#01"; });
 document.getElementById("ih-secondary")?.addEventListener("click", () => go("blueprint"));
 
 // drawn greyscale faces (port of the template's Portrait SVGs)
