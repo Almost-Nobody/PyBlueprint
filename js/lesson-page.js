@@ -34,14 +34,43 @@ function renderSection(sec) {
   const d = document.createElement("section"); d.className = "sec";
   let html = '<p class="sec-num">' + sec.num + '</p><h3>' + sec.title + '</h3><p>' + sec.body + '</p>';
   if (sec.code) html += '<div class="code-line">' + sec.code + '</div>';
-  if (sec.oldnew) html += '<div class="oldnew"><div class="old"><span class="tag">OLD HABIT</span>' + sec.oldnew.old + '</div><div class="new"><span class="tag">MODERN</span>' + sec.oldnew.new + '</div></div>';
+  if (sec.out) html += '<div class="code-out"><span class="code-out-tag">OUTPUT</span>' + sec.out + '</div>';
   d.innerHTML = html;
+  return d;
+}
+function renderQuiz(quiz) {
+  const d = document.createElement("section"); d.className = "sec";
+  d.innerHTML = '<p class="sec-num">' + quiz.num + '</p><h3>' + quiz.title + '</h3><p>' + quiz.question + '</p>';
+  const opts = document.createElement("div"); opts.className = "quiz-options";
+  const msg = document.createElement("p"); msg.className = "quiz-msg"; msg.hidden = true;
+  quiz.options.forEach((opt) => {
+    const b = document.createElement("button");
+    b.className = "quiz-opt";
+    b.type = "button";
+    b.textContent = opt.code;
+    b.addEventListener("click", () => {
+      msg.hidden = false;
+      if (opt.correct) {
+        msg.className = "quiz-msg quiz-right";
+        msg.textContent = quiz.right;
+        opts.querySelectorAll("button").forEach((x) => { x.disabled = true; });
+      } else {
+        msg.className = "quiz-msg quiz-wrong";
+        msg.textContent = quiz.wrong;
+      }
+    });
+    opts.appendChild(b);
+  });
+  d.appendChild(opts); d.appendChild(msg);
   return d;
 }
 const flow = document.getElementById("sections-slot");
 const blocks = L.blocks || [];
 if (blocks.length) {
-  blocks.forEach((b) => flow.appendChild(b.type === "blueprint" ? renderBlueprint(b) : renderSection(b)));
+  blocks.forEach((b) => {
+    if (b.type === "quiz") flow.appendChild(renderQuiz(b));
+    else flow.appendChild(b.type === "blueprint" ? renderBlueprint(b) : renderSection(b));
+  });
 } else {
   if (L.blueprint) flow.appendChild(renderBlueprint(L.blueprint));
   (L.sections || []).forEach((s) => flow.appendChild(renderSection(s)));

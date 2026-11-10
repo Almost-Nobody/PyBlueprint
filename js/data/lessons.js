@@ -70,5 +70,56 @@ export const LESSONS = [
       solution: '# My information\nname = "Alex"\nage = 20\nsubject = "Python"\nprint(name)\nprint(age)\nprint(subject)'
     },
     celebrate: "Two lessons down. You can now leave notes for humans and give information a home. Next: Numbers & Mathematics — calculator enthusiasm, considerably less need for a battery."
+  },
+  {
+    id: "03",
+    label: "LESSON 03",
+    title: "Numbers & Mathematics",
+    titleIsCode: false,
+    sub: "Now we do maths. Don't worry, Python does the hard part.",
+    uses: "USES: print(), variables, comments.",
+    blocks: [
+      { type: "section", num: "01", title: "Python is a calculator", body: "You might think you already know maths. Fine. We will go through it from scratch anyway, because Python has its own symbols for it. First rule: numbers do NOT need quotation marks. Quotes are only for text. Write 7 + 3 and Python simply calculates it." },
+      { type: "blueprint", intro: "Blueprint 1 of 2: a calculation. Tap each piece.", code: [
+        { t: "print", kind: "func", note: "Shows something on screen, as always." },
+        { t: "(", kind: "paren", note: "Open parenthesis." },
+        { t: "7", kind: "number", note: "A number. No quotes, so Python treats it as a number, not text." },
+        { t: " + ", kind: "operator", note: "An operator: a symbol that tells Python what to do with the numbers. This one adds." },
+        { t: "3", kind: "number", note: "Another number." },
+        { t: ")", kind: "paren", note: "Close parenthesis. Python works out 7 + 3 first, then prints 10." }
+      ] },
+      { type: "section", num: "02", title: "Two kinds of numbers", body: "Python has two main kinds of numbers. Integers (int) are whole numbers like 5 or 7. Floats are numbers with a decimal point, like 5.5 or 6.73. Quotes change everything: 5 is a number, but \"5\" is text that only looks like one. You will learn how to switch between them later.", code: 'print(5)\nprint(6.73)\nprint("5")', out: '5\n6.73\n5' },
+      { type: "section", num: "03", title: "Add, subtract, multiply", body: "+ adds, - subtracts, and * multiplies. Multiply is a star, not an x, because x is a letter and could be a variable name.", code: 'print(8 + 2)\nprint(8 - 2)\nprint(8 * 2)', out: '10\n6\n16' },
+      { type: "section", num: "04", title: "Division", body: "/ divides. In modern Python it always gives a float, even when the answer is whole. So 10 / 2 is 5.0, not 5. That is normal, not a bug. One more thing: dividing by zero is impossible, even for Python. It stops with an error. That is fine, errors are not scary.", code: 'print(10 / 2)\nprint(7 / 2)', out: '5.0\n3.5' },
+      { type: "section", num: "05", title: "Sharing cookies: // and %", body: "There are 7 cookies and 2 people. Each person gets 3 cookies, and 1 is left over. // gives the 3 (how many whole cookies each). % gives the 1 (what is left over). The % symbol is called modulo, and it has nothing to do with percentages here.", code: 'print(7 // 2)\nprint(7 % 2)', out: '3\n1' },
+      { type: "blueprint", intro: "Blueprint 2 of 2: the leftover. Tap each piece.", code: [
+        { t: "leftover", kind: "var", note: "A variable to hold the answer." },
+        { t: " = ", kind: "assign", note: "Put the right side into the box on the left." },
+        { t: "7", kind: "number", note: "The cookies." },
+        { t: " % ", kind: "operator", note: "Modulo: gives what is left over after dividing. NOT percent." },
+        { t: "2", kind: "number", note: "The people." },
+        { t: "", kind: "break" },
+        { t: "print", kind: "func", note: "Show something on screen." },
+        { t: "(", kind: "paren", note: "Open parenthesis." },
+        { t: "leftover", kind: "var", note: "Python opens the box and shows what is inside: 1." },
+        { t: ")", kind: "paren", note: "Close parenthesis." }
+      ] },
+      { type: "section", num: "06", title: "Powers", body: "Two stars mean 'to the power of'. 2 ** 3 is 2 * 2 * 2, which is 8.", code: 'print(2 ** 3)\nprint(5 ** 2)', out: '8\n25' },
+      { type: "section", num: "07", title: "Order of operations", body: "Python follows the same order as school maths: powers first, then multiply and divide, then add and subtract. Brackets let you choose your own order, and Python always does what is inside them first.", code: 'print(2 + 3 * 4)\nprint((2 + 3) * 4)', out: '14\n20' },
+      { type: "quiz", num: "08", title: "Quick quiz: which is bigger?", question: "Which one gives the bigger answer? Decide first, then check.", options: [
+        { code: "2 + 3 * 4", correct: false },
+        { code: "(2 + 3) * 4", correct: true }
+      ], right: "Correct! The brackets force 2 + 3 to happen first, so it is 5 * 4 = 20. The other one is 2 + 12 = 14.", wrong: "Hmm, check again. Python went to school too, and multiplication goes before addition. Work out 3 * 4 first and see what happens." },
+      { type: "section", num: "09", title: "Maths with variables", body: "Variables can hold numbers, and you can calculate with them. The line age = age + 1 looks strange at first, because nothing can equal itself plus one. Remember: = does not mean equals, it means 'put into the box'. Python works out the right side first (old age plus 1), then puts the result back in the box.", code: '# Birthday!\nage = 20\nage = age + 1\nprint(age)', out: '21' }
+    ],
+    tryIt: { intro: "Four experiments. 1) Change 17 and 5 to other numbers and Run. 2) Change // to / and see what changes. 3) Change % to ** and Run. 4) Add print(apples + people * 2) at the bottom. Guess the answer BEFORE you press Run.", starter: 'apples = 17\npeople = 5\nprint(apples // people)\nprint(apples % people)' },
+    task: {
+      prompt: "A video is 135 minutes long.\n1. Store 135 in a variable called total_minutes\n2. Use // to work out how many full hours it is\n3. Use % to work out how many minutes are left over\nPrint both answers, one per line.",
+      expectedOutput: "2\n15",
+      sourceMustInclude: ["//", "%"],
+      hint: "There are 60 minutes in an hour. total_minutes // 60 gives the hours, and total_minutes % 60 gives the leftover minutes.",
+      solution: 'total_minutes = 135\nhours = total_minutes // 60\nminutes = total_minutes % 60\nprint(hours)\nprint(minutes)'
+    },
+    celebrate: "Lesson 3 complete. Python can now do your maths homework, but you still have to understand it. That's the deal. Next: Strings, the art of handling text."
   }
 ];
