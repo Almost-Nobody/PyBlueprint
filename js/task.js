@@ -10,27 +10,44 @@ t1.innerHTML = '<p class="sec-num">TRY IT</p><p>' + L.tryIt.intro + '</p>';
 const ed1 = editor(L.tryIt.starter); const o1 = outBox(); const b1 = runBtn();
 b1.addEventListener("click", async () => { o1.textContent = "running…"; const r = await runPython(ed1.value); o1.textContent = r.out || "(no output)"; o1.classList.toggle("err", !r.ok); });
 t1.append(ed1, b1, o1); slot.appendChild(t1);
+const T = L.task;
 const t2 = document.createElement("div"); t2.className = "task-block";
-t2.innerHTML = '<p class="sec-num">FINAL TASK</p><p>' + L.task.prompt + '</p><div class="code-line">' + L.task.target + '</div>';
+t2.innerHTML = '<p class="sec-num">FINAL TASK</p><p class="task-goal">' + T.prompt + '</p>';
 const ed2 = editor(""); const o2 = outBox(); const b2 = runBtn("Run it");
-const hint = document.createElement("p"); hint.className = "ladder"; hint.hidden = true; hint.textContent = "HINT: " + L.task.hint;
-const sol = document.createElement("p"); sol.className = "ladder"; sol.hidden = true; sol.textContent = "SOLUTION: " + L.task.solution;
+const hint = document.createElement("p"); hint.className = "ladder"; hint.hidden = true; hint.textContent = "HINT: " + T.hint;
+const sol = document.createElement("p"); sol.className = "ladder"; sol.hidden = true; sol.textContent = "SOLUTION (one way to do it): " + T.solution;
 const cel = document.createElement("div"); cel.className = "celebration"; cel.hidden = true;
-cel.innerHTML = '<p class="cel-line">' + L.celebrate + '</p><div class="cel-btns"><a class="btn-run" href="lesson.html#02">Next episode</a><a class="btn-ghost" href="index.html#curriculum">Back to curriculum</a></div>';
+const nextId = String(parseInt(L.id) + 1).padStart(2, "0");
+cel.innerHTML = '<p class="cel-line">' + L.celebrate + '</p><div class="cel-btns"><a class="btn-run" href="lesson.html#' + nextId + '">Next lesson</a><a class="btn-ghost" href="index.html#curriculum">Back to curriculum</a></div>';
 let fails = 0;
+function passed(code, r) {
+  if (!r.ok) return false;
+  const clean = r.out.replace(/\s+$/g, "");
+  if (T.expected !== undefined) return clean === T.expected;
+  const lines = clean.split("\n").filter((l) => l.length > 0);
+  if (T.minLines && lines.length < T.minLines) return false;
+  if (T.sourceMustInclude) { for (const n of T.sourceMustInclude) { if (!code.includes(n)) return false; } }
+  return true;
+}
+function failReason(code, r) {
+  const clean = r.out.replace(/\s+$/g, "");
+  const lines = clean.split("\n").filter((l) => l.length > 0);
+  if (T.minLines && lines.length < T.minLines) return "your program printed " + lines.length + " line(s), but the goal asks for " + T.minLines + ".";
+  if (T.sourceMustInclude) { for (const n of T.sourceMustInclude) { if (!code.includes(n)) return "your code is missing: " + n; } }
+  return "check the goal again, line by line.";
+}
 b2.addEventListener("click", async () => {
   o2.textContent = "running…";
   const r = await runPython(ed2.value);
-  const clean = r.out.replace(/\s+$/g, "");
-  if (r.ok && clean === L.task.expected) {
+  if (passed(ed2.value, r)) {
     o2.textContent = r.out; o2.classList.remove("err"); o2.classList.add("win");
     cel.hidden = false; cel.scrollIntoView({ behavior: "smooth", block: "center" });
   } else {
     fails += 1;
-    o2.textContent = r.ok ? 'output was: "' + clean + '" — not exactly "' + L.task.expected + '"' : r.out;
+    o2.textContent = r.ok ? "Not yet — " + failReason(ed2.value, r) + "\n\nyour output:\n" + r.out : r.out;
     o2.classList.add("err"); o2.classList.remove("win");
-    if (fails >= 2) hint.hidden = false;
-    if (fails >= 4) sol.hidden = false;
+    if (fails >= 1) hint.hidden = false;
+    if (fails >= 7) sol.hidden = false;
   }
 });
 t2.append(ed2, b2, o2, hint, sol, cel); slot.appendChild(t2);
