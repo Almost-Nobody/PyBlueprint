@@ -33,8 +33,11 @@ function renderBlueprint(bp) {
 function renderSection(sec) {
   const d = document.createElement("section"); d.className = "sec";
   let html = '<p class="sec-num">' + sec.num + '</p><h3>' + sec.title + '</h3><p>' + sec.body + '</p>';
-  if (sec.code) html += '<div class="code-line">' + sec.code + '</div>';
+  if (sec.code) html += '<div class="code-line"><span class="code-tag">INPUT</span>' + sec.code + '</div>';
   if (sec.out) html += '<div class="code-out"><span class="code-out-tag">OUTPUT</span>' + sec.out + '</div>';
+  if (sec.tip) html += '<div class="tip"><span class="tip-tag">TIP</span>' + sec.tip + '</div>';
+  if (sec.metaphor) html += '<div class="metaphor"><span class="metaphor-tag">METAPHOR</span>' + sec.metaphor + '</div>';
+  if (sec.oldnew) html += '<div class="oldnew"><div class="old"><span class="tag">' + (sec.oldnew.oldLabel || "OLD HABIT") + '</span>' + sec.oldnew.old + '</div><div class="new"><span class="tag">' + (sec.oldnew.newLabel || "MODERN") + '</span>' + sec.oldnew.new + '</div></div>';
   d.innerHTML = html;
   return d;
 }
@@ -64,12 +67,54 @@ function renderQuiz(quiz) {
   d.appendChild(opts); d.appendChild(msg);
   return d;
 }
+function renderVarbox(vb) {
+  const d = document.createElement("section"); d.className = "sec";
+  const wrap = document.createElement("div"); wrap.className = "varbox";
+  const label = document.createElement("span"); label.className = "varbox-label"; label.textContent = vb.label;
+  const value = document.createElement("span"); value.className = "varbox-value"; value.textContent = "(empty box)";
+  wrap.append(label, value);
+  const codeEl = document.createElement("div"); codeEl.className = "code-line";
+  const tag = document.createElement("span"); tag.className = "code-tag"; tag.textContent = "INPUT";
+  const codeText = document.createElement("span"); codeText.textContent = "(nothing run yet)";
+  codeEl.append(tag, codeText);
+  const btn = document.createElement("button"); btn.className = "btn-run"; btn.type = "button"; btn.textContent = "Run next line";
+  let i = 0;
+  btn.addEventListener("click", () => {
+    if (i >= vb.steps.length) { i = 0; value.textContent = "(empty box)"; codeText.textContent = "(nothing run yet)"; btn.textContent = "Run next line"; return; }
+    const s = vb.steps[i];
+    codeText.textContent = s.code;
+    value.textContent = s.value;
+    i += 1;
+    btn.textContent = i >= vb.steps.length ? "Reset" : "Run next line";
+  });
+  d.append(wrap, codeEl, btn);
+  return d;
+}
+function renderLetterrow(lr) {
+  const d = document.createElement("section"); d.className = "sec";
+  const tag = document.createElement("p"); tag.className = "bp-label"; tag.textContent = "EVERY CHARACTER HAS A POSITION";
+  const row = document.createElement("div"); row.className = "letterrow";
+  const word = lr.word;
+  for (let i = 0; i < word.length; i++) {
+    const cell = document.createElement("div"); cell.className = "lr-cell";
+    const ch = document.createElement("span"); ch.className = "lr-ch"; ch.textContent = word[i];
+    const pos = document.createElement("span"); pos.className = "lr-pos"; pos.textContent = String(i);
+    const neg = document.createElement("span"); neg.className = "lr-neg"; neg.textContent = String(i - word.length);
+    cell.append(ch, pos, neg);
+    row.appendChild(cell);
+  }
+  d.appendChild(tag); d.appendChild(row);
+  return d;
+}
 const flow = document.getElementById("sections-slot");
 const blocks = L.blocks || [];
 if (blocks.length) {
   blocks.forEach((b) => {
-    if (b.type === "quiz") flow.appendChild(renderQuiz(b));
-    else flow.appendChild(b.type === "blueprint" ? renderBlueprint(b) : renderSection(b));
+    if (b.type === "blueprint") flow.appendChild(renderBlueprint(b));
+    else if (b.type === "quiz") flow.appendChild(renderQuiz(b));
+    else if (b.type === "varbox") flow.appendChild(renderVarbox(b));
+    else if (b.type === "letterrow") flow.appendChild(renderLetterrow(b));
+    else flow.appendChild(renderSection(b));
   });
 } else {
   if (L.blueprint) flow.appendChild(renderBlueprint(L.blueprint));

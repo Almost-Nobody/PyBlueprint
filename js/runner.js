@@ -16,6 +16,7 @@ export async function runPython(code) {
     await pyodide.runPythonAsync(code);
     return { ok: true, out: window.stdoutBuf };
   } catch (e) {
-    return { ok: false, out: String(e.message || e).split("\n").slice(-2).join("\n") };
+    const errLines = String(e.message || e).trim().split("\n");
+    return { ok: false, out: "Python says: " + errLines[errLines.length - 1] };
   }
 }

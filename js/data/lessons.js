@@ -34,21 +34,20 @@ export const LESSONS = [
     sub: "Leave notes for humans. Give information a place to live.",
     uses: "USES: print(), quotation marks.",
     blocks: [
-      { type: "section", num: "01", title: "A little more than Hello, World!", body: "Last lesson you made Python display text. Now imagine a program that must remember a name. Typing it into every line means hunting every copy when it changes. Python has a better way: comments to explain code, variables to remember things." },
-      { type: "blueprint", intro: "Blueprint 1 of 2 — the comment. Tap each piece.", code: [
+      { type: "section", num: "01", title: "Two new tools", body: "Programs need to remember things, and humans need notes. Comments are notes for people reading your code. Variables are how your code remembers information. Two small tools, and you will use both in every program you ever write." },
+      { type: "blueprint", intro: "Blueprint 1 of 2: the comment. Tap each piece.", code: [
         { t: "#", kind: "comment", note: "The comment symbol. Everything after it on this line is for humans only." },
-        { t: " Store a name", kind: "comment", note: "The note itself. Python skips it completely when running." },
+        { t: " Say hello", kind: "comment", note: "The note itself. Python skips it completely when running." },
         { t: "", kind: "break" },
         { t: "print", kind: "func", note: "Your old friend from Lesson 1: shows text on screen." },
-        { t: "(", kind: "paren", note: "Open parenthesis — what follows is given to print." },
+        { t: "(", kind: "paren", note: "Open parenthesis. What follows is given to print." },
         { t: '"Hello World!"', kind: "string", note: "A string: text in quotes. This part DOES run." },
         { t: ")", kind: "paren", note: "Close parenthesis." }
       ] },
-      { type: "section", num: "02", title: "Comments: notes for humans", body: "A comment is a margin note in a textbook: it helps the reader, it is not part of the text. When Python meets a #, it ignores the rest of that line. The note never appears in the output and never changes what the program does.", code: '# This is a comment\nprint("Hello World!")' },
-      { type: "section", num: "03", title: "The one-line rule", body: "The # silences only the rest of ITS OWN line. The next line is normal code again. Want a comment on a new line? Start that line with its own #. Comments for your future self are allowed, and encouraged.", code: '# a comment\nprint("runs!")\n# this line is safe now' },
-      { type: "blueprint", intro: "Blueprint 2 of 2 — the variable. Tap each piece.", code: [
+      { type: "section", num: "02", title: "Comments: notes for humans", body: "A comment is a note written inside your code for people, not for Python. Think of a note in the margin of a textbook: it helps you understand the page, but it is not part of the book. When Python meets a #, it ignores the rest of that line. Future you will be grateful for good comments. Future you may also wonder what past you was thinking. Both are normal.", code: '# This is a comment\nprint("Hello World!")', out: "Hello World!", tip: "A # only silences the rest of ITS OWN line. The next line is normal code again, so a comment on a new line needs its own #.", oldnew: { oldLabel: "CRASHES", newLabel: "SAFE", old: '# a comment\nprint("runs!")\nThis line crashes', new: '# a comment\nprint("runs!")\n# this line is safe' } },
+      { type: "blueprint", intro: "Blueprint 2 of 2: the variable. Tap each piece.", code: [
         { t: "name", kind: "var", note: "A variable: a labelled box. The label is the name you choose." },
-        { t: " = ", kind: "assign", note: "Assignment. NOT equals in the math sense. It means: put the right side into the box on the left." },
+        { t: " = ", kind: "assign", note: "Assignment. NOT equals in the maths sense. It means: put the right side into the box on the left." },
         { t: '"Alex"', kind: "string", note: "The value going into the box. Here: text." },
         { t: "", kind: "break" },
         { t: "print", kind: "func", note: "Show something on screen." },
@@ -56,12 +55,18 @@ export const LESSONS = [
         { t: "name", kind: "var", note: "We pass the LABEL, not the text. Python opens the box and shows what is inside." },
         { t: ")", kind: "paren", note: "Close parenthesis." }
       ] },
-      { type: "section", num: "04", title: "Variables: labelled boxes", body: "The label stays, the contents can change — that is why they are called variables. Assign a second time and the old contents are replaced, not added.", code: 'name = "Alex"\nprint(name)\nname = "Sam"\nprint(name)' },
-      { type: "section", num: "05", title: "Boxes hold more than text", body: "Boxes also hold whole numbers and decimals. The technical names come in Lesson 3. For now: same label-and-value idea, different contents.", code: 'name = "Alex"\nage = 20\nheight = 1.75\nprint(name)\nprint(age)\nprint(height)' },
-      { type: "section", num: "06", title: "Naming your boxes", body: "A name cannot start with a number, cannot contain spaces or hyphens (use underscores), and upper/lower case are different boxes. Name boxes after what they hold: age, height, name beat x, y, z every time.", code: 'favorite_color = "Blue"\nstudent_name = "Sam"\n# 2name and my-name would crash: bad names' },
-      { type: "section", num: "07", title: "Putting them together", body: "Comments explain, variables store, print shows. One job each. This trio is how real programs are written — just with more boxes and more notes.", code: "# Store the student's name\nname = \"Alex\"\n\n# Store the student's age\nage = 20\n\nprint(name)\nprint(age)" }
+      { type: "section", num: "03", title: "Variables: labelled boxes", body: "A variable is a labelled box. The label stays; the contents can change. That is literally why they are called variables: their value can vary. Assign a second time and the old contents are replaced, not added. Press the button below to watch the box change.", code: 'name = "Alex"\nprint(name)\nname = "Sam"\nprint(name)', out: "Alex\nSam" },
+      { type: "varbox", label: "name", steps: [ { code: 'name = "Alex"', value: '"Alex"' }, { code: 'name = "Sam"', value: '"Sam"' } ] },
+      { type: "section", num: "04", title: "Boxes can hold more than text", body: "So far our box holds text. Boxes can also hold whole numbers and decimal numbers. You do not need the technical names yet; those come in Lesson 3. For now, just see it: same label-and-value idea, different kinds of contents.", code: 'name = "Alex"\nage = 20\nheight = 1.75\nprint(name)\nprint(age)\nprint(height)', out: "Alex\n20\n1.75" },
+      { type: "section", num: "05", title: "Naming your boxes", body: "Rules: a name cannot start with a number; no spaces or hyphens (use underscores); upper and lower case are different boxes (name and Name are two boxes); and you cannot use Python's own special words like if or for as names. Advice: name boxes after what they hold. x, y, z tell nobody anything, while age, height and name tell the story at a glance.", code: 'favorite_color = "Blue"   # good\n2name = "bad"             # starts with a number\nmy-name = "bad"           # hyphen is not allowed', displayOnly: true },
+      { type: "quiz", num: "06", title: "Quick quiz: which name is valid?", question: "Only one of these is a legal variable name. Decide first, then check.", options: [
+        { code: "2name", correct: false },
+        { code: "my-name", correct: false },
+        { code: "my_name", correct: true }
+      ], right: "Correct! Letters and underscores are fine, and it does not start with a number.", wrong: "Not quite. Remember: no starting with a number, and no hyphens. Python reads a hyphen as a minus sign." },
+      { type: "section", num: "07", title: "Putting them together", body: "Comments explain, variables store, print shows. Each part has one job. This exact trio is how real programs are written, just with more boxes and more notes.", code: "# Store the student's name\nname = \"Alex\"\n\n# Store the student's age\nage = 20\n\nprint(name)\nprint(age)", out: "Alex\n20" }
     ],
-    tryIt: { intro: "Four experiments. 1) Change \"Alex\" to your own name and Run. 2) Rename the variable to student everywhere and Run. 3) Delete the comment line and Run — does anything break? 4) Add name = \"Sam\" after the first line and Run. Which name shows, and why?", starter: '# Store a name\nname = "Alex"\nprint(name)' },
+    tryIt: { intro: "Four experiments. 1) Change \"Alex\" to your own name and Run. 2) Rename the variable to student everywhere and Run. 3) Delete the comment line and Run. Does anything break? 4) On the line right after name = \"Alex\" (before print), add name = \"Sam\" and Run. Which name shows, and why?", starter: '# Store a name\nname = "Alex"\nprint(name)' },
     task: {
       prompt: "Store three pieces of information in three variables:\n1. your name (text, in quotes)\n2. your age (a number, no quotes)\n3. your favourite subject (text, in quotes)\nThen print each variable on its own line, and include at least one comment in your code explaining what you are storing.",
       minLines: 3,
@@ -69,7 +74,7 @@ export const LESSONS = [
       hint: "Three boxes: name = \"...\", age = 12 (numbers need no quotes), subject = \"...\". Then print(name), print(age), print(subject). Plus one line starting with #.",
       solution: '# My information\nname = "Alex"\nage = 20\nsubject = "Python"\nprint(name)\nprint(age)\nprint(subject)'
     },
-    celebrate: "Two lessons down. You can now leave notes for humans and give information a home. Next: Numbers & Mathematics — calculator enthusiasm, considerably less need for a battery."
+    celebrate: "Two lessons down. Your code can now leave notes for humans and store data in named boxes. Next up: maths, where Python does the arithmetic and you get the credit."
   },
   {
     id: "03",
@@ -121,5 +126,68 @@ export const LESSONS = [
       solution: 'total_minutes = 135\nhours = total_minutes // 60\nminutes = total_minutes % 60\nprint(hours)\nprint(minutes)'
     },
     celebrate: "Lesson 3 complete. Python can now do your maths homework, but you still have to understand it. That's the deal. Next: Strings, the art of handling text."
+  },
+  {
+    id: "04",
+    label: "LESSON 04",
+    title: "Strings",
+    titleIsCode: false,
+    sub: "Text is more than words in quotes. Learn to join it, measure it, and reshape it.",
+    uses: "USES: print(), variables, quotation marks, the * operator from Lesson 3.",
+    blocks: [
+      { type: "section", num: "01", title: "Strings are text", body: "Anything inside quotation marks is a string. A string is Python's word for text: names, sentences, even a single letter. You have used strings in every lesson so far. Now you learn what you can do with them. Look at the second line below: \"123\" has quotes, so it is text that happens to look like a number, not a number you can do maths with.", code: 'print("Python")\nprint("123")\nprint("hello there!")', out: "Python\n123\nhello there!", metaphor: "A string is like one row of cells in a spreadsheet. Each cell holds exactly one character: a letter, a space, a digit or a symbol. The cells are in a fixed order, and each one has a position. Where it stops working: in a spreadsheet you can retype a single cell. In Python you can't edit a string in place. You make a new string instead. You will see this in Step 08." },
+      { type: "section", num: "02", title: "Single or double quotes", body: "Python accepts both \"double\" and 'single' quotes, and they do the same job. Pick one style and stay consistent. The only rule: the quote that opens the string must be the same kind that closes it. Having both lets you put one kind of quote inside the other.", code: 'print("It\'s a nice day")\nprint(\'She said "hi"\')', out: 'It\'s a nice day\nShe said "hi"', tip: "If your text contains an apostrophe (like It's), wrap it in double quotes. If it contains double quotes, wrap it in single quotes." },
+      { type: "blueprint", intro: "Blueprint 1 of 2: joining. Tap each piece.", code: [
+        { t: "full", kind: "var", note: "A variable: the box that will hold the joined text." },
+        { t: " = ", kind: "assign", note: "Put the right side into the box on the left." },
+        { t: "first", kind: "var", note: "A variable holding the first name. Python opens the box and uses what is inside." },
+        { t: " + ", kind: "operator", note: "Between two strings, + means 'glue together', not 'add'." },
+        { t: '" "', kind: "string", note: "A string containing one space. Python does NOT add spaces for you, so the space is its own piece." },
+        { t: " + ", kind: "operator", note: "Another glue." },
+        { t: "last", kind: "var", note: "A variable holding the last name." },
+        { t: "", kind: "break" },
+        { t: "print", kind: "func", note: "Show something on screen." },
+        { t: "(", kind: "paren", note: "Open parenthesis." },
+        { t: "full", kind: "var", note: "Python opens the box and shows the joined text." },
+        { t: ")", kind: "paren", note: "Close parenthesis." }
+      ] },
+      { type: "section", num: "03", title: "Joining strings with +", body: "You already know + adds numbers. Put it between two strings and it joins them into one new string. You don't need to remember the technical word for this. Just remember the idea: glue.", code: 'first = "Ada"\nlast = "Lovelace"\nprint(first + " " + last)', out: "Ada Lovelace", tip: "Remove the \" \" and you get AdaLovelace. No space appears unless you put one there." },
+      { type: "section", num: "04", title: "The comma in print()", body: "There is a second way to put text side by side, and you may have seen it: a comma between things inside print(). It looks like + but it does a different job. + makes one new string and adds no space. The comma does not join anything. It hands print() several separate things, and print() puts a space between them when it shows them. That is why the comma can show a number next to text, which + cannot do.", code: 'print("Hello", "World")\nprint("Age:", 20)', out: "Hello World\nAge: 20", tip: "For now, use the comma only inside print(). Why a comma behaves differently in other places is a story for a later lesson." },
+      { type: "section", num: "05", title: "Repeating with *", body: "In Lesson 3, * multiplied numbers. Between a string and a whole number, it repeats the string. The same symbol does a different job depending on what is next to it. That is common in Python, and you will meet it again.", code: 'print("ha" * 3)\nprint("-" * 20)', out: "hahaha\n--------------------" },
+      { type: "blueprint", intro: "Blueprint 2 of 2: measuring. Tap each piece.", code: [
+        { t: "print", kind: "func", note: "Show something on screen." },
+        { t: "(", kind: "paren", note: "Open parenthesis for print." },
+        { t: "len", kind: "func", note: "A function that measures. Short for length." },
+        { t: "(", kind: "paren", note: "Open parenthesis for len. What goes inside is what gets measured." },
+        { t: "name", kind: "var", note: "A variable holding text. len counts its characters." },
+        { t: ")", kind: "paren", note: "Close len. Python replaces len(name) with the number it found." },
+        { t: ")", kind: "paren", note: "Close print. Print shows that number." }
+      ] },
+      { type: "section", num: "06", title: "How long is it? len()", body: "len() is a function, like print(). You put a string between its brackets and it gives you back the length: how many characters (cells) it has.", code: 'name = "Python"\nprint(len(name))\nprint(len("Hi there"))', out: "6\n8", tip: "Spaces count as characters. \"Hi there\" has 8: two for Hi, one space, five for there.", metaphor: "len() is counting the filled cells in the row." },
+      { type: "section", num: "07", title: "Positions start at 0", body: "Every character has a position, and Python starts counting at 0, not 1. The first character is at position 0. To grab one character, write the string, then the position in square brackets. A negative number counts from the end, so name[-1] is always the last character, without needing to know the length.", code: 'name = "Python"\nprint(name[0])\nprint(name[5])\nprint(name[-1])', out: "P\nn\nn", tip: "name[6] is an error, because there is no position 6: a 6-letter word has positions 0 to 5. Beginners hit this constantly, and it is a good first error to see on purpose.", metaphor: "Go back to the row of spreadsheet cells. Where it stops working: a spreadsheet labels its first cell 1 (or A). Python labels it 0, because the position means 'how many steps from the start'. The first character is 0 steps away." },
+      { type: "letterrow", word: "Python" },
+      { type: "section", num: "08", title: "Methods: upper(), lower(), title()", body: "A method is a function that belongs to a string. You write the string, then a dot, then the method name. .upper() always makes every letter uppercase. .lower() always makes every letter lowercase. .title() makes the first letter of each word uppercase and the rest lowercase. Look at the last line of the output: name is still the original.", code: 'name = "ada lovelace"\nprint(name.upper())\nprint(name.title())\nprint(name)', out: "ADA LOVELACE\nAda Lovelace\nada lovelace", tip: "Methods don't change the original string. They give back a new one. To keep the new one, put it back in a box with name = name.upper(). This is the spreadsheet row from Step 01: you can't edit a string in place, you make a new one." },
+      { type: "varbox", label: "name", steps: [ { code: 'name = "ada"', value: '"ada"' }, { code: 'name = name.upper()', value: '"ADA"' } ] },
+      { type: "section", num: "09", title: "Text and numbers don't mix with +", body: "Here is the thing every beginner meets sooner or later. Try to glue text and a number together with +, and Python stops with an error: it cannot glue text to a number. Some older tutorials work around this with extra functions or %s. You won't need them. Right now you have a working fix from Step 04, the comma. The nicer fix arrives in the next lesson.", oldnew: { oldLabel: "CRASHES", newLabel: "WORKS", old: 'print("Age: " + 20)   # TypeError', new: 'print("Age:", 20)   # Age: 20' } },
+      { type: "quiz", num: "10", title: "Quick quiz: what does this print?", question: "What does print(\"5\" + \"3\") show? Decide first, then check.", options: [
+        { code: "8", correct: false },
+        { code: "53", correct: true },
+        { code: "an error", correct: false }
+      ], right: "Correct! The quotes make both of them text, so + glues them instead of adding. Without the quotes it would be 8.", wrong: "Not quite. Look at the quotes: 5 and 3 are text here, so + glues them side by side. Numbers would add. Text joins." },
+      { type: "quiz", num: "11", title: "Quick quiz: comma or plus?", question: "What does print(\"5\", \"3\") show? Decide first, then check.", options: [
+        { code: "53", correct: false },
+        { code: "8", correct: false },
+        { code: "5 3", correct: true }
+      ], right: "Correct! The comma hands two separate things to print(), and print() puts a space between them.", wrong: "Not quite. A comma does not join anything. It gives print() two separate things, and print() puts a space between them." }
+    ],
+    tryIt: { intro: "Five experiments. Guess the output BEFORE you press Run each time. 1) Change .upper() to .lower(), then .title(). 2) Change the name to your own and see what len(name) says. 3) Try name[1], then name[-1]. Which letter is it? 4) Add print(name * 2). What happens to the spaces? 5) Try name[50] on purpose and read the error. It is not scary: it tells you what went wrong.", starter: 'name = "ada lovelace"\nprint(name.upper())\nprint(len(name))\nprint(name[0])' },
+    task: {
+      prompt: "Make a name tag.\n1. Store a first name and a last name in two variables.\n2. Print the full name with a space between the two.\n3. Print the full name in uppercase.\n4. Print how many characters the full name has (the space counts).",
+      minLines: 3,
+      sourceMustInclude: [".upper()", "len("],
+      hint: "Store the full name in a variable first: full = first + \" \" + last. Then use full for the other two lines: print(full.upper()) and print(len(full)).",
+      solution: 'first = "Ada"\nlast = "Lovelace"\nfull = first + " " + last\nprint(full)\nprint(full.upper())\nprint(len(full))'
+    },
+    celebrate: "Four lessons down. You can now join, count and reshape text. Next up: f-strings, a cleaner way to mix text and numbers."
   }
 ];
