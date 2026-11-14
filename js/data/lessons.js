@@ -270,7 +270,7 @@ export const LESSONS = [
     ],
     tryIt: { intro: "Run this code. When the input box appears at the bottom of the screen, type your name and press Enter (or click the button).", starter: 'name = input("What is your name? ")\nprint(f"Nice to meet you, {name}!")' },
     task: {
-      prompt: "Write a program that asks for a name and a city.\n1. Ask: 'Your name: ' and store it.\n2. Ask: 'Your city: ' and store it.\n3. Print: 'Hello, [name] from [city]!'\n4. Print: 'Your name has [length] letters.'\n\nRun it. Type 'Ada' and 'Dhaka'. If the output matches exactly, you win.",
+      prompt: "Write a program that asks for a name and a city.\n1. Ask: 'Your name: ' and store it.\n2. Ask: 'Your city: ' and store it.\n3. Print: 'Hello, [name] from [city]!'\n4. Print: 'Your name has [length] letters.'\n\nRun it and type any name and any city you like. If it greets you and counts the letters of your name, you win.",
       isSelfVerified: true,
       solution: 'name = input("Your name: ")\ncity = input("Your city: ")\nprint(f"Hello, {name} from {city}!")\nprint(f"Your name has {len(name)} letters.")'
     },

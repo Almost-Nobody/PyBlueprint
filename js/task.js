@@ -19,7 +19,9 @@ if (L) {
   const sol = document.createElement("p"); sol.className = "ladder"; sol.hidden = true; sol.textContent = "SOLUTION — type this exactly:\n" + T.solution;
   const cel = document.createElement("div"); cel.className = "celebration"; cel.hidden = true;
   const nextId = String(parseInt(L.id) + 1).padStart(2, "0");
-  cel.innerHTML = '<p class="cel-line">' + L.celebrate + '</p><div class="cel-btns"><a class="btn-run" href="lesson.html#' + nextId + '">Next lesson</a><a class="btn-ghost" href="index.html#curriculum">Back to curriculum</a></div>';
+  const nextHref = L.id === "07" ? "exam.html" : "lesson.html#" + nextId;
+  const nextLabel = L.id === "07" ? "Take Exam 1" : "Next lesson";
+  cel.innerHTML = '<p class="cel-line">' + L.celebrate + '</p><div class="cel-btns"><a class="btn-run" href="' + nextHref + '">' + nextLabel + '</a><a class="btn-ghost" href="index.html#curriculum">Back to curriculum</a></div>';
   let fails = 0;
   function passed(code, r) {
     if (!r.ok) return false;
@@ -44,7 +46,7 @@ if (L) {
   b2.addEventListener("click", async () => {
     o2.textContent = "running…";
     const r = await runPython(ed2.value);
-    if (T.isSelfVerified || passed(ed2.value, r)) {
+    if (r.ok && (T.isSelfVerified || passed(ed2.value, r))) {
       o2.textContent = r.out; o2.classList.remove("err"); o2.classList.add("win");
       cel.hidden = false; cel.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {
