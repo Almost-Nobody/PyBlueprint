@@ -2,6 +2,8 @@ import { LESSONS } from "./data/lessons.js";
 const id = (location.hash || "#01").slice(1);
 const L = LESSONS.find((l) => l.id === id);
 window.addEventListener("hashchange", () => location.reload());
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+window.scrollTo(0, 0);
 if (!L) {
   document.title = "Coming soon · PyBlueprint";
   document.getElementById("ep-label").textContent = "LESSON " + id;
@@ -39,14 +41,15 @@ if (L) {
     box.appendChild(label); box.appendChild(container); box.appendChild(note);
     return box;
   }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
   function renderSection(sec) {
     const d = document.createElement("section"); d.className = "sec";
-    let html = '<p class="sec-num">' + sec.num + '</p><h3>' + sec.title + '</h3><p>' + sec.body + '</p>';
-    if (sec.code) html += '<div class="code-line"><span class="code-tag">INPUT</span>' + sec.code + '</div>';
-    if (sec.out) html += '<div class="code-out"><span class="code-out-tag">OUTPUT</span>' + sec.out + '</div>';
-    if (sec.tip) html += '<div class="tip"><span class="tip-tag">TIP</span>' + sec.tip + '</div>';
-    if (sec.metaphor) html += '<div class="metaphor"><span class="metaphor-tag">METAPHOR</span>' + sec.metaphor + '</div>';
-    if (sec.oldnew) html += '<div class="oldnew"><div class="old"><span class="tag">' + (sec.oldnew.oldLabel || "OLD HABIT") + '</span>' + sec.oldnew.old + '</div><div class="new"><span class="tag">' + (sec.oldnew.newLabel || "MODERN") + '</span>' + sec.oldnew.new + '</div></div>';
+    let html = '<p class="sec-num">' + esc(sec.num) + '</p><h3>' + esc(sec.title) + '</h3><p>' + esc(sec.body) + '</p>';
+    if (sec.code) html += '<div class="code-line"><span class="code-tag">INPUT</span>' + esc(sec.code) + '</div>';
+    if (sec.out) html += '<div class="code-out"><span class="code-out-tag">OUTPUT</span>' + esc(sec.out) + '</div>';
+    if (sec.tip) html += '<div class="tip"><span class="tip-tag">TIP</span>' + esc(sec.tip) + '</div>';
+    if (sec.metaphor) html += '<div class="metaphor"><span class="metaphor-tag">METAPHOR</span>' + esc(sec.metaphor) + '</div>';
+    if (sec.oldnew) html += '<div class="oldnew"><div class="old"><span class="tag">' + esc(sec.oldnew.oldLabel || "OLD HABIT") + '</span>' + esc(sec.oldnew.old) + '</div><div class="new"><span class="tag">' + esc(sec.oldnew.newLabel || "MODERN") + '</span>' + esc(sec.oldnew.new) + '</div></div>';
     d.innerHTML = html;
     return d;
   }

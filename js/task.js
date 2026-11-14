@@ -24,24 +24,27 @@ if (L) {
   function passed(code, r) {
     if (!r.ok) return false;
     const clean = r.out.replace(/\s+$/g, "");
+    if (T.sourceMustInclude) { for (const n of T.sourceMustInclude) { if (!code.includes(n)) return false; } }
+    if (T.sourceMustIncludeAny && !T.sourceMustIncludeAny.some((n) => code.includes(n))) return false;
     if (T.expected !== undefined) return clean === T.expected;
     if (T.expectedOutput !== undefined) return clean === T.expectedOutput;
     const lines = clean.split("\n").filter((l) => l.length > 0);
     if (T.minLines && lines.length < T.minLines) return false;
-    if (T.sourceMustInclude) { for (const n of T.sourceMustInclude) { if (!code.includes(n)) return false; } }
     return true;
   }
   function failReason(code, r) {
     const clean = r.out.replace(/\s+$/g, "");
     const lines = clean.split("\n").filter((l) => l.length > 0);
-    if (T.minLines && lines.length < T.minLines) return "your program printed " + lines.length + " line(s), but the goal asks for " + T.minLines + ".";
     if (T.sourceMustInclude) { for (const n of T.sourceMustInclude) { if (!code.includes(n)) return "your code is missing: " + n; } }
+    if (T.sourceMustIncludeAny && !T.sourceMustIncludeAny.some((n) => code.includes(n))) return "your code is missing one of: " + T.sourceMustIncludeAny.join(" or ");
+    if (T.minLines && lines.length < T.minLines) return "your program printed " + lines.length + " line(s), but the goal asks for " + T.minLines + ".";
+    if (T.expected !== undefined || T.expectedOutput !== undefined) return "the output is not exactly right yet. Compare it with the goal, character by character.";
     return "check the goal again, line by line.";
   }
   b2.addEventListener("click", async () => {
     o2.textContent = "running…";
     const r = await runPython(ed2.value);
-    if (passed(ed2.value, r)) {
+    if (T.isSelfVerified || passed(ed2.value, r)) {
       o2.textContent = r.out; o2.classList.remove("err"); o2.classList.add("win");
       cel.hidden = false; cel.scrollIntoView({ behavior: "smooth", block: "center" });
     } else {

@@ -194,5 +194,122 @@ export const LESSONS = [
       solution: 'first = "Ada"\nlast = "Lovelace"\nfull = first + " " + last\nprint(full)\nprint(full.upper( ))\nprint(len(full))'
     },
     celebrate: "Four lessons down. You can now join, count and reshape text. Next up: f-strings, a cleaner way to mix text and numbers."
+  },
+  {
+    id: "05",
+    label: "LESSON 05",
+    title: "Modern String Formatting",
+    titleIsCode: false,
+    sub: "Stop gluing text together by hand. Write the sentence once and let Python fill in the blanks.",
+    uses: "USES: print( ), variables, strings, + and the comma, maths, len( ) and methods.",
+    blocks: [
+      { type: "section", num: "01", title: "The problem", body: "Last lesson you met two ways to mix text and numbers, and both have a weakness. Gluing with + crashes as soon as a number is involved. The comma works, but it is hard to read, you can't control the spaces, and it can't be stored as one string. Gluing sentences from pieces is slow and easy to get wrong. Python has a cleaner way.", code: 'name = "Ada"\nage = 20\nprint("Hi", name + ",", "you are", age)', out: "Hi Ada, you are 20", oldnew: { oldLabel: "CRASHES", newLabel: "WORKS", old: 'print("Hi " + name + ", you are " + age)   # TypeError', new: 'print(f"Hi {name}, you are {age}")   # Hi Ada, you are 20' } },
+      { type: "section", num: "02", title: "The f-string", body: "Put the letter f right before the opening quote. Then write your variables inside curly braces { }. The f tells Python this string has blanks to fill, and Python swaps each { } for what is in the box. The number needed no conversion, and the spaces are exactly where you typed them.", code: 'name = "Ada"\nage = 20\nprint(f"Hi {name}, you are {age}")', out: "Hi Ada, you are 20", metaphor: "An f-string is a form letter: \"Dear {name}, your order of {item} has shipped.\" You write it once, and the blanks fill in with each person's details. Where it stops working: in a real form letter, someone else fills in the blanks. Here Python reads the current value from the variable.", oldnew: { oldLabel: "OLD HABIT", newLabel: "MODERN", old: '"Hi %s" % name   # old tutorials', new: 'f"Hi {name}"   # modern' }, tip: "Old tutorials also teach \"Hi {}\".format(name). They still work, but the blank and its value sit far apart, which makes them harder to read. In an f-string the blank and its value are in the same place." },
+      { type: "blueprint", intro: "Blueprint 1 of 1: the f-string. Tap each piece.", code: [
+        { t: "print", kind: "func", note: "Show something on screen." },
+        { t: "(", kind: "paren", note: "Open parenthesis." },
+        { t: "f", kind: "operator", note: "The magic letter. It goes right before the opening quote and tells Python: this string has blanks. Without it, the braces are just text." },
+        { t: '"Hi ', kind: "string", note: "The string starts. 'Hi ' is normal text, shown exactly as typed." },
+        { t: "{name}", kind: "var", note: "A blank. Python opens the box called name and puts what is inside right here." },
+        { t: '"', kind: "string", note: "The string ends." },
+        { t: ")", kind: "paren", note: "Close parenthesis." }
+      ] },
+      { type: "section", num: "03", title: "Forgetting the f", body: "This is the most common mistake. Without the f, the braces are ordinary characters and Python shows them as they are. Compare the two lines below.", code: 'name = "Ada"\nprint("Hi {name}")\nprint(f"Hi {name}")', out: "Hi {name}\nHi Ada", tip: "If you ever see curly braces in your output, you forgot the f." },
+      { type: "section", num: "04", title: "Maths inside the braces", body: "The braces can hold more than a variable name. They can hold a calculation, and Python works it out first. You can also use the tools from Lesson 4, like methods and len( ). The braces act as a small workspace: Python works out whatever is inside, then drops the answer into the sentence.", code: 'name = "ada"\nage = 20\nprint(f"Next year you will be {age + 1}")\nprint(f"{age} times 2 is {age * 2}")\nprint(f"{name.upper()} has {len(name)} letters")', out: "Next year you will be 21\n20 times 2 is 40\nADA has 3 letters", tip: "Keep the braces short. If the calculation is long, work it out first, store it in a variable, and put the variable in the braces. That is easier to read." },
+      { type: "section", num: "05", title: "Controlling decimals", body: "Python shows 4.5 as 4.5, but nobody writes a price that way. To set the number of decimals, add :.2f inside the braces, after the name. Reading it: the : means 'format this', .2 means '2 digits after the decimal point', and f means 'as a decimal number'. The number is rounded only when shown. The variable itself does not change.", code: 'price = 4.5\nprint(f"Price: {price}")\nprint(f"Price: {price:.2f}")\nprint(f"One third: {10 / 3:.2f}")', out: "Price: 4.5\nPrice: 4.50\nOne third: 3.33", tip: "You don't need to memorize the other options. :.2f covers money, averages and most everyday cases." },
+      { type: "section", num: "06", title: "Errors in f-strings", body: "Misspell a variable name inside the braces and Python stops with a NameError. This is normal, and it is useful: the message tells you exactly what Python could not find. Here it says there is no box called nme, so the fix is to check the spelling.", code: 'name = "Ada"\nprint(f"Hi {nme}")', out: "NameError: name 'nme' is not defined", displayOnly: true },
+      { type: "section", num: "07", title: "Bonus: new lines", body: "A \\n inside a string starts a new line. A backslash followed by n counts as one special character, not two. A \\t adds a wide gap, called a tab, in the same way. Both work inside f-strings too.", code: 'name = "Ada"\nage = 20\nprint(f"Name: {name}\\nAge: {age}")\nprint(f"Name:\\t{name}")', out: "Name: Ada\nAge: 20\nName:\tAda", tip: "This step is a bonus. You can skip it without missing anything in the lessons that follow." },
+      { type: "quiz", num: "08", title: "Quick quiz: what does this print?", question: "What does print(f\"{2 + 3}\") show? Decide first, then check.", options: [
+        { code: "2 + 3", correct: false },
+        { code: "5", correct: true },
+        { code: "an error", correct: false }
+      ], right: "Correct! Python works out the maths inside the braces, then puts the answer in.", wrong: "Not quite. The braces are a workspace: Python calculates what is inside first, and the answer goes into the sentence." },
+      { type: "quiz", num: "09", title: "Quick quiz: what is missing?", question: "This code prints Hello {name} instead of Hello Ada. What fixes it?", options: [
+        { code: "put f before the opening quote", correct: true },
+        { code: "put + between Hello and name", correct: false },
+        { code: "remove the quotes", correct: false }
+      ], right: "Correct! Without the f, the braces are plain text.", wrong: "Not quite. Python only fills in the blanks when the string starts with f. Look at the first character before the opening quote." }
+    ],
+    tryIt: { intro: "Six experiments. Guess the output BEFORE you press Run each time. 1) Change the name and age to your own. 2) Change :.2f to :.1f, then :.0f. What happens to the decimals? 3) Add print(f\"In 10 years: {age + 10}\"). 4) Add print(f\"{name.upper()}\"). 5) Delete the f from the first print. What changes? 6) Misspell name inside the braces on purpose and read the error.", starter: 'name = "Ada"\nage = 20\nprice = 4.5\nprint(f"{name} is {age}")\nprint(f"Price: {price:.2f}")' },
+    task: {
+      prompt: "Make a receipt. Store these values:\nitem = \"Notebook\"\nprice = 3.5\nquantity = 4\n\nWork out the total, then print exactly four lines using f-strings:\nItem: Notebook\nPrice: 3.50\nQuantity: 4\nTotal: 14.00",
+      minLines: 4,
+      expectedOutput: "Item: Notebook\nPrice: 3.50\nQuantity: 4\nTotal: 14.00",
+      sourceMustInclude: [":.2f"],
+      sourceMustIncludeAny: ["f\"", "f'"],
+      hint: "Work out total = price * quantity first. Then print each line with an f-string, and add :.2f to the money values.",
+      solution: 'item = "Notebook"\nprice = 3.5\nquantity = 4\ntotal = price * quantity\nprint(f"Item: {item}")\nprint(f"Price: {price:.2f}")\nprint(f"Quantity: {quantity}")\nprint(f"Total: {total:.2f}")'
+    },
+    celebrate: "Five lessons down. Your sentences now fill themselves in. Next up: input, where the blanks get filled by the person at the keyboard."
+  },
+  {
+    id: "06",
+    label: "LESSON 06",
+    title: "Getting User Input",
+    titleIsCode: false,
+    sub: "Until now your programs talked. Now they listen.",
+    uses: "USES: print( ), variables, strings, f-strings, len( ).",
+    blocks: [
+      { type: "section", num: "01", title: "Programs that ask", body: "Every program so far does the same thing every time you run it. The name is written inside the code, so to change it you have to edit the code. Real programs ask the person using them. Python's tool for that is a function called input( ). When Python reaches input( ), it pauses, waits for the person to type something, and continues when they press Enter." },
+      { type: "blueprint", intro: "Blueprint 1 of 1: the input. Tap each piece.", code: [
+        { t: "name", kind: "var", note: "A variable: the box that will hold the answer." },
+        { t: " = ", kind: "assign", note: "Put the right side into the box on the left." },
+        { t: "input", kind: "func", note: "A function that pauses the program and waits for typing." },
+        { t: "(", kind: "paren", note: "Open parenthesis." },
+        { t: '"What is your name? "', kind: "string", note: "The prompt: the question shown to the person." },
+        { t: ")", kind: "paren", note: "Close parenthesis. When Enter is pressed, the typed text replaces input(...) and goes into the box." }
+      ] },
+      { type: "section", num: "02", title: "The prompt is just a string", body: "The text inside the brackets is the question the person sees. It's an ordinary string. Tip: put a space at the end of the prompt, inside the quotes. Without it, the person's typing starts right against the question mark.", code: 'food = input("What is your favourite food? ")\nprint(f"{food} is a great choice.")', out: "(Waiting for input...)" },
+      { type: "section", num: "03", title: "The catch: everything is text", body: "Here is the surprise. Try asking for a number. If the person types 25, and you try to add 10, Python crashes. Why? Because input( ) ALWAYS gives you text (a string). It doesn't know you wanted a number. It treats '25' as the letters '2' and '5', not the number twenty-five.", code: 'age = input("How old are you? ")\nprint(f"In 10 years you will be {age + 10}")', out: "TypeError: can only concatenate str (not \"int\") to str", tip: "Don't worry about the fix yet. It's one small function, and it's the whole point of the next lesson. For now, remember: input( ) always gives text." },
+      { type: "section", num: "04", title: "The silent bug", body: "Sometimes it doesn't crash, it just does the wrong thing. If you ask for two numbers and add them, Python glues the text together instead of doing maths. '5' + '3' becomes '53', not 8. This is the same trap from Lesson 4.", code: 'x = input("First number: ")\ny = input("Second number: ")\nprint(x + y)', out: "(Waiting for input...)" },
+      { type: "quiz", num: "05", title: "Quick quiz: what does this show?", question: "The person types 4. What does this print?\nx = input(\"Number: \")\nprint(x * 3)", options: [
+        { code: "12", correct: false },
+        { code: "444", correct: true },
+        { code: "an error", correct: false }
+      ], right: "Correct! input( ) returns text, so x is '4', and text times 3 repeats it.", wrong: "Not quite. Remember the rule: whatever the person types, input( ) gives you text." }
+    ],
+    tryIt: { intro: "Run this code. When the input box appears at the bottom of the screen, type your name and press Enter (or click the button).", starter: 'name = input("What is your name? ")\nprint(f"Nice to meet you, {name}!")' },
+    task: {
+      prompt: "Write a program that asks for a name and a city.\n1. Ask: 'Your name: ' and store it.\n2. Ask: 'Your city: ' and store it.\n3. Print: 'Hello, [name] from [city]!'\n4. Print: 'Your name has [length] letters.'\n\nRun it. Type 'Ada' and 'Dhaka'. If the output matches exactly, you win.",
+      isSelfVerified: true,
+      solution: 'name = input("Your name: ")\ncity = input("Your city: ")\nprint(f"Hello, {name} from {city}!")\nprint(f"Your name has {len(name)} letters.")'
+    },
+    celebrate: "Six lessons down. Your programs can now ask questions and listen. Next up: why Python thinks your age is text, and how to convince it otherwise."
+  },
+  {
+    id: "07",
+    label: "LESSON 07",
+    title: "Type Conversion",
+    titleIsCode: false,
+    sub: "Python thinks your age is text. Time to set it straight.",
+    uses: "USES: print( ), variables, strings, numbers, f-strings, input( ).",
+    blocks: [
+      { type: "section", num: "01", title: "Three kinds of data", body: "You have met three kinds of values: \"hello\" is a string (str), text. 25 is an integer (int), a whole number. 4.5 is a float, a number with decimals. type( ) tells you which one you have. \"25\" and 25 look almost the same, but to Python they are different things. That is why input( ) caused trouble last lesson: it hands you \"25\", the text, when you wanted 25, the number.", code: 'print(type("25"))\nprint(type(25))\nprint(type(4.5))', out: "<class 'str'>\n<class 'int'>\n<class 'float'>", tip: "type( ) is a detective tool. When something behaves strangely, print its type." },
+      { type: "blueprint", intro: "Blueprint 1 of 1: the conversion. Tap each piece.", code: [
+        { t: "age", kind: "var", note: "The box that will hold the answer." },
+        { t: " = ", kind: "assign", note: "Put the right side into the box on the left." },
+        { t: "int", kind: "func", note: "Converts whatever is inside its brackets into a whole number." },
+        { t: "(", kind: "paren", note: "Open int's brackets." },
+        { t: 'input("How old are you? ")', kind: "func", note: "Asks the question and gives back the typed text. Python does this part FIRST, because it is inside." },
+        { t: ")", kind: "paren", note: "Close int. The text becomes a number, and then it goes into the box." }
+      ] },
+      { type: "section", num: "02", title: "int( ): text to whole number", body: "int( ) converts text that looks like a whole number into a real number. This is last lesson's crash, fixed: the answer arrives as text, int( ) turns it into a number, and only then does the maths happen. The same wrap fixes the 53: two converted answers add instead of gluing.", code: 'age = int(input("How old are you? "))\nprint(f"In 10 years you will be {age + 10}")', out: "In 10 years you will be 35", metaphor: "int( ) is a currency exchange booth: you hand in one form of something and get the same amount back in another form. Where it stops working: an exchange booth takes any money, but int( ) refuses things that are not whole numbers.", oldnew: { oldLabel: "GLUES", newLabel: "ADDS", old: 'x + y   # "5" + "3" gives "53"', new: 'int(x) + int(y)   # 8' } },
+      { type: "section", num: "03", title: "When int( ) refuses", body: "int( ) cannot turn \"hello\" into a number, and it says so with a ValueError. That is reasonable: there is no number hiding in that text. For now just type valid numbers. There is a proper way to handle bad input, and it comes in a later lesson.", code: 'int("hello")', out: "ValueError: invalid literal for int() with base 10: 'hello'", displayOnly: true },
+      { type: "section", num: "04", title: "float( ): text to decimal", body: "For numbers that might have decimals, use float( ). Watch out: int( ) cannot handle text with a decimal point, even though 4.5 is a number. Rule of thumb: if the value might have decimals (a price, a height), use float( ). If it is always whole (an age, a quantity), use int( ).", code: 'price = float(input("Price: "))\nprint(f"With tax: {price * 1.1:.2f}")', out: "With tax: 4.95", oldnew: { oldLabel: "CRASHES", newLabel: "WORKS", old: 'int("4.5")   # ValueError', new: 'float("4.5")   # 4.5' }, tip: "int( ) on a real decimal number cuts the decimals off instead of rounding: int(4.9) gives 4." },
+      { type: "section", num: "05", title: "str( ): number to text", body: "The reverse also exists. str( ) turns a number into text. len( ) only works on text, and str(12345) is the text \"12345\", which has 5 characters. Older tutorials use str( ) to glue numbers into sentences. It works, but you already have f-strings, which are cleaner and need no conversion at all.", code: 'print(len(str(12345)))', out: "5", oldnew: { oldLabel: "OLD HABIT", newLabel: "MODERN", old: '"Age: " + str(20)', new: 'f"Age: {20}"' } },
+      { type: "quiz", num: "06", title: "Quick quiz: which line works?", question: "The person types 4.5 into x. Which line turns it into a number without crashing?", options: [
+        { code: "int(x)", correct: false },
+        { code: "float(x)", correct: true },
+        { code: "str(x)", correct: false }
+      ], right: "Correct! float( ) handles decimals. int( ) cannot take text with a decimal point, and str( ) keeps it as text.", wrong: "Think about what 4.5 is. It has a decimal point, so which of the three can handle that?" }
+    ],
+    tryIt: { intro: "Guess before you run. 1) Add print(age * 2) and compare it with last lesson's 2525. 2) Add print(type(age)), then remove the int( ) wrap and check again. 3) Change int to float and enter 25: what does age + 1 show now? 4) Enter hello and read the error. It is normal: the message says exactly what went wrong.", starter: 'age = int(input("How old are you? "))\nprint(f"Next year you will be {age + 1}")' },
+    task: {
+      prompt: "Price check. Ask for a price (it might have decimals) and a quantity (always a whole number), then print the total with two decimals.\nRun it twice to prove it works:\nFirst run: type 3.5 and 4. You must see Total: 14.00\nSecond run: type 2.5 and 3. You must see Total: 7.50\nIf both runs match, you win.",
+      isSelfVerified: true,
+      hint: "Use float( ) for the price and int( ) for the quantity, multiply them, and finish with an f-string and :.2f.",
+      solution: 'price = float(input("Price: "))\nquantity = int(input("Quantity: "))\ntotal = price * quantity\nprint(f"Total: {total:.2f}")'
+    },
+    celebrate: "Seven lessons down. Python speaks text and numbers, and you are the translator. Next up: booleans, where your programs learn to answer yes or no."
   }
 ];
