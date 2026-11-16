@@ -160,11 +160,7 @@ function lessonPage(L) {
     '  <a class="wordmark" href="/index.html">PyBlueprint</a>\n' +
     '  <nav class="header-nav">\n' +
     '    <a class="nav-link" href="/index.html#curriculum">Lessons</a>\n' +
-    '    <button class="nav-link" id="about-toggle" aria-expanded="false">About</button>\n' +
-    '    <div class="about-panel" id="about-panel">\n' +
-    '      <p class="made-by">Made by — Nobody</p>\n' +
-    "      <p>More about this project coming later.</p>\n" +
-    "    </div>\n" +
+    '    <a class="nav-link" href="/about.html">About</a>\n' +
     "  </nav>\n" +
     "</header>\n" +
     '<main class="lesson-page" id="lesson-page">\n' +
@@ -335,6 +331,7 @@ export function buildAll() {
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
     "  <url><loc>" + esc(SITE_URL + "/") + "</loc><lastmod>" + today + "</lastmod></url>"];
   if (EXAM_1) sitemap.push("  <url><loc>" + esc(SITE_URL + "/exam.html") + "</loc><lastmod>" + today + "</lastmod></url>");
+  sitemap.push("  <url><loc>" + esc(SITE_URL + "/about.html") + "</loc><lastmod>" + today + "</lastmod></url>");
   for (const L of LESSONS) {
     sitemap.push("  <url><loc>" + esc(SITE_URL + lessonUrl(L)) + "</loc><lastmod>" + today + "</lastmod></url>");
   }
@@ -360,6 +357,13 @@ export function buildAll() {
     EXAM_1 && EXAM_1.sub ? EXAM_1.sub : "Test what you learned in Lessons 1 to 7."));
   exam = ensureReport(exam, "exam");
   fs.writeFileSync(examPath, exam, "utf8");
+
+  const aboutPath = path.join(ROOT, "about.html");
+  let about = fs.readFileSync(aboutPath, "utf8");
+  about = replaceMeta(about, metaBlock("/about.html", "About — Almost Nobody | " + SITE_NAME,
+    "Why this free Python course exists, who makes it, and what is coming next."));
+  about = ensureReport(about, "exam");
+  fs.writeFileSync(aboutPath, about, "utf8");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

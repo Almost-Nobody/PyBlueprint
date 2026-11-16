@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://REPLACE_WITH_YOUR_DOMAIN/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://REPLACE_WITH_YOUR_DOMAIN/exam.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://REPLACE_WITH_YOUR_DOMAIN/about.html</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://REPLACE_WITH_YOUR_DOMAIN/lessons/01-print-hello-world.html</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://REPLACE_WITH_YOUR_DOMAIN/lessons/02-comments-variables.html</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://REPLACE_WITH_YOUR_DOMAIN/lessons/03-numbers-mathematics.html</loc><lastmod>2026-11-16</lastmod></url>
