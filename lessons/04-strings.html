@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strings — Lesson 4 for beginners | PyBlueprint</title>
+<meta name="description" content="Text is more than words in quotes. Learn to join it, measure it, and reshape it.">
+<link rel="canonical" href="https://REPLACE_WITH_YOUR_DOMAIN/lessons/04-strings.html">
+<meta property="og:site_name" content="PyBlueprint">
+<meta property="og:title" content="Strings — Lesson 4 for beginners | PyBlueprint">
+<meta property="og:description" content="Text is more than words in quotes. Learn to join it, measure it, and reshape it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://REPLACE_WITH_YOUR_DOMAIN/lessons/04-strings.html">
+<meta property="og:image" content="https://REPLACE_WITH_YOUR_DOMAIN/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Strings — Lesson 4 for beginners | PyBlueprint">
+<meta name="twitter:description" content="Text is more than words in quotes. Learn to join it, measure it, and reshape it.">
+<meta name="twitter:image" content="https://REPLACE_WITH_YOUR_DOMAIN/og.png">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_YOUR_TOKEN"}'></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fraunces:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site-header.css">
+<link rel="stylesheet" href="/css/lesson.css">
+</head>
+<body data-lesson="04">
+<header class="site-header">
+  <a class="wordmark" href="/index.html">PyBlueprint</a>
+  <nav class="header-nav">
+    <a class="nav-link" href="/index.html#curriculum">Lessons</a>
+    <button class="nav-link" id="about-toggle" aria-expanded="false">About</button>
+    <div class="about-panel" id="about-panel">
+      <p class="made-by">Made by — Nobody</p>
+      <p>More about this project coming later.</p>
+    </div>
+  </nav>
+</header>
+<main class="lesson-page" id="lesson-page">
+  <p class="ep-label" id="ep-label">LESSON 04</p>
+  <h1 class="ep-title" id="ep-title">Strings</h1>
+  <p class="ep-sub" id="ep-sub">Text is more than words in quotes. Learn to join it, measure it, and reshape it.</p>
+  <p class="ep-uses" id="ep-uses">USES: print( ), variables, quotation marks, the * operator from Lesson 3.</p>
+<section class="sec"><p class="sec-num">01</p><h3>Strings are text</h3><p>Anything inside quotation marks is a string. A string is Python's word for text: names, sentences, even a single letter. You have used strings in every lesson so far. Now you learn what you can do with them. Look at the second line below: &quot;123&quot; has quotes, so it is text that happens to look like a number, not a number you can do maths with.</p><div class="code-line"><span class="code-tag">INPUT</span>print(&quot;Python&quot;)
+print(&quot;123&quot;)
+print(&quot;hello there!&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Python
+123
+hello there!</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>A string is like one row of cells in a spreadsheet. Each cell holds exactly one character: a letter, a space, a digit or a symbol. The cells are in a fixed order, and each one has a position. Where it stops working: in a spreadsheet you can retype a single cell. In Python you can't edit a string in place. You make a new string instead. You will see this in Step 08.</div></section>
+<section class="sec"><p class="sec-num">02</p><h3>Single or double quotes</h3><p>Python accepts both &quot;double&quot; and 'single' quotes, and they do the same job. Pick one style and stay consistent. The only rule: the quote that opens the string must be the same kind that closes it. Having both lets you put one kind of quote inside the other.</p><div class="code-line"><span class="code-tag">INPUT</span>print(&quot;It's a nice day&quot;)
+print('She said &quot;hi&quot;')</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>It's a nice day
+She said &quot;hi&quot;</div><div class="tip"><span class="tip-tag">TIP</span>If your text contains an apostrophe (like It's), wrap it in double quotes. If it contains double quotes, wrap it in single quotes.</div></section>
+<div class="bp-box" data-bi="2"><p class="bp-label">BLUEPRINT · TAP OR HOVER EACH PIECE</p><div class="bp-container"><div class="bp-line"><button class="bp-token bp-var" data-ti="0">full</button><button class="bp-token bp-assign" data-ti="1"> = </button><button class="bp-token bp-var" data-ti="2">first</button><button class="bp-token bp-operator" data-ti="3"> + </button><button class="bp-token bp-string" data-ti="4">&quot; &quot;</button><button class="bp-token bp-operator" data-ti="5"> + </button><button class="bp-token bp-var" data-ti="6">last</button></div><div class="bp-line"><button class="bp-token bp-func" data-ti="8">print</button><button class="bp-token bp-paren" data-ti="9">(</button><button class="bp-token bp-var" data-ti="10">full</button><button class="bp-token bp-paren" data-ti="11">)</button></div></div><p class="bp-note">Blueprint 1 of 2: joining. Tap each piece.</p></div>
+<section class="sec"><p class="sec-num">03</p><h3>Joining strings with +</h3><p>You already know + adds numbers. Put it between two strings and it joins them into one new string. You don't need to remember the technical word for this. Just remember the idea: glue.</p><div class="code-line"><span class="code-tag">INPUT</span>first = &quot;Ada&quot;
+last = &quot;Lovelace&quot;
+print(first + &quot; &quot; + last)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Ada Lovelace</div><div class="tip"><span class="tip-tag">TIP</span>Remove the &quot; &quot; and you get AdaLovelace. No space appears unless you put one there.</div></section>
+<section class="sec"><p class="sec-num">04</p><h3>The comma in print( )</h3><p>There is a second way to put text side by side, and you may have seen it: a comma between things inside print( ). It looks like + but it does a different job. + makes one new string and adds no space. The comma does not join anything. It hands print( ) several separate things, and print( ) puts a space between them when it shows them. That is why the comma can show a number next to text, which + cannot do.</p><div class="code-line"><span class="code-tag">INPUT</span>print(&quot;Hello&quot;, &quot;World&quot;)
+print(&quot;Age:&quot;, 20)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Hello World
+Age: 20</div><div class="tip"><span class="tip-tag">TIP</span>For now, use the comma only inside print( ). Why a comma behaves differently in other places is a story for a later lesson.</div></section>
+<section class="sec"><p class="sec-num">05</p><h3>Repeating with *</h3><p>In Lesson 3, * multiplied numbers. Between a string and a whole number, it repeats the string. The same symbol does a different job depending on what is next to it. That is common in Python, and you will meet it again.</p><div class="code-line"><span class="code-tag">INPUT</span>print(&quot;ha&quot; * 3)
+print(&quot;-&quot; * 20)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>hahaha
+--------------------</div></section>
+<div class="bp-box" data-bi="6"><p class="bp-label">BLUEPRINT · TAP OR HOVER EACH PIECE</p><div class="bp-container"><div class="bp-line"><button class="bp-token bp-var" data-ti="0">name</button><button class="bp-token bp-assign" data-ti="1"> = </button><button class="bp-token bp-string" data-ti="2">&quot;Python&quot;</button></div><div class="bp-line"><button class="bp-token bp-func" data-ti="4">print</button><button class="bp-token bp-paren" data-ti="5">(</button><button class="bp-token bp-func" data-ti="6">len</button><button class="bp-token bp-paren" data-ti="7">(</button><button class="bp-token bp-var" data-ti="8">name</button><button class="bp-token bp-paren" data-ti="9">)</button><button class="bp-token bp-paren" data-ti="10">)</button></div></div><p class="bp-note">Blueprint 2 of 2: measuring. Tap each piece.</p></div>
+<section class="sec"><p class="sec-num">06</p><h3>How long is it? len( )</h3><p>len( ) is a function, like print( ). You put a string between its brackets and it gives you back the length: how many characters (cells) it has.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;Python&quot;
+print(len(name))
+print(len(&quot;Hi there&quot;))</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>6
+8</div><div class="tip"><span class="tip-tag">TIP</span>Spaces count as characters. &quot;Hi there&quot; has 8: two for Hi, one space, five for there.</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>len( ) is counting the filled cells in the row.</div></section>
+<section class="sec"><p class="sec-num">07</p><h3>Positions start at 0</h3><p>Every character has a position, and Python starts counting at 0, not 1. The first character is at position 0. To grab one character, write the string, then the position in square brackets. A negative number counts from the end, so name[-1] is always the last character, without needing to know the length.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;Python&quot;
+print(name[0])
+print(name[5])
+print(name[-1])</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>P
+n
+n</div><div class="tip"><span class="tip-tag">TIP</span>name[6] is an error, because there is no position 6: a 6-letter word has positions 0 to 5. Beginners hit this constantly, and it is a good first error to see on purpose.</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>Go back to the row of spreadsheet cells. Where it stops working: a spreadsheet labels its first cell 1 (or A). Python labels it 0, because the position means 'how many steps from the start'. The first character is 0 steps away.</div></section>
+<section class="sec"><p class="bp-label">EVERY CHARACTER HAS A POSITION</p><div class="letterrow"><div class="lr-cell"><span class="lr-ch">P</span><span class="lr-pos">0</span><span class="lr-neg">-6</span></div><div class="lr-cell"><span class="lr-ch">y</span><span class="lr-pos">1</span><span class="lr-neg">-5</span></div><div class="lr-cell"><span class="lr-ch">t</span><span class="lr-pos">2</span><span class="lr-neg">-4</span></div><div class="lr-cell"><span class="lr-ch">h</span><span class="lr-pos">3</span><span class="lr-neg">-3</span></div><div class="lr-cell"><span class="lr-ch">o</span><span class="lr-pos">4</span><span class="lr-neg">-2</span></div><div class="lr-cell"><span class="lr-ch">n</span><span class="lr-pos">5</span><span class="lr-neg">-1</span></div></div></section>
+<section class="sec"><p class="sec-num">08</p><h3>Counting from the end</h3><p>Positive positions count from the left, starting at 0. Negative positions count from the right, and the last character is -1 (not -0, because -0 is just 0, and that spot is already taken). So name[-1] is always the last character, name[-2] the one before it, and in a 6-letter word name[-6] is the first. The grey numbers in the letter row above are exactly this idea, drawn.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;Python&quot;
+print(name[-1])
+print(name[-2])
+print(name[-6])</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>n
+o
+P</div><div class="tip"><span class="tip-tag">TIP</span>You never need the length to get the last character. name[-1] works on every string, forever.</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>A queue of people: you can number them from the front (0, 1, 2) or from the back (-1 is the last person in the queue).</div></section>
+<section class="sec"><p class="sec-num">09</p><h3>Methods: upper( ), lower( ), title( )</h3><p>A method is a function that belongs to a string. You write the string, then a dot, then the method name. .upper( ) always makes every letter uppercase. .lower( ) always makes every letter lowercase. .title( ) makes the first letter of each word uppercase and the rest lowercase. Look at the last line of the output: name is still the original.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;ada lovelace&quot;
+print(name.upper( ))
+print(name.title( ))
+print(name)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>ADA LOVELACE
+Ada Lovelace
+ada lovelace</div><div class="tip"><span class="tip-tag">TIP</span>Methods don't change the original string. They give back a new one. To keep the new one, put it back in a box with name = name.upper( ). This is the spreadsheet row from Step 01: you can't edit a string in place, you make a new one.</div></section>
+<section class="sec"><div class="varbox" data-bi="12"><span class="varbox-label">name</span><span class="varbox-value">(empty box)</span></div><div class="code-line"><span class="code-tag">INPUT</span><span class="varbox-code">(nothing run yet)</span></div><button class="btn-run" type="button">Run next line</button></section>
+<section class="sec"><p class="sec-num">10</p><h3>Text and numbers don't mix with +</h3><p>Here is the thing every beginner meets sooner or later. Try to glue text and a number together with +, and Python stops with an error: it cannot glue text to a number. Some older tutorials work around this with extra functions or %s. You won't need them. Right now you have a working fix from Step 04, the comma. The nicer fix arrives in the next lesson.</p><div class="oldnew"><div class="old"><span class="tag">CRASHES</span>print(&quot;Age: &quot; + 20)   # TypeError</div><div class="new"><span class="tag">WORKS</span>print(&quot;Age:&quot;, 20)   # Age: 20</div></div></section>
+<section class="sec"><p class="sec-num">11</p><h3>Quick quiz: what does this print?</h3><p>What does print(&quot;5&quot; + &quot;3&quot;) show? Decide first, then check.</p><div class="quiz-box" data-bi="14"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">8</button><button class="quiz-opt" type="button" data-oi="1">53</button><button class="quiz-opt" type="button" data-oi="2">an error</button></div><p class="quiz-msg" hidden></p></div></section>
+<section class="sec"><p class="sec-num">12</p><h3>Quick quiz: comma or plus?</h3><p>What does print(&quot;5&quot;, &quot;3&quot;) show? Decide first, then check.</p><div class="quiz-box" data-bi="15"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">53</button><button class="quiz-opt" type="button" data-oi="1">8</button><button class="quiz-opt" type="button" data-oi="2">5 3</button></div><p class="quiz-msg" hidden></p></div></section>
+  <div id="task-slot"></div>
+  <div id="report-slot"><a class="report-link" href="mailto:REPLACE_WITH_YOUR_EMAIL@example.com?subject=PyBlueprint%20feedback">Report a mistake or suggest a lesson</a></div>
+</main>
+<script type="module" src="/js/site-header.js"></script>
+<script type="module" src="/js/hydrate-lesson.js"></script>
+<script type="module" src="/js/task.js"></script>
+<div id="py-input-overlay">
+  <span id="py-input-label"></span>
+  <input type="text" id="py-input-field" autocomplete="off">
+  <button id="py-input-submit" onclick="window.submitInput()">Enter</button>
+</div>
+</body>
+</html>

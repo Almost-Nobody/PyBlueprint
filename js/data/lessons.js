@@ -311,5 +311,172 @@ export const LESSONS = [
       solution: 'price = float(input("Price: "))\nquantity = int(input("Quantity: "))\ntotal = price * quantity\nprint(f"Total: {total:.2f}")'
     },
     celebrate: "Seven lessons down. Python speaks text and numbers, and you are the translator. Next up: booleans, where your programs learn to answer yes or no."
+  },
+  {
+    id: "08",
+    label: "LESSON 08",
+    title: "Booleans & Comparisons",
+    titleIsCode: false,
+    sub: "Python learns to answer yes or no.",
+    uses: "USES: print( ), variables, strings and .lower( ), numbers, input( ), int( ), type( ).",
+    blocks: [
+      { type: "section", num: "01", title: "Yes or no", body: "So far every value has been text or a number. There is a third kind with only two possible values: True and False. It is called a boolean, bool for short. Two rules: capital first letter, because true does not work; and no quotes, because \"True\" is just text that spells the word.", code: 'print(True)\nprint(False)\nprint(type(True))', out: "True\nFalse\n<class 'bool'>", oldnew: { oldLabel: "CRASHES", newLabel: "WORKS", old: "print(true)   # NameError: name 'true' is not defined", new: "print(True)   # True" }, tip: "print(type(\"True\")) says str, not bool. Quotes make text, even when the text spells a boolean." },
+      { type: "section", num: "02", title: "Asking questions with comparisons", body: "You rarely type True or False yourself. They arrive as answers to questions. A comparison is a question Python answers with a boolean: == asks 'equal?', != asks 'not equal?', > and < compare size, and >= and <= include the equal case. Python works out any maths first, then compares.", code: 'print(5 > 3)\nprint(5 < 3)\nprint(5 == 5)\nprint(5 != 5)\nprint(5 >= 5)\nprint(5 <= 4)', out: "True\nFalse\nTrue\nFalse\nTrue\nFalse", metaphor: "A comparison is a bouncer at a door: it checks one thing ('are you 18 or older?') and gives one of two answers, yes or no. Where it stops working: a bouncer also decides what happens next, who goes in and who doesn't. A comparison only gives the answer. Deciding what to do with it is the next lesson.", tip: "Python lets you chain comparisons like in maths: 1 < age < 20 asks 'is age between 1 and 20?' in one line." },
+      { type: "section", num: "03", title: "= and == are different", body: "The most common mistake in this lesson. One = puts a value into a box; it is an instruction and shows nothing. Two == asks whether two things are equal; it is a question and the answer is a boolean. They look alike and do completely different jobs.", code: 'age = 18\nprint(age == 18)\nprint(age == 20)', out: "True\nFalse", oldnew: { oldLabel: "STORES", newLabel: "ASKS", old: "age = 18   # puts 18 into the box", new: "age == 18   # asks: is it 18?" }, tip: "Read = out loud as 'put into'. Read == out loud as 'is it the same as?'. When something behaves strangely, check whether you wrote one = where you needed two." },
+      { type: "blueprint", intro: "Blueprint 1 of 1: storing an answer. Tap each piece.", code: [
+        { t: "is_adult", kind: "var", note: "The box that will hold the answer. A name that sounds like a question tells the reader it holds True or False." },
+        { t: " = ", kind: "assign", note: "Put the answer of the question into the box." },
+        { t: "age", kind: "var", note: "Python opens this box first and uses the number inside." },
+        { t: " >= ", kind: "operator", note: "The question: greater than or equal to?" },
+        { t: "18", kind: "number", note: "The number being compared." }
+      ] },
+      { type: "section", num: "04", title: "Keeping an answer in a box", body: "An answer is a value like any other, so it can go into a box. Python works out age >= 18 first, then puts the answer in. Watch the box below: it keeps the answer from the moment you asked. It does not update when age changes later.", code: 'age = 20\nis_adult = age >= 18\nprint(is_adult)', out: "True", tip: "The box holds a value, not a rule. To get a new answer, ask the question again. That is the labelled-box idea from Lesson 2." },
+      { type: "varbox", label: "is_adult", steps: [ { code: 'age = 20\nis_adult = age >= 18', value: "True" }, { code: 'age = 15   # the box does NOT update by itself', value: "True" }, { code: 'is_adult = age >= 18   # ask again', value: "False" } ] },
+      { type: "section", num: "05", title: "Comparing text", body: "== works on text too, character by character, and Python is not polite about case: \"Apple\" and \"apple\" are different to it. To compare without caring about capitals, put both sides in the same case first with .lower(), the method from Lesson 4.", code: 'name = "ADA"\nprint(name == "ada")\nprint(name.lower() == "ada")', out: "False\nTrue", tip: "name.lower() makes a new lowercase string for the comparison. name itself is not changed, exactly as in Lesson 4." },
+      { type: "section", num: "06", title: "Different kinds of data", body: "A number and text are never equal: 5 == \"5\" is False. But a whole number and a decimal with the same value are equal: 5 == 5.0 is True. This is the trap from Lessons 6 and 7: input( ) always gives text, so a typed 18 is \"18\" until you convert it.", code: 'age = "18"\nprint(age == 18)\nage = int(age)\nprint(age == 18)', out: "False\nTrue", oldnew: { oldLabel: "CRASHES", newLabel: "WORKS", old: "print(5 > \"3\")   # TypeError", new: "print(5 > int(\"3\"))   # True" }, tip: "< and > cannot order a number against text at all; they crash with TypeError. == does not crash, it just says False. Convert first and both behave." },
+      { type: "quiz", num: "07", title: "Quick quiz: what does this print?", question: "What does print(2 + 2 == 5 - 1) show?", options: [
+        { code: "True", correct: true },
+        { code: "False", correct: false },
+        { code: "an error", correct: false }
+      ], right: "Correct! Python works out the maths on each side first: 4 and 4. Then == asks if they are equal.", wrong: "The maths is calculated before the comparison. What are the two sides worth?" },
+      { type: "quiz", num: "08", title: "Quick quiz: what does this print?", question: "The person types 18. What does this print?\nage = input(\"Age: \")\nprint(age == 18)", options: [
+        { code: "True", correct: false },
+        { code: "False", correct: true },
+        { code: "an error", correct: false }
+      ], right: "Correct! input( ) gives the text \"18\", and text is never equal to the number 18. It would need int(input(\"Age: \")).", wrong: "Remember what input( ) always returns, whatever the person types." }
+    ],
+    tryIt: { intro: "Guess before each Run. 1) Change age to 18: which lines change? 2) Change >= to > with age 18. 3) Add print(\"cat\" == \"Cat\"), then compare with .lower() on both sides. 4) Add print(5 == \"5\") and print(5 == 5.0). 5) Add print(1 < age < 20). 6) Write print(true) with a small t and read the error. 7) Store is_adult = age >= 18, print it, change age, print is_adult again without asking again.", starter: 'age = 17\nprint(age >= 18)\nprint(age == 17)\nprint(age != 17)' },
+    task: {
+      prompt: "The entrance check. Ask for a name, then an age (a whole number), in that order. Print two lines:\n1. whether the age is 18 or older (True or False)\n2. whether the name is ada, ignoring capital letters (True or False)\nRun it with Ada and 20: you must see True then True. Run it with Sam and 18: True then False.",
+      minLines: 2,
+      sourceMustInclude: [">=", ".lower(", "int("],
+      hint: "Convert the age with int( ) before comparing. For the name, compare name.lower() with \"ada\".",
+      solution: 'name = input("Name: ")\nage = int(input("Age: "))\nprint(age >= 18)\nprint(name.lower() == "ada")'
+    },
+    celebrate: "Eight lessons down. Python can now answer yes or no. Next up: if, elif and else, where your programs start doing something with the answer."
+  },
+  {
+    id: "09",
+    label: "LESSON 09",
+    title: "Making Decisions",
+    titleIsCode: false,
+    sub: "Until now, your program ran every line, every time. Now it chooses.",
+    uses: "USES: variables, comparisons and True/False (Lesson 8), input( ) and int( ) (Lessons 6 and 7), .lower( ) (Lesson 4).",
+    blocks: [
+      { type: "section", num: "01", title: "The bouncer gets a job", body: "In Lesson 8 your bouncer learned to ask 'are you 18 or older?' and answer True or False. But the bouncer never did anything with the answer. This lesson fixes that. Read it like English: if age is at least 18, then print \"Welcome in\".", code: 'age = 20\nif age >= 18:\n    print("Welcome in")', out: "Welcome in", metaphor: "The if is the bouncer with a clipboard: he checks one rule, and if the answer is yes, the indented lines run. Where it stops working: a real bouncer can use judgment. Python can only follow the rule exactly as written.", tip: "Indentation is how Python knows which lines belong together. Many languages use brackets for this. Python uses spaces, which is why its code tends to look tidy." },
+      { type: "blueprint", intro: "Blueprint 1 of 1: the anatomy of an if. Tap each piece, including the empty gap at the start of the second line.", code: [
+        { t: "if", kind: "keyword", note: "A keyword, one of Python's own special words. It means: run the lines below, but only if the answer is True." },
+        { t: " age ", kind: "var", note: "Python opens the box called age and uses the number inside." },
+        { t: ">=", kind: "operator", note: "The condition: a comparison from Lesson 8, so it works out to True or False." },
+        { t: "18", kind: "number", note: "The number being compared." },
+        { t: ":", kind: "colon", note: "The colon ends the question. Think of it as 'then:'. Forgetting it is the most common mistake in this lesson." },
+        { t: "", kind: "break" },
+        { t: "    ", kind: "indent", note: "Four spaces. Indentation tells Python this line belongs to the if. The spaces are part of the code." },
+        { t: "print", kind: "func", note: "Runs only when the condition is True." },
+        { t: "(", kind: "paren", note: "Open parenthesis." },
+        { t: '"Welcome in"', kind: "string", note: "The text shown when the person is allowed in." },
+        { t: ")", kind: "paren", note: "Close parenthesis." }
+      ] },
+      { type: "section", num: "02", title: "When the answer is False", body: "What if the person is too young? The condition is False, so the indented line is skipped. But print(\"Done\") has no indentation, so it does not belong to the if. It runs every time.", code: 'age = 15\nif age >= 18:\n    print("Welcome in")\nprint("Done")', out: "Done", tip: "This is the key idea of the lesson: indented lines run only when the condition is True. Lines without indentation run no matter what." },
+      { type: "section", num: "03", title: "else, the other path", body: "Often you want one thing when the answer is True and something else when it is False. That is else. Exactly one of the two paths runs, never both and never neither.", code: 'age = 15\nif age >= 18:\n    print("Welcome in")\nelse:\n    print("Sorry, not yet")', out: "Sorry, not yet", metaphor: "A fork in the road: you take one way, and the roads join up again below.", tip: "else has no condition, because it catches everything that is left. It goes back to the same indentation as its if, and it also ends in a colon." },
+      { type: "section", num: "04", title: "elif, more than two paths", body: "Sometimes two paths are not enough. elif is short for 'else if'. Python checks the conditions from the top, one at a time. The first one that is True runs, and then Python skips the rest.", code: 'score = 72\nif score >= 90:\n    print("A")\nelif score >= 80:\n    print("B")\nelif score >= 70:\n    print("C")\nelse:\n    print("F")', out: "C", metaphor: "A price table at the post office: under 1 kg costs 5, under 5 kg costs 10, anything else 20. You read from the top and stop at the first line that fits. Where it stops working: a person can read every line before choosing. Python stops at the first match and never looks at the rest.", tip: "As many elif branches as you like, and the final else is optional." },
+      { type: "section", num: "05", title: "Order matters, because the first match wins", body: "What if the easy condition comes first? A score of 95 should be an A, but 95 >= 70 is True, so Python stops at the first branch and prints C. Put the strictest condition first.", code: 'score = 95\nif score >= 70:\n    print("C")\nelif score >= 90:\n    print("A")', out: "C" },
+      { type: "section", num: "06", title: "Decisions with input", body: "Now combine it with everything from earlier lessons. Notice the int( ): this is the trap from Lessons 7 and 8. input( ) gives text, and text is never equal to or greater than a number. Convert first, then compare.", code: 'age = int(input("How old are you? "))\nif age >= 18:\n    print("Welcome in")\nelse:\n    print("Sorry, not yet")', out: "Welcome in", tip: "Run it again in your head with 12: you get 'Sorry, not yet'. Same code, different path. That is the whole point." },
+      { type: "section", num: "07", title: "Decisions with text", body: "Text works too, and it is where .lower( ) earns its place. Without it, \"YES\" == \"yes\" is False, because Python is case-sensitive (Lesson 8). Lowercasing the answer first means every spelling of yes works.", code: 'answer = input("Do you like Python? ")\nanswer = answer.lower()\nif answer == "yes":\n    print("Great!")\nelse:\n    print("Give it time.")', out: "Great!" },
+      { type: "section", num: "08", title: "Reading error messages", body: "Three mistakes show up constantly, so here they are on purpose. Missing indentation gives an IndentationError: expected an indented block. A missing colon gives SyntaxError: expected ':'. One = instead of two gives a SyntaxError in which Python even guesses you meant ==. None of these mean you are doing badly. Python is pointing at the exact spot: read the message, look at the line it names, fix it.", code: 'age = 20\nif age >= 18:\nprint("Welcome in")', out: "IndentationError: expected an indented block after 'if' statement on line 2", displayOnly: true, tip: "Keep indentation consistent: always four spaces, never a mix of tabs and spaces. In the Run box, Tab now inserts four spaces for you, and Enter after a colon indents the next line automatically." },
+      { type: "quiz", num: "09", title: "Quick quiz: which branch runs?", question: "temp = 30\nif temp > 25:\n    print(\"Hot\")\nelif temp > 15:\n    print(\"Nice\")\nelse:\n    print(\"Cold\")\nWhat prints?", options: [
+        { code: "Hot", correct: true },
+        { code: "Nice", correct: false },
+        { code: "Hot and Nice", correct: false },
+        { code: "Cold", correct: false }
+      ], right: "Correct! 30 > 25 is True, so Python prints Hot and skips the rest, even though 30 > 15 is also True.", wrong: "Remember: the first True branch wins, and the others are never checked." },
+      { type: "quiz", num: "10", title: "Quick quiz: one if or two?", question: "x = 5\nif x > 3:\n    print(\"A\")\nif x > 4:\n    print(\"B\")\nelse:\n    print(\"C\")\nWhat prints?", options: [
+        { code: "A", correct: false },
+        { code: "A and B on two lines", correct: true },
+        { code: "A and C on two lines", correct: false },
+        { code: "A, B and C", correct: false }
+      ], right: "Correct! The second if is not connected to the first, because it is not an elif. The first if prints A, then a brand-new decision starts: 5 > 4 is True, so B prints and the else is skipped.", wrong: "Look at the word before the second condition. It is if, not elif, so it starts a brand-new decision." },
+      { type: "quiz", num: "11", title: "Quick quiz: which line always runs?", question: "n = 3\nif n > 5:\n    print(\"big\")\nprint(\"end\")\nWhich line always runs?", options: [
+        { code: "big", correct: false },
+        { code: "end", correct: true },
+        { code: "big and end", correct: false },
+        { code: "nothing", correct: false }
+      ], right: "Correct! n > 5 is False, so big is skipped. print(\"end\") has no indentation, so it is not part of the if and runs every time.", wrong: "Check the indentation. Only indented lines belong to the if." }
+    ],
+    tryIt: { intro: "Guess the output before each Run. 1) Change temp to 30, then 19, then 20. Notice exactly 20 and 30. 2) Change >= to > on the first condition and try 30 again. 3) Swap the Hot and Warm branches: what does 35 print now? 4) Add an elif for freezing weather, like temp <= 0, and put it in the right place. 5) Delete a colon, run, read the error, put it back. 6) Remove the four spaces before one print and read the error. 7) Replace temp = 22 with temp = int(input(\"Temperature: \")) and test several answers. Try the Tab key and Enter after a colon while typing.", starter: 'temp = 22\nif temp >= 30:\n    print("Hot")\nelif temp >= 20:\n    print("Warm")\nelse:\n    print("Cool")' },
+    task: {
+      prompt: "Guess the number, a tiny game. The secret number is 7 (fixed, because random numbers have not been taught yet).\n1. Store 7 in a variable called secret.\n2. Ask the player for a guess and convert it to a whole number.\n3. Print Correct! if the guess equals the secret.\n4. Print Too low if the guess is smaller.\n5. Print Too high if the guess is bigger.\nRun three times to prove it: guess 7 prints Correct!, guess 3 prints Too low, guess 12 prints Too high.",
+      minLines: 1,
+      sourceMustInclude: ["if ", "elif ", "else", "int("],
+      hint: "Three outcomes, so you need if, elif and else. Compare with == for equality, < for too low, and let else catch too high.",
+      solution: 'secret = 7\nguess = int(input("Guess: "))\nif guess == secret:\n    print("Correct!")\nelif guess < secret:\n    print("Too low")\nelse:\n    print("Too high")'
+    },
+    celebrate: "Nine lessons down. Your programs now make decisions. Next up: and, or, not, which lets you ask several questions at once."
+  },
+  {
+    id: "10",
+    label: "LESSON 10",
+    title: "Logical Operators",
+    titleIsCode: false,
+    sub: "One question isn't always enough. Learn to ask several at once.",
+    uses: "USES: True/False and comparisons (Lesson 8), if / elif / else (Lesson 9), input( ) and int( ) (Lessons 6 and 7), .lower( ) (Lesson 4).",
+    blocks: [
+      { type: "section", num: "01", title: "and: both must be true", body: "So far each if asked one question. Real decisions often need two. To get into a concert you need to be 18 or older AND have a ticket. and is only True when both sides are True. Here is the whole rule, printed:", code: 'print(True and True)\nprint(True and False)\nprint(False and True)\nprint(False and False)', out: "True\nFalse\nFalse\nFalse", metaphor: "A door with two locks: you need both keys to open it. Where it stops working: with real locks you would try both keys. Python checks the left side first, and if it is False it never bothers with the right side, because the answer is already known.", tip: "has_ticket already holds True or False, so it can be a condition by itself. Do not write has_ticket == True. It works, but it is the long way round." },
+      { type: "blueprint", intro: "Blueprint 1 of 2: the and condition. Tap each piece.", code: [
+        { t: "if", kind: "keyword", note: "Run the lines below only if the whole condition is True." },
+        { t: " age ", kind: "var", note: "Python opens the box called age." },
+        { t: ">=", kind: "operator", note: "First check: at least 18?" },
+        { t: "18", kind: "number", note: "The number being compared." },
+        { t: " and ", kind: "keyword", note: "Both sides must be True. If the left is False, Python never checks the right." },
+        { t: "has_ticket", kind: "var", note: "A box holding True or False, used directly as a condition." },
+        { t: ":", kind: "colon", note: "The colon ends the condition." },
+        { t: "", kind: "break" },
+        { t: "    ", kind: "indent", note: "Four spaces: this line belongs to the if." },
+        { t: "print", kind: "func", note: "Runs only when both checks pass." },
+        { t: "(", kind: "paren", note: "Open parenthesis." },
+        { t: '"Welcome in"', kind: "string", note: "Shown when both keys turn." },
+        { t: ")", kind: "paren", note: "Close parenthesis." }
+      ] },
+      { type: "section", num: "02", title: "or: one is enough", body: "Sometimes either condition is enough. Weekends are Saturday or Sunday. or is False only when both sides are False.", code: 'print(True or True)\nprint(True or False)\nprint(False or True)\nprint(False or False)', out: "True\nTrue\nTrue\nFalse", metaphor: "An alarm that rings if the front door or the back door opens. Either one is enough." },
+      { type: "section", num: "03", title: "The or trap", body: "This next line looks right in English and is wrong in Python. On a Monday it prints Weekend! The reason: or joins two complete conditions, and \"Sunday\" on its own is not a question. Python treats any text that is not empty as meaning True, so the right side is always True and the whole or always passes. The fix is the full comparison on both sides.", code: 'day = "Monday"\nif day == "Saturday" or "Sunday":\n    print("Weekend!")\nelse:\n    print("Work day")', out: "Weekend!", oldnew: { oldLabel: "ALWAYS TRUE", newLabel: "CORRECT", old: 'day == "Saturday" or "Sunday"', new: 'day == "Saturday" or day == "Sunday"' }, tip: "If a condition always passes no matter what you type, look for an or with a plain value on one side. That value is being read as True." },
+      { type: "section", num: "04", title: "not: flip the answer", body: "not turns True into False and False into True. It reads naturally with a True/False variable: if not raining is already English.", code: 'print(not True)\nprint(not False)\nraining = False\nif not raining:\n    print("Go for a walk")', out: "False\nTrue\nGo for a walk", metaphor: "An opposite switch: whatever the answer was, you get the other one.", tip: "Names like is_raining or has_ticket make not read like English: if not has_ticket. Often a plain comparison says the same thing, like age < 18 instead of not age >= 18. Pick whichever reads more clearly." },
+      { type: "section", num: "05", title: "Mixing them, and the order", body: "You can combine all three in one condition. When you do, Python works out not first, then and, then or. Brackets change the order, exactly like in maths from Lesson 3.", code: 'print(True or False and False)\nprint((True or False) and False)', out: "True\nFalse", tip: "When you mix and and or, add brackets even if you do not strictly need them. They make your intention obvious to anyone reading, including you next month." },
+      { type: "section", num: "06", title: "Checking a range", body: "In Lesson 8 you saw the chained comparison 13 <= age <= 19. and gives you another way to write the same thing. Use the chained form for a simple range, and and when the two checks are different kinds of things.", code: 'age = 15\nif age >= 13 and age <= 19:\n    print("Teen")\nprint(13 <= age <= 19)', out: "Teen\nTrue" },
+      { type: "section", num: "07", title: "Putting it all together", body: "Now combine everything, with two answers from the user. Look at the line has_id = answer.lower() == \"yes\": it is Lesson 8's idea of keeping an answer in a box. The question is asked once, and True or False goes into has_id. Typing YES, yes or Yes all work.", code: 'age = int(input("Age: "))\nanswer = input("Do you have ID? (yes/no) ")\nhas_id = answer.lower() == "yes"\nif age >= 18 and has_id:\n    print("Welcome in")\nelse:\n    print("Sorry, not yet")', out: "Welcome in" },
+      { type: "blueprint", intro: "Blueprint 2 of 2: turning an answer into a boolean. Tap each piece.", code: [
+        { t: "has_id", kind: "var", note: "The box that will hold the answer, True or False." },
+        { t: " = ", kind: "assign", note: "Put the answer of the question into the box." },
+        { t: "answer", kind: "var", note: "The text the person typed." },
+        { t: ".lower()", kind: "func", note: "Makes a lowercase copy, so YES and yes match. The original is unchanged." },
+        { t: " == ", kind: "operator", note: "The question itself. Its answer is what goes into the box." },
+        { t: '"yes"', kind: "string", note: "The text being compared." }
+      ] },
+      { type: "quiz", num: "08", title: "Quick quiz: what does this print?", question: "What does print(True and False or True) show?", options: [
+        { code: "True", correct: true },
+        { code: "False", correct: false },
+        { code: "an error", correct: false }
+      ], right: "Correct! and comes before or. True and False is False, and then False or True is True.", wrong: "Work out the and first, then the or." },
+      { type: "quiz", num: "09", title: "Quick quiz: two lines", question: "x = 15\nprint(x > 10 and x < 12)\nprint(x > 10 or x < 12)\nWhat prints?", options: [
+        { code: "False then True", correct: true },
+        { code: "True then True", correct: false },
+        { code: "True then False", correct: false },
+        { code: "False then False", correct: false }
+      ], right: "Correct! x > 10 is True but x < 12 is False. and needs both and gives False; or needs only one and gives True.", wrong: "Check each comparison first: which are True, which are False? Then apply and and or." },
+      { type: "quiz", num: "10", title: "Quick quiz: which condition is correct?", question: "You want to check whether day is Saturday or Sunday. Which condition is correct?", options: [
+        { code: 'day == "Saturday" or "Sunday"', correct: false },
+        { code: 'day == "Saturday" or day == "Sunday"', correct: true },
+        { code: 'day == "Saturday" and day == "Sunday"', correct: false },
+        { code: 'day = "Saturday" or day = "Sunday"', correct: false }
+      ], right: "Correct! Each side of or must be a complete question.", wrong: "The first is always True (the trap from Step 03). The third needs the day to be two days at once, so it is never True. The fourth uses = instead of ==." }
+    ],
+    tryIt: { intro: "Guess the output before each Run. 1) Set has_ticket to False. What changes? 2) Set age to 17 with has_ticket True. 3) Change and to or and try all four combinations of age 20 or 17 with ticket True or False: which combination changes? 4) Add if not has_ticket: with a message of your own. 5) Write age >= 13 and age <= 19 as a condition and test 12, 13, 19 and 20. 6) Write day == \"Saturday\" or \"Sunday\" on purpose, test it with \"Monday\", then fix it.", starter: 'age = 20\nhas_ticket = True\nif age >= 18 and has_ticket:\n    print("Welcome in")\nelse:\n    print("Sorry")' },
+    task: {
+      prompt: "The roller coaster. A ride has these rules:\n- riders at least 140 cm tall are allowed\n- riders at least 120 cm tall are also allowed, if an adult is with them\n- everyone else is not allowed\nAsk for the height in cm (a whole number), then ask whether an adult is with them (yes or no, any capitalization). Print Allowed or Not allowed.\nProve it: 150/no gives Allowed, 130/YES gives Allowed, 130/no gives Not allowed, 100/yes gives Not allowed.",
+      minLines: 1,
+      sourceMustInclude: [" and ", " or ", "int("],
+      hint: "Turn the yes/no answer into a True/False box first, like Step 07. Then one or joins the two ways in, and the second way uses and with brackets: height >= 140 or (height >= 120 and adult).",
+      solution: 'height = int(input("Height in cm: "))\nanswer = input("Adult with you? (yes/no) ")\nadult = answer.lower() == "yes"\nif height >= 140 or (height >= 120 and adult):\n    print("Allowed")\nelse:\n    print("Not allowed")'
+    },
+    celebrate: "Ten lessons down. Your programs can now weigh several facts at once and decide what to do. That's the whole first course. Take a bow."
   }
 ];

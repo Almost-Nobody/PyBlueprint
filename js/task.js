@@ -1,9 +1,29 @@
 import { LESSONS } from "./data/lessons.js";
+import { LESSON_URLS } from "./lesson-urls.js";
 import { runPython } from "./runner.js";
-const L = LESSONS.find((l) => l.id === (location.hash || "#01").slice(1));
+const lessonId = document.body.dataset.lesson || (location.hash || "#01").slice(1);
+const L = LESSONS.find((l) => l.id === lessonId);
 if (L) {
   const slot = document.getElementById("task-slot");
-  function editor(value) { const ta = document.createElement("textarea"); ta.className = "editor"; ta.rows = 3; ta.spellcheck = false; ta.value = value; return ta; }
+  function editor(value) {
+    const ta = document.createElement("textarea"); ta.className = "editor"; ta.rows = 3; ta.spellcheck = false; ta.value = value;
+    ta.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") { e.preventDefault(); ta.setRangeText("    ", ta.selectionStart, ta.selectionEnd, "end"); }
+      else if (e.key === "Enter") {
+        const s = ta.selectionStart;
+        const lineStart = ta.value.lastIndexOf("\n", s - 1) + 1;
+        const line = ta.value.slice(lineStart, s);
+        const indent = (line.match(/^\s*/)[0]) + (line.trimEnd().endsWith(":") ? "    " : "");
+        if (indent) { e.preventDefault(); ta.setRangeText("\n" + indent, s, ta.selectionEnd, "end"); }
+      }
+    });
+    ta.addEventListener("paste", (e) => {
+      e.preventDefault();
+      const text = ((e.clipboardData || window.clipboardData).getData("text") || "").replace(/\t/g, "    ");
+      ta.setRangeText(text, ta.selectionStart, ta.selectionEnd, "end");
+    });
+    return ta;
+  }
   function runBtn(label) { const b = document.createElement("button"); b.className = "btn-run"; b.textContent = label || "Run"; return b; }
   function outBox() { const o = document.createElement("pre"); o.className = "out"; return o; }
   const t1 = document.createElement("div"); t1.className = "task-block";
@@ -19,9 +39,9 @@ if (L) {
   const sol = document.createElement("p"); sol.className = "ladder"; sol.hidden = true; sol.textContent = "SOLUTION — type this exactly:\n" + T.solution;
   const cel = document.createElement("div"); cel.className = "celebration"; cel.hidden = true;
   const nextId = String(parseInt(L.id) + 1).padStart(2, "0");
-  const nextHref = L.id === "07" ? "exam.html" : "lesson.html#" + nextId;
+  const nextHref = L.id === "07" ? "/exam.html" : (LESSON_URLS[nextId] || "/lesson.html#" + nextId);
   const nextLabel = L.id === "07" ? "Take Exam 1" : "Next lesson";
-  cel.innerHTML = '<p class="cel-line">' + L.celebrate + '</p><div class="cel-btns"><a class="btn-run" href="' + nextHref + '">' + nextLabel + '</a><a class="btn-ghost" href="index.html#curriculum">Back to curriculum</a></div>';
+  cel.innerHTML = '<p class="cel-line">' + L.celebrate + '</p><div class="cel-btns"><a class="btn-run" href="' + nextHref + '">' + nextLabel + '</a><a class="btn-ghost" href="/index.html#curriculum">Back to curriculum</a></div>';
   let fails = 0;
   function passed(code, r) {
     if (!r.ok) return false;

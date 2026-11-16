@@ -1,5 +1,5 @@
 import { runPython } from "./exam-runner.js";
-import { LESSONS } from "./data/lessons.js";
+import { LESSON_URLS } from "./lesson-urls.js";
 
 const KEY = "pybp_exam1";
 const root = document.getElementById("exam-root");
@@ -202,7 +202,12 @@ function renderFix(part) {
       out.classList.toggle("err", !!r.error);
       btn.disabled = false;
     });
-    box.append(ta, btn, out);
+    box.append(ta, btn);
+    const first = testsOf(q)[0];
+    if (first && Array.isArray(first.inputs) && first.inputs.length) {
+      box.appendChild(el("p", "run-note", "Run types these answers for you: " + first.inputs.join(", ")));
+    }
+    box.appendChild(out);
     sec.appendChild(box);
   }
   return sec;
@@ -239,14 +244,10 @@ function renderGaps(part) {
   return sec;
 }
 
-function paintHearts(box) {
-  box.textContent = "";
-  const max = typeof P.hearts === "number" ? P.hearts : 3;
-  for (let i = 0; i < max; i++) {
-    const s = el("span", "", "♥");
-    if (i >= S.hearts) s.className = "lost";
-    box.appendChild(s);
-  }
+function renderAttempts(el, left, total) {
+  el.setAttribute("aria-label", left + " of " + total + " attempts left");
+  el.querySelector(".attempts__pips").innerHTML = Array.from({ length: total }, (_, i) => '<i class="pip' + (i >= left ? " pip--used" : "") + '"></i>').join("");
+  el.querySelector(".attempts__count").textContent = left + " / " + total;
 }
 function lockProject() {
   if (!projUI) return;
@@ -264,6 +265,15 @@ function renderProject() {
   head.appendChild(el("span", "part-marks", Math.max(...arr) + " MARKS"));
   sec.appendChild(head);
   if (P.prompt) sec.appendChild(el("p", "part-note", P.prompt));
+  if (Array.isArray(P.exampleInputs) && P.exampleInputs.length) {
+    sec.appendChild(el("p", "run-note", "Answers typed: " + P.exampleInputs.join(", ")));
+  }
+  if (P.exampleOutput) {
+    const exOut = el("div", "code-line");
+    exOut.appendChild(el("span", "code-tag", "OUTPUT"));
+    exOut.appendChild(document.createTextNode(String(P.exampleOutput)));
+    sec.appendChild(exOut);
+  }
 
   const ta = el("textarea", "editor");
   ta.rows = 9; ta.spellcheck = false;
@@ -275,7 +285,10 @@ function renderProject() {
   const check = el("button", "btn-run", "Check");
   check.type = "button";
   const out = el("pre", "out", "");
-  const hearts = el("div", "hearts");
+  const attemptsEl = document.createElement("div");
+  attemptsEl.className = "attempts";
+  attemptsEl.setAttribute("role", "img");
+  attemptsEl.innerHTML = '<span class="attempts__label">Attempts left</span><span class="attempts__pips"></span><span class="attempts__count"></span>';
   const fb = el("pre", "out", "");
 
   run.addEventListener("click", async () => {
@@ -287,16 +300,21 @@ function renderProject() {
     out.classList.toggle("err", !!r.error);
     run.disabled = false;
   });
-  check.addEventListener("click", () => checkProject(ta, fb, hearts));
+  check.addEventListener("click", () => checkProject(ta, fb, attemptsEl));
 
-  sec.append(ta, run, check, out, hearts, fb);
-  projUI = { ta, run, check, fb, hearts };
-  paintHearts(hearts);
+  sec.append(ta, run, check);
+  if (P.visibleTest && Array.isArray(P.visibleTest.inputs) && P.visibleTest.inputs.length) {
+    sec.appendChild(el("p", "run-note", "Run types these answers for you: " + P.visibleTest.inputs.join(", ")));
+    sec.appendChild(el("p", "run-note", "Check also tries other numbers, so your program must work for any values."));
+  }
+  sec.append(out, attemptsEl, fb);
+  projUI = { ta, run, check, fb, hearts: attemptsEl };
+  renderAttempts(attemptsEl, S.hearts, 3);
   if (S.projectLocked) lockProject();
   return sec;
 }
 
-async function checkProject(ta, fb, hearts) {
+async function checkProject(ta, fb, attemptsEl) {
   if (S.projectLocked) return;
   const code = ta.value;
   S.answers.E = code;
@@ -313,7 +331,7 @@ async function checkProject(ta, fb, hearts) {
       text = (P.feedback && P.feedback.noHearts) || msg;
       lockProject();
     }
-    paintHearts(hearts);
+    renderAttempts(attemptsEl, S.hearts, 3);
     fb.textContent = text;
     fb.classList.add("err");
     fb.classList.remove("win");
@@ -462,9 +480,15 @@ async function showResult() {
   block.appendChild(el("div", "score-big", total + " / " + (DECLARED || TOTAL)));
   if (stamp) block.appendChild(el("div", "stamp " + toneClass(stamp), stamp.label || ""));
   if (Array.isArray(E.resultMessages) && E.resultMessages.length) {
-    for (const m of E.resultMessages) {
-      const text = typeof m === "string" ? m : (m && (m.text || m.message)) || "";
-      if (text) block.appendChild(el("p", "result-sub", text));
+    const msg = E.resultMessages.find((m) => {
+      if (!m || typeof m !== "object") return false;
+      const min = typeof m.min === "number" ? m.min : -Infinity;
+      const max = typeof m.max === "number" ? m.max : Infinity;
+      return total >= min && total <= max;
+    });
+    if (msg) {
+      const text = msg.text || msg.message || "";
+      if (text) block.appendChild(el("p", "result-msg", text));
     }
   }
   const list = el("ol", "review-list");
@@ -477,7 +501,7 @@ async function showResult() {
   retake.type = "button";
   retake.addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
   const cont = el("a", "btn-ghost", "Continue to Lesson 8");
-  cont.href = LESSONS.some((l) => l.id === "08") ? "lesson.html#08" : "index.html#curriculum";
+  cont.href = LESSON_URLS["08"] || "/index.html#curriculum";
   acts.append(retake, cont);
   block.appendChild(acts);
 
@@ -492,6 +516,7 @@ function lockAll() {
 }
 
 function renderExam() {
+  const report = root.querySelector("#report-slot");
   root.textContent = "";
   root.appendChild(renderIntro());
   root.appendChild(renderMcq(parts[0]));
@@ -513,6 +538,7 @@ function renderExam() {
   row.appendChild(submit);
   row.appendChild(el("p", "submit-note", "Submit once. Answers cannot be changed after this."));
   root.appendChild(row);
+  if (report) root.appendChild(report);
 }
 
 function boot() {

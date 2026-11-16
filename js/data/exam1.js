@@ -7,8 +7,9 @@ export const EXAM_1 = {
     "Parts A to D carry 1 mark each (20 marks). Part E carries 10 marks.",
     "Part B: write exactly what the program prints. If the program crashes, write error on a new line at the point where it crashes. Lines printed before the crash still count.",
     "Part C: edit the code so that it works, then press Run to test it.",
+    "When a program asks for input, the exam types the answers for you. You do not type them yourself. Your program only has to ask for them with input().",
     "Part D: fill in each blank. Every blank in a question must be correct to earn the mark.",
-    "Part E: you have three attempts. Each wrong attempt costs one heart, and the marks drop with every attempt.",
+    "Part E: you have three attempts. The marks drop with every attempt.",
     "You may change your answers until you press Submit.",
     "Your result appears after you submit. Begin."
   ],
@@ -44,7 +45,7 @@ export const EXAM_1 = {
   ],
   project: {
     id: "E", title: "Part E: Project (10 marks)", name: "Bill splitter",
-    prompt: "Write a program that splits a restaurant bill.\n\nThe program asks three questions, in this order:\n1. the bill (it may have decimals)\n2. the tip percent (a whole number)\n3. the number of people (a whole number)\n\nIt then prints exactly three lines: the tip, the total (bill plus tip), and the amount each person pays. Every amount is shown with two decimals.\n\nFor the answers 100, 10 and 4 the program prints:",
+    prompt: "Write a program that splits a restaurant bill.\n\nThe program asks three questions, in this order:\n1. the bill (it may have decimals)\n2. the tip percent (a whole number)\n3. the number of people (a whole number)\n\nIt then prints exactly three lines: the tip, the total (bill plus tip), and the amount each person pays. Each line starts with its label (Tip, Total, Each), then a colon and a space, exactly as in the example. Every amount is shown with two decimals.\n\nFor the answers 100, 10 and 4 the program prints:",
     exampleInputs: ["100", "10", "4"],
     exampleOutput: "Tip: 10.00\nTotal: 110.00\nEach: 27.50",
     starter: "", hearts: 3, marksByAttempt: [10, 5, 3],
@@ -59,7 +60,7 @@ export const EXAM_1 = {
       visibleMismatch: "Test failed. For the answers {inputs}, the expected output was:\n{expected}\n\nYour program printed:\n{actual}",
       hiddenMismatch: "Your program passed the first test but failed another one. Check that it works for any numbers.",
       sourceMissing: "Your program must convert the bill with float() and show amounts with :.2f.",
-      noHearts: "No hearts left. Part E scores 0 marks."
+      noHearts: "No attempts left. Part E scores 0 marks."
     },
     solution: "bill = float(input(\"Bill: \"))\npercent = int(input(\"Tip percent: \"))\npeople = int(input(\"People: \"))\ntip = bill * percent / 100\ntotal = bill + tip\neach = total / people\nprint(f\"Tip: {tip:.2f}\")\nprint(f\"Total: {total:.2f}\")\nprint(f\"Each: {each:.2f}\")"
   },
@@ -69,5 +70,10 @@ export const EXAM_1 = {
     { min: 15, max: 24, label: "PASSED", tone: "pass" },
     { min: 25, max: 30, label: "PASSED WITH DISTINCTION", tone: "pass" }
   ] },
-  resultMessages: []
+  resultMessages: [
+    { min: 0, max: 9, text: "This exam was built to be hard, and this attempt did not pass. That is normal. Use the red answers below to see which lessons to reread, then retake it." },
+    { min: 10, max: 14, text: "Passed, and not by a wide margin. A pass is a pass. Check the red answers below, close those gaps, and move on." },
+    { min: 15, max: 24, text: "A solid pass. The red answers below show what is left to tighten. Lesson 8 is ready when you are." },
+    { min: 25, max: 30, text: "Excellent result. You read the questions properly. On to Lesson 8." }
+  ]
 };

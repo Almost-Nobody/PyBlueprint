@@ -16,6 +16,8 @@ const MIME = {
   '.js': 'text/javascript; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.xml': 'application/xml; charset=utf-8',
+  '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
   '.ico': 'image/x-icon',
@@ -45,6 +47,15 @@ const server = http.createServer((req, res) => {
   });
 });
 
-server.listen(PORT, () => {
-  console.log('Static server running at http://localhost:' + PORT);
-});
+(async () => {
+  try {
+    const { buildAll } = await import('./scripts/build-pages.mjs');
+    buildAll();
+    console.log('build ok');
+  } catch (err) {
+    console.error('build failed:', err && err.message ? err.message : err);
+  }
+  server.listen(PORT, () => {
+    console.log('Static server running at http://localhost:' + PORT);
+  });
+})();

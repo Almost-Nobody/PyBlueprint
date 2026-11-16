@@ -11,7 +11,7 @@ body{margin:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:an
 .bp-container{display:flex;flex-direction:column;gap:14px}
 .sec-bp{margin-top:20px;border-color:var(--line-strong)}
 .bp-line{font-family:var(--mono);font-size:clamp(18px,3.4vw,28px);display:flex;flex-wrap:wrap;gap:2px;justify-content:center}
-.bp-token{background:none;border:0;padding:2px 4px;color:var(--ink);font:inherit;cursor:pointer;border-bottom:1px solid transparent;transition:color .2s,border-color .2s}
+.bp-token{background:none;border:0;padding:2px 4px;color:var(--ink);font:inherit;cursor:pointer;border-bottom:1px solid transparent;transition:color .2s,border-color .2s;white-space:pre}
 .bp-token:hover,.bp-token.on{color:var(--green);border-bottom-color:var(--green)}
 .bp-number { color: #E6EDF3; }
 .bp-operator { color: #3DFF9A; font-weight: 600; }
@@ -74,3 +74,8 @@ body{margin:0;color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:an
 #py-input-field{font-family:var(--mono);font-size:13px;background:var(--page);border:1px solid var(--line);color:var(--ink);padding:6px 10px;border-radius:4px;outline:none;width:200px}
 #py-input-field:focus{border-color:var(--ink)}
 #py-input-submit{font-family:var(--sans);font-size:12px;background:var(--ink);color:var(--page);border:none;padding:6px 12px;border-radius:4px;cursor:pointer;font-weight:600}
+.bp-keyword{color:var(--ink);font-weight:700}
+.bp-colon{color:var(--ink);font-weight:700}
+.bp-indent{color:var(--faint)}
+.report-link{display:inline-block;margin:28px 0 0;font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--faint);text-decoration:none;border-top:1px solid var(--line);padding-top:14px}
+.report-link:hover{color:var(--ink)}

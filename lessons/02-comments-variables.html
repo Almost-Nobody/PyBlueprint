@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comments &amp; Variables — Lesson 2 for beginners | PyBlueprint</title>
+<meta name="description" content="Leave notes for humans. Give information a place to live.">
+<link rel="canonical" href="https://REPLACE_WITH_YOUR_DOMAIN/lessons/02-comments-variables.html">
+<meta property="og:site_name" content="PyBlueprint">
+<meta property="og:title" content="Comments &amp; Variables — Lesson 2 for beginners | PyBlueprint">
+<meta property="og:description" content="Leave notes for humans. Give information a place to live.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://REPLACE_WITH_YOUR_DOMAIN/lessons/02-comments-variables.html">
+<meta property="og:image" content="https://REPLACE_WITH_YOUR_DOMAIN/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Comments &amp; Variables — Lesson 2 for beginners | PyBlueprint">
+<meta name="twitter:description" content="Leave notes for humans. Give information a place to live.">
+<meta name="twitter:image" content="https://REPLACE_WITH_YOUR_DOMAIN/og.png">
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "REPLACE_WITH_YOUR_TOKEN"}'></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fraunces:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/site-header.css">
+<link rel="stylesheet" href="/css/lesson.css">
+</head>
+<body data-lesson="02">
+<header class="site-header">
+  <a class="wordmark" href="/index.html">PyBlueprint</a>
+  <nav class="header-nav">
+    <a class="nav-link" href="/index.html#curriculum">Lessons</a>
+    <button class="nav-link" id="about-toggle" aria-expanded="false">About</button>
+    <div class="about-panel" id="about-panel">
+      <p class="made-by">Made by — Nobody</p>
+      <p>More about this project coming later.</p>
+    </div>
+  </nav>
+</header>
+<main class="lesson-page" id="lesson-page">
+  <p class="ep-label" id="ep-label">LESSON 02</p>
+  <h1 class="ep-title" id="ep-title">Comments &amp; Variables</h1>
+  <p class="ep-sub" id="ep-sub">Leave notes for humans. Give information a place to live.</p>
+  <p class="ep-uses" id="ep-uses">USES: print( ), quotation marks.</p>
+<section class="sec"><p class="sec-num">01</p><h3>Two new tools</h3><p>Programs need to remember things, and humans need notes. Comments are notes for people reading your code. Variables are how your code remembers information. Two small tools, and you will use both in every program you ever write.</p></section>
+<div class="bp-box" data-bi="1"><p class="bp-label">BLUEPRINT · TAP OR HOVER EACH PIECE</p><div class="bp-container"><div class="bp-line"><button class="bp-token bp-comment" data-ti="0">#</button><button class="bp-token bp-comment" data-ti="1"> Say hello</button></div><div class="bp-line"><button class="bp-token bp-func" data-ti="3">print</button><button class="bp-token bp-paren" data-ti="4">(</button><button class="bp-token bp-string" data-ti="5">&quot;Hello World!&quot;</button><button class="bp-token bp-paren" data-ti="6">)</button></div></div><p class="bp-note">Blueprint 1 of 2: the comment. Tap each piece.</p></div>
+<section class="sec"><p class="sec-num">02</p><h3>Comments: notes for humans</h3><p>A comment is a note written inside your code for people, not for Python. Think of a note in the margin of a textbook: it helps you understand the page, but it is not part of the book. When Python meets a #, it ignores the rest of that line. Future you will be grateful for good comments. Future you may also wonder what past you was thinking. Both are normal.</p><div class="code-line"><span class="code-tag">INPUT</span># This is a comment
+print(&quot;Hello World!&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Hello World!</div><div class="tip"><span class="tip-tag">TIP</span>A # only silences the rest of ITS OWN line. The next line is normal code again, so a comment on a new line needs its own #.</div><div class="oldnew"><div class="old"><span class="tag">CRASHES</span># a comment
+print(&quot;runs!&quot;)
+This line crashes</div><div class="new"><span class="tag">SAFE</span># a comment
+print(&quot;runs!&quot;)
+# this line is safe</div></div></section>
+<div class="bp-box" data-bi="3"><p class="bp-label">BLUEPRINT · TAP OR HOVER EACH PIECE</p><div class="bp-container"><div class="bp-line"><button class="bp-token bp-var" data-ti="0">name</button><button class="bp-token bp-assign" data-ti="1"> = </button><button class="bp-token bp-string" data-ti="2">&quot;Alex&quot;</button></div><div class="bp-line"><button class="bp-token bp-func" data-ti="4">print</button><button class="bp-token bp-paren" data-ti="5">(</button><button class="bp-token bp-var" data-ti="6">name</button><button class="bp-token bp-paren" data-ti="7">)</button></div></div><p class="bp-note">Blueprint 2 of 2: the variable. Tap each piece.</p></div>
+<section class="sec"><p class="sec-num">03</p><h3>Variables: labelled boxes</h3><p>A variable is a labelled box. The label stays; the contents can change. That is literally why they are called variables: their value can vary. Assign a second time and the old contents are replaced, not added. Press the button below to watch the box change.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;Alex&quot;
+print(name)
+name = &quot;Sam&quot;
+print(name)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Alex
+Sam</div></section>
+<section class="sec"><div class="varbox" data-bi="5"><span class="varbox-label">name</span><span class="varbox-value">(empty box)</span></div><div class="code-line"><span class="code-tag">INPUT</span><span class="varbox-code">(nothing run yet)</span></div><button class="btn-run" type="button">Run next line</button></section>
+<section class="sec"><p class="sec-num">04</p><h3>Boxes can hold more than text</h3><p>So far our box holds text. Boxes can also hold whole numbers and decimal numbers. You do not need the technical names yet; those come in Lesson 3. For now, just see it: same label-and-value idea, different kinds of contents.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;Alex&quot;
+age = 20
+height = 1.75
+print(name)
+print(age)
+print(height)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Alex
+20
+1.75</div></section>
+<section class="sec"><p class="sec-num">05</p><h3>Naming your boxes</h3><p>Rules: a name cannot start with a number; no spaces or hyphens (use underscores); upper and lower case are different boxes (name and Name are two boxes); and you cannot use Python's own special words like if or for as names. Advice: name boxes after what they hold. x, y, z tell nobody anything, while age, height and name tell the story at a glance.</p><div class="code-line"><span class="code-tag">INPUT</span>favorite_color = &quot;Blue&quot;   # good
+2name = &quot;bad&quot;             # starts with a number
+my-name = &quot;bad&quot;           # hyphen is not allowed</div></section>
+<section class="sec"><p class="sec-num">06</p><h3>Quick quiz: which name is valid?</h3><p>Only one of these is a legal variable name. Decide first, then check.</p><div class="quiz-box" data-bi="8"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">2name</button><button class="quiz-opt" type="button" data-oi="1">my-name</button><button class="quiz-opt" type="button" data-oi="2">my_name</button></div><p class="quiz-msg" hidden></p></div></section>
+<section class="sec"><p class="sec-num">07</p><h3>Putting them together</h3><p>Comments explain, variables store, print shows. Each part has one job. This exact trio is how real programs are written, just with more boxes and more notes.</p><div class="code-line"><span class="code-tag">INPUT</span># Store the student's name
+name = &quot;Alex&quot;
+
+# Store the student's age
+age = 20
+
+print(name)
+print(age)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Alex
+20</div></section>
+  <div id="task-slot"></div>
+  <div id="report-slot"><a class="report-link" href="mailto:REPLACE_WITH_YOUR_EMAIL@example.com?subject=PyBlueprint%20feedback">Report a mistake or suggest a lesson</a></div>
+</main>
+<script type="module" src="/js/site-header.js"></script>
+<script type="module" src="/js/hydrate-lesson.js"></script>
+<script type="module" src="/js/task.js"></script>
+<div id="py-input-overlay">
+  <span id="py-input-label"></span>
+  <input type="text" id="py-input-field" autocomplete="off">
+  <button id="py-input-submit" onclick="window.submitInput()">Enter</button>
+</div>
+</body>
+</html>
