@@ -29,7 +29,7 @@ export function slug(text) {
 }
 
 export function lessonUrl(L) {
-  return "/lessons/" + L.id + "-" + slug(L.title) + ".html";
+  return "lessons/" + L.id + "-" + slug(L.title) + ".html";
 }
 
 function esc(s) {
@@ -40,12 +40,14 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-function metaBlock(urlPath, title, desc) {
-  const url = SITE_URL + urlPath;
+function metaBlock(urlPath, title, desc, prefix) {
+  const rel = String(urlPath == null ? "" : urlPath).replace(/^\/+/, "");
+  const url = SITE_URL + "/" + rel;
   const image = SITE_URL + "/og.png";
   return [
     "<title>" + esc(title) + "</title>",
     '<meta name="description" content="' + esc(desc) + '">',
+    '<link rel="icon" type="image/svg+xml" href="' + esc(prefix + "logo.svg") + '">',
     '<link rel="canonical" href="' + esc(url) + '">',
     '<meta property="og:site_name" content="' + esc(SITE_NAME) + '">',
     '<meta property="og:title" content="' + esc(title) + '">',
@@ -142,25 +144,26 @@ function renderBlocks(L) {
 
 function lessonPage(L) {
   const url = lessonUrl(L);
+  const prefix = "../";
   const number = String(parseInt(L.id, 10));
   const title = L.titleIsCode ? "<code>" + esc(L.title) + "</code>" : esc(L.title);
   return "<!DOCTYPE html>\n" +
     '<html lang="en">\n<head>\n' +
     '<meta charset="UTF-8">\n' +
     '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
-    metaBlock(url, L.title + " — Lesson " + number + " for beginners | " + SITE_NAME, L.sub) + "\n" +
+    metaBlock(url, L.title + " — Lesson " + number + " for beginners | " + SITE_NAME, L.sub, prefix) + "\n" +
     '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
     '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fraunces:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">\n' +
-    '<link rel="stylesheet" href="/css/site-header.css">\n' +
-    '<link rel="stylesheet" href="/css/lesson.css">\n' +
+    '<link rel="stylesheet" href="' + prefix + 'css/site-header.css">\n' +
+    '<link rel="stylesheet" href="' + prefix + 'css/lesson.css">\n' +
     "</head>\n" +
     '<body data-lesson="' + esc(L.id) + '">\n' +
     '<header class="site-header">\n' +
-    '  <a class="wordmark" href="/index.html">PyBlueprint</a>\n' +
+    '  <a class="wordmark" href="' + prefix + 'index.html"><img class="logo-mark" src="' + prefix + 'logo.svg" alt="">PyBlueprint</a>\n' +
     '  <nav class="header-nav">\n' +
-    '    <a class="nav-link" href="/index.html#curriculum">Lessons</a>\n' +
-    '    <a class="nav-link" href="/about.html">About</a>\n' +
+    '    <a class="nav-link" href="' + prefix + 'index.html#curriculum">Lessons</a>\n' +
+    '    <a class="nav-link" href="' + prefix + 'about.html">About</a>\n' +
     "  </nav>\n" +
     "</header>\n" +
     '<main class="lesson-page" id="lesson-page">\n' +
@@ -172,9 +175,9 @@ function lessonPage(L) {
     '  <div id="task-slot"></div>\n' +
     "  " + REPORT_HTML + "\n" +
     "</main>\n" +
-    '<script type="module" src="/js/site-header.js"></script>\n' +
-    '<script type="module" src="/js/hydrate-lesson.js"></script>\n' +
-    '<script type="module" src="/js/task.js"></script>\n' +
+    '<script type="module" src="' + prefix + 'js/site-header.js"></script>\n' +
+    '<script type="module" src="' + prefix + 'js/hydrate-lesson.js"></script>\n' +
+    '<script type="module" src="' + prefix + 'js/task.js"></script>\n' +
     '<div id="py-input-overlay">\n' +
     '  <span id="py-input-label"></span>\n' +
     '  <input type="text" id="py-input-field" autocomplete="off">\n' +
@@ -193,12 +196,12 @@ function curriculumHtml() {
       '    <span class="ep-status">Start</span>\n' +
       "  </a></li>");
     if (L.id === "07" && EXAM_1) {
-      rows.push('  <li><a class="ep-row available" href="/exam.html"><span class="ep-num">EXAM 01</span><span class="ep-title">Exam 1<span class="ep-desc">Lessons 1 to 7. 30 marks.</span></span><span class="ep-status">Start</span></a></li>');
+      rows.push('  <li><a class="ep-row available" href="exam.html"><span class="ep-num">EXAM 01</span><span class="ep-title">Exam 1<span class="ep-desc">Lessons 1 to 7. 30 marks.</span></span><span class="ep-status">Start</span></a></li>');
       examPlaced = true;
     }
   }
   if (!examPlaced && EXAM_1) {
-    rows.push('  <li><a class="ep-row available" href="/exam.html"><span class="ep-num">EXAM 01</span><span class="ep-title">Exam 1<span class="ep-desc">Lessons 1 to 7. 30 marks.</span></span><span class="ep-status">Start</span></a></li>');
+    rows.push('  <li><a class="ep-row available" href="exam.html"><span class="ep-num">EXAM 01</span><span class="ep-title">Exam 1<span class="ep-desc">Lessons 1 to 7. 30 marks.</span></span><span class="ep-status">Start</span></a></li>');
   }
   rows.push('  <li><span class="ep-row locked">\n' +
     '    <span class="ep-num">SOON</span>\n' +
@@ -333,7 +336,7 @@ export function buildAll() {
   if (EXAM_1) sitemap.push("  <url><loc>" + esc(SITE_URL + "/exam.html") + "</loc><lastmod>" + today + "</lastmod></url>");
   sitemap.push("  <url><loc>" + esc(SITE_URL + "/about.html") + "</loc><lastmod>" + today + "</lastmod></url>");
   for (const L of LESSONS) {
-    sitemap.push("  <url><loc>" + esc(SITE_URL + lessonUrl(L)) + "</loc><lastmod>" + today + "</lastmod></url>");
+    sitemap.push("  <url><loc>" + esc(SITE_URL + "/" + lessonUrl(L)) + "</loc><lastmod>" + today + "</lastmod></url>");
   }
   sitemap.push("</urlset>", "");
   fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemap.join("\n"), "utf8");
@@ -345,25 +348,44 @@ export function buildAll() {
 
   const indexPath = path.join(ROOT, "index.html");
   let index = fs.readFileSync(indexPath, "utf8");
-  index = replaceMeta(index, metaBlock("/", "PyBlueprint — Learn modern Python from zero",
-    "A free, visual Python course for absolute beginners. Every bracket, quote and comma explained. No accounts, no ads."));
+  index = replaceMeta(index, metaBlock("", "PyBlueprint — Learn modern Python from zero",
+    "A free, visual Python course for absolute beginners. Every bracket, quote and comma explained. No accounts, no ads.", ""));
   index = replaceCurriculum(index);
   index = ensureReport(index, "index");
   fs.writeFileSync(indexPath, index, "utf8");
 
   const examPath = path.join(ROOT, "exam.html");
   let exam = fs.readFileSync(examPath, "utf8");
-  exam = replaceMeta(exam, metaBlock("/exam.html", "Exam 1 — Lessons 1 to 7 | PyBlueprint",
-    EXAM_1 && EXAM_1.sub ? EXAM_1.sub : "Test what you learned in Lessons 1 to 7."));
+  exam = replaceMeta(exam, metaBlock("exam.html", "Exam 1 — Lessons 1 to 7 | PyBlueprint",
+    EXAM_1 && EXAM_1.sub ? EXAM_1.sub : "Test what you learned in Lessons 1 to 7.", ""));
   exam = ensureReport(exam, "exam");
   fs.writeFileSync(examPath, exam, "utf8");
 
   const aboutPath = path.join(ROOT, "about.html");
   let about = fs.readFileSync(aboutPath, "utf8");
-  about = replaceMeta(about, metaBlock("/about.html", "About — Almost Nobody | " + SITE_NAME,
-    "Why this free Python course exists, who makes it, and what is coming next."));
+  about = replaceMeta(about, metaBlock("about.html", "About — Almost Nobody | " + SITE_NAME,
+    "Why this free Python course exists, who makes it, and what is coming next.", ""));
   about = ensureReport(about, "exam");
   fs.writeFileSync(aboutPath, about, "utf8");
+
+  const firstUrl = LESSONS.length ? lessonUrl(LESSONS[0]) : "";
+  fs.writeFileSync(path.join(ROOT, "lesson.html"),
+    "<!DOCTYPE html>\n" +
+    '<html lang="en">\n<head>\n' +
+    '<meta charset="UTF-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+    "<title>PyBlueprint — Lessons</title>\n" +
+    '<link rel="icon" type="image/svg+xml" href="logo.svg">\n' +
+    '<meta http-equiv="refresh" content="3; url=' + esc(firstUrl || "index.html#curriculum") + '">\n' +
+    "</head>\n" +
+    "<body>\n" +
+    "<p>Redirecting…</p>\n" +
+    '<script type="module">\n' +
+    'import { LESSON_URLS } from "./js/lesson-urls.js";\n' +
+    'const id = (location.hash || "").slice(1);\n' +
+    'location.replace(LESSON_URLS[id] || ' + JSON.stringify(firstUrl || "index.html#curriculum") + ");\n" +
+    "</script>\n" +
+    "</body>\n</html>\n", "utf8");
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

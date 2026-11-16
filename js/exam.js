@@ -2,6 +2,7 @@ import { runPython } from "./exam-runner.js";
 import { LESSON_URLS } from "./lesson-urls.js";
 
 const KEY = "pybp_exam1";
+const BASE = location.pathname.includes("/lessons/") ? "../" : "";
 const root = document.getElementById("exam-root");
 
 const esc = (s) => String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -501,7 +502,7 @@ async function showResult() {
   retake.type = "button";
   retake.addEventListener("click", () => { try { localStorage.removeItem(KEY); } catch (e) {} location.reload(); });
   const cont = el("a", "btn-ghost", "Continue to Lesson 8");
-  cont.href = LESSON_URLS["08"] || "/index.html#curriculum";
+  cont.href = BASE + (LESSON_URLS["08"] || "index.html#curriculum");
   acts.append(retake, cont);
   block.appendChild(acts);
 

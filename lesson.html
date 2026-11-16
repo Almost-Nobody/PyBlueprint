@@ -4,14 +4,15 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>PyBlueprint — Lessons</title>
-<meta http-equiv="refresh" content="3; url=/lessons/01-hello-world.html">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<meta http-equiv="refresh" content="3; url=lessons/01-print-hello-world.html">
 </head>
 <body>
 <p>Redirecting…</p>
 <script type="module">
-import { LESSON_URLS } from "/js/lesson-urls.js";
+import { LESSON_URLS } from "./js/lesson-urls.js";
 const id = (location.hash || "").slice(1);
-location.replace(LESSON_URLS[id] || "/index.html#curriculum");
+location.replace(LESSON_URLS[id] || "lessons/01-print-hello-world.html");
 </script>
 </body>
 </html>

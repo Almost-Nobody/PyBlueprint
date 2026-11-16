@@ -23,7 +23,7 @@ export const LESSONS = [
       { num: "04", title: "Put it together", body: "Function name, open parenthesis, string, close parenthesis. That is the whole spell. Old Python (version 2) wrote it without parentheses — that habit is dead. Modern Python always uses print().", oldnew: { old: 'print "Hello   # Python 2, dead', new: 'print("Hello")  # Python 3, modern' } }
     ],
     tryIt: { intro: "You cannot break anything permanently. Change the text between the quotes and press Run. Watch what changes.", starter: 'print("Hello World")' },
-    task: { prompt: "Type this exactly, from memory if you can, and run it:", target: 'print("Hello World")', expected: "Hello World", hint: "Structure: print, open (, a quote, the text Hello World, a quote, close ).", solution: 'print("Hello World")' },
+    task: { prompt: "Type this exactly, from memory if you can, and press Run:\nprint(\"Hello World\")\n(Including the quotes around Hello World.)", target: 'print("Hello World")', expected: "Hello World", hint: "Structure: print, open (, a quote, the text Hello World, a quote, close ).", solution: 'print("Hello World")' },
     celebrate: "You just wrote your first program. You can officially call yourself a programmer."
   },
   {

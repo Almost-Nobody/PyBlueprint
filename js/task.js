@@ -1,6 +1,7 @@
 import { LESSONS } from "./data/lessons.js";
 import { LESSON_URLS } from "./lesson-urls.js";
 import { runPython } from "./runner.js";
+const BASE = location.pathname.includes("/lessons/") ? "../" : "";
 const lessonId = document.body.dataset.lesson || (location.hash || "#01").slice(1);
 const L = LESSONS.find((l) => l.id === lessonId);
 if (L) {
@@ -39,9 +40,9 @@ if (L) {
   const sol = document.createElement("p"); sol.className = "ladder"; sol.hidden = true; sol.textContent = "SOLUTION — type this exactly:\n" + T.solution;
   const cel = document.createElement("div"); cel.className = "celebration"; cel.hidden = true;
   const nextId = String(parseInt(L.id) + 1).padStart(2, "0");
-  const nextHref = L.id === "07" ? "/exam.html" : (LESSON_URLS[nextId] || "/lesson.html#" + nextId);
+  const nextHref = L.id === "07" ? BASE + "exam.html" : BASE + (LESSON_URLS[nextId] || "lesson.html#" + nextId);
   const nextLabel = L.id === "07" ? "Take Exam 1" : "Next lesson";
-  cel.innerHTML = '<p class="cel-line">' + L.celebrate + '</p><div class="cel-btns"><a class="btn-run" href="' + nextHref + '">' + nextLabel + '</a><a class="btn-ghost" href="/index.html#curriculum">Back to curriculum</a></div>';
+  cel.innerHTML = '<p class="cel-line">' + L.celebrate + '</p><div class="cel-btns"><a class="btn-run" href="' + nextHref + '">' + nextLabel + '</a><a class="btn-ghost" href="' + BASE + 'index.html#curriculum">Back to curriculum</a></div>';
   let fails = 0;
   function passed(code, r) {
     if (!r.ok) return false;
