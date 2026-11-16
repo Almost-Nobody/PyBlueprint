@@ -92,7 +92,3 @@ No build step required.
 ## Browser support
 
 Modern browsers (Chrome 80+, Firefox 75+, Edge 80+, Safari 14+). Pyodide uses WebAssembly, Web Workers, and `SharedArrayBuffer` (requires COOP/COEP headers on some hosts). GitHub Pages and Cloudflare Pages both send the correct headers automatically.
-
-## License
-
-MIT — free to use, modify, and share.
