@@ -44,7 +44,7 @@ function metaBlock(urlPath, title, desc, prefix) {
   const rel = String(urlPath == null ? "" : urlPath).replace(/^\/+/, "");
   const url = SITE_URL + "/" + rel;
   const image = SITE_URL + "/og.png";
-  return [
+  const tags = [
     "<title>" + esc(title) + "</title>",
     '<meta name="description" content="' + esc(desc) + '">',
     '<link rel="icon" type="image/svg+xml" href="' + esc(prefix + "logo.svg") + '">',
@@ -60,9 +60,12 @@ function metaBlock(urlPath, title, desc, prefix) {
     '<meta name="twitter:card" content="summary_large_image">',
     '<meta name="twitter:title" content="' + esc(title) + '">',
     '<meta name="twitter:description" content="' + esc(desc) + '">',
-    '<meta name="twitter:image" content="' + esc(image) + '">',
-    '<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "' + esc(CF_ANALYTICS_TOKEN) + '"}\'></script>'
-  ].join("\n");
+    '<meta name="twitter:image" content="' + esc(image) + '">'
+  ];
+  if (typeof CF_ANALYTICS_TOKEN === "string" && CF_ANALYTICS_TOKEN.trim() !== "") {
+    tags.push('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon=\'{"token": "' + esc(CF_ANALYTICS_TOKEN) + '"}\'></script>');
+  }
+  return tags.join("\n");
 }
 
 const REPORT_HTML =
