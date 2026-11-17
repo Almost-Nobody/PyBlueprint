@@ -32,6 +32,34 @@ export function lessonUrl(L) {
   return "lessons/" + L.id + "-" + slug(L.title) + ".html";
 }
 
+const FAQ = [
+  { q: "Is PyBlueprint really free?", a: "Yes. Completely free, forever. No account, no ads, no credit card, no premium tier. The whole course — ten lessons and a 30-mark exam — is open to anyone with a browser." },
+  { q: "Do I need any prior knowledge or coding experience?", a: "None. PyBlueprint is written for absolute beginners and complete beginners. Lesson 1 assumes you have never written a single line of code in your life." },
+  { q: "Do I need to install Python or create an account?", a: "No installs and no account needed. Real Python runs inside the web page itself, so a browser is the only requirement. Works on phones and laptops." },
+  { q: "What will I learn, exactly?", a: "Python for beginners, step by step: print, variables, maths, strings, f-strings, user input, type conversion, booleans, comparisons, if/else decisions and logical operators. By Lesson 10 you write programs that ask questions and make decisions." },
+  { q: "How long does the course take?", a: "Ten short lessons plus one 30-mark exam. Most people finish a single lesson in one sitting, and every lesson ends with a small task you can run and pass." },
+  { q: "What comes after Chapter 1?", a: "Part 2: lists, loops and functions, plus Exam 2 for Lessons 8 to 10. New lessons arrive as updates, shaped by what real learners struggle with." }
+];
+
+function faqHtml() {
+  return '<section class="faq">\n' +
+    '  <h2>Questions, answered.</h2>\n' +
+    FAQ.map((item) =>
+      "  <details><summary>" + esc(item.q) + "</summary><p>" + esc(item.a) + "</p></details>"
+    ).join("\n") +
+    "\n</section>";
+}
+
+function replaceFaq(html) {
+  const start = "<!-- FAQ:START -->";
+  const end = "<!-- FAQ:END -->";
+  const wrapped = start + "\n" + faqHtml() + "\n" + end;
+  if (html.includes(start) && html.includes(end)) {
+    return html.replace(new RegExp(start + "[\\s\\S]*?" + end), () => wrapped);
+  }
+  return html;
+}
+
 function esc(s) {
   return String(s == null ? "" : s)
     .replace(/&/g, "&amp;")
@@ -84,6 +112,19 @@ function courseJsonLd() {
       "@type": "Course",
       name: L.title,
       url: SITE_URL + "/" + lessonUrl(L)
+    }))
+  };
+  return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, "\\u003c") + "</script>";
+}
+
+function faqJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQ.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: { "@type": "Answer", text: item.a }
     }))
   };
   return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, "\\u003c") + "</script>";
@@ -384,7 +425,8 @@ export function buildAll() {
   const indexPath = path.join(ROOT, "index.html");
   let index = fs.readFileSync(indexPath, "utf8");
   index = replaceMeta(index, metaBlock("", "PyBlueprint — Learn modern Python from zero",
-    "A free, visual Python course for absolute beginners. Every bracket, quote and comma explained. No accounts, no ads.", "") + "\n" + courseJsonLd());
+    "A free, visual Python course for absolute beginners. Every bracket, quote and comma explained. No accounts, no ads.", "") + "\n" + courseJsonLd() + "\n" + faqJsonLd());
+  index = replaceFaq(index);
   index = replaceCurriculum(index);
   index = ensureReport(index, "index");
   fs.writeFileSync(indexPath, index, "utf8");
