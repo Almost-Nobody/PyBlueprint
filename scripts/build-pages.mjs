@@ -262,6 +262,43 @@ function lessonPage(L) {
     "</body>\n</html>\n";
 }
 
+function startPage() {
+  return "<!DOCTYPE html>\n" +
+    '<html lang="en">\n<head>\n' +
+    '<meta charset="UTF-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+    metaBlock("start.html", "Start here — Python for absolute beginners | " + SITE_NAME,
+      "Who PyBlueprint is for, what it costs (nothing), and the questions people ask before starting. A free interactive Python course for absolute beginners.", "") + "\n" +
+    courseJsonLd() + "\n" + faqJsonLd() + "\n" +
+    '<link rel="preconnect" href="https://fonts.googleapis.com">\n' +
+    '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n' +
+    '<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fraunces:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">\n' +
+    '<link rel="stylesheet" href="css/site-header.css">\n' +
+    '<link rel="stylesheet" href="css/lesson.css">\n' +
+    '<link rel="stylesheet" href="css/curriculum.css">\n' +
+    "</head>\n" +
+    '<body>\n' +
+    '<header class="site-header">\n' +
+    '  <a class="wordmark" href="index.html"><img class="logo-mark" src="logo.svg" alt="">PyBlueprint</a>\n' +
+    '  <nav class="header-nav">\n' +
+    '    <a class="nav-link" href="index.html#curriculum">Lessons</a>\n' +
+    '    <a class="nav-link" href="about.html">About</a>\n' +
+    "  </nav>\n" +
+    "</header>\n" +
+    '<main class="lesson-page">\n' +
+    '  <p class="ep-label">START HERE</p>\n' +
+    '  <h1 class="ep-title">Python for absolute beginners. Completely free.</h1>\n' +
+    '  <section class="who-for">\n' +
+    "    <p>If you have never written a line of code, this is the course for you. No prior knowledge, no account, no ads, no credit card — just a browser. You will learn Python the modern way: by typing real code and running it in the page, one small idea at a time.</p>\n" +
+    "    <p>By the end of the ten lessons you can write programs that ask questions, do maths, make decisions and format text — and you will sit a real 30-mark exam to prove it.</p>\n" +
+    "  </section>\n" +
+    faqHtml() + "\n" +
+    "  " + REPORT_HTML + "\n" +
+    "</main>\n" +
+    '<script type="module" src="js/site-header.js"></script>\n' +
+    "</body>\n</html>\n";
+}
+
 function curriculumHtml() {
   const rows = [];
   let examPlaced = false;
@@ -411,6 +448,7 @@ export function buildAll() {
     "  <url><loc>" + esc(SITE_URL + "/") + "</loc><lastmod>" + today + "</lastmod></url>"];
   if (EXAM_1) sitemap.push("  <url><loc>" + esc(SITE_URL + "/exam.html") + "</loc><lastmod>" + today + "</lastmod></url>");
   sitemap.push("  <url><loc>" + esc(SITE_URL + "/about.html") + "</loc><lastmod>" + today + "</lastmod></url>");
+  sitemap.push("  <url><loc>" + esc(SITE_URL + "/start.html") + "</loc><lastmod>" + today + "</lastmod></url>");
   for (const L of LESSONS) {
     sitemap.push("  <url><loc>" + esc(SITE_URL + "/" + lessonUrl(L)) + "</loc><lastmod>" + today + "</lastmod></url>");
   }
@@ -425,11 +463,12 @@ export function buildAll() {
   const indexPath = path.join(ROOT, "index.html");
   let index = fs.readFileSync(indexPath, "utf8");
   index = replaceMeta(index, metaBlock("", "PyBlueprint — Learn modern Python from zero",
-    "A free, visual Python course for absolute beginners. Every bracket, quote and comma explained. No accounts, no ads.", "") + "\n" + courseJsonLd() + "\n" + faqJsonLd());
-  index = replaceFaq(index);
+    "A free, visual Python course for absolute beginners. Every bracket, quote and comma explained. No accounts, no ads.", ""));
   index = replaceCurriculum(index);
   index = ensureReport(index, "index");
   fs.writeFileSync(indexPath, index, "utf8");
+
+  fs.writeFileSync(path.join(ROOT, "start.html"), startPage(), "utf8");
 
   const examPath = path.join(ROOT, "exam.html");
   let exam = fs.readFileSync(examPath, "utf8");

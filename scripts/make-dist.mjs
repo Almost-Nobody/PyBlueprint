@@ -14,6 +14,7 @@ const FILES = [
   "index.html",
   "exam.html",
   "about.html",
+  "start.html",
   "lesson.html",
   "logo.svg",
   "og.png",
