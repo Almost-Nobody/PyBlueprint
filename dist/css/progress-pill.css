@@ -1,0 +1,84 @@
+/* css/progress-pill.css — progress pill in the header top-right.
+   A small rounded pill with a fill and percentage (like a phone battery).
+   Hover or tap expands a popover with step details. Uses theme variables.
+   Respects prefers-reduced-motion.
+*/
+
+#progress-pill {
+  position: relative;
+  margin: 0 12px;
+}
+
+.progress-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px 5px 6px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: var(--text);
+  transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+  user-select: none;
+}
+.progress-pill:hover, .progress-pill:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  border-color: var(--accent);
+}
+.progress-pill.open { box-shadow: 0 0 0 3px var(--accent-soft); border-color: var(--accent); }
+
+.progress-pill-fill {
+  width: 0%;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 0.5s ease;
+}
+.progress-pill-pct {
+  min-width: 30px;
+  text-align: right;
+  color: var(--text);
+}
+
+.progress-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 170px;
+  padding: 10px 14px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  z-index: 1000;
+  white-space: nowrap;
+}
+.progress-popover::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 14px;
+  width: 12px; height: 12px;
+  background: var(--bg-soft);
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  transform: rotate(45deg);
+}
+
+/* Mobile: full-width popover for easier tapping */
+@media (max-width: 560px) {
+  .progress-popover { left: 0; right: auto; }
+  .progress-popover::before { right: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progress-pill, .progress-pill-fill { transition: none !important; }
+}

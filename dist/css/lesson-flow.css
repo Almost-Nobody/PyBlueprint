@@ -1,0 +1,117 @@
+/* css/lesson-flow.css — reusable step-flow layout for every lesson.
+   One idea per screen. Flashcards glow/lift on hover and tap to expand.
+   Arrow keys + Next/Back move between steps. Respects prefers-reduced-motion.
+*/
+
+/* Step container */
+.step-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 60vh;
+}
+
+/* Flashcard: explanation box */
+.flashcard {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+}
+.flashcard:hover, .flashcard:focus-within {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: var(--accent);
+}
+.flashcard .step-num {
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.flashcard .card-body { font-family: var(--font-body); font-size: 1.05rem; line-height: 1.6; color: var(--text); }
+.flashcard .card-toggle {
+  margin-top: 14px;
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.flashcard .card-extra {
+  margin-top: 14px;
+  font-size: 0.95rem;
+  color: var(--text-soft);
+  line-height: 1.55;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+.flashcard.collapsed .card-extra { display: none; }
+.flashcard.collapsed .card-toggle::before { content: "Show more ▸ "; }
+.flashcard.expanded .card-toggle::before { content: "Show less ▾ "; }
+
+/* The line being built */
+.line-build {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 22px;
+  min-height: 72px;
+}
+.line-build .piece {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.line-build .piece.new {
+  animation: popIn 0.5s ease-out;
+  box-shadow: 0 0 16px var(--accent-soft);
+}
+@keyframes popIn {
+  from { transform: scale(0.4); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+.line-build .space { width: 6px; }
+
+/* Step navigation */
+.step-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+}
+.step-dots { display: flex; gap: 8px; }
+.step-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--border); transition: background 0.3s ease, transform 0.3s ease;
+}
+.step-dot.active { background: var(--accent); transform: scale(1.25); }
+.step-dot.done { background: var(--accent-soft); }
+.step-counter { font-size: 0.9rem; color: var(--text-soft); font-weight: 600; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .flashcard, .piece, .step-dot { transition: none !important; animation: none !important; }
+  .line-build .piece.new { box-shadow: none; }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booleans &amp; Comparisons — Lesson 8 for beginners | PyBlueprint</title>
+<meta name="description" content="Python learns to answer yes or no.">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="canonical" href="https://pyblueprint.pages.dev/lessons/08-booleans-comparisons.html">
+<meta property="og:site_name" content="PyBlueprint">
+<meta property="og:title" content="Booleans &amp; Comparisons — Lesson 8 for beginners | PyBlueprint">
+<meta property="og:description" content="Python learns to answer yes or no.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyblueprint.pages.dev/lessons/08-booleans-comparisons.html">
+<meta property="og:image" content="https://pyblueprint.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Booleans &amp; Comparisons — Lesson 8 for beginners | PyBlueprint">
+<meta name="twitter:description" content="Python learns to answer yes or no.">
+<meta name="twitter:image" content="https://pyblueprint.pages.dev/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fraunces:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site-header.css">
+<link rel="stylesheet" href="../css/lesson.css">
+</head>
+<body data-lesson="08">
+<header class="site-header">
+  <a class="wordmark" href="../index.html"><img class="logo-mark" src="../logo.svg" alt="">PyBlueprint</a>
+  <nav class="header-nav">
+    <a class="nav-link" href="../index.html#curriculum">Lessons</a>
+    <a class="nav-link" href="../about.html">About</a>
+  </nav>
+</header>
+<main class="lesson-page" id="lesson-page">
+  <p class="ep-label" id="ep-label">LESSON 08</p>
+  <h1 class="ep-title" id="ep-title">Booleans &amp; Comparisons</h1>
+  <p class="ep-sub" id="ep-sub">Python learns to answer yes or no.</p>
+  <p class="ep-uses" id="ep-uses">USES: print( ), variables, strings and .lower( ), numbers, input( ), int( ), type( ).</p>
+<section class="sec"><p class="sec-num">01</p><h3>Yes or no</h3><p>So far every value has been text or a number. There is a third kind with only two possible values: True and False. It is called a boolean, bool for short. Two rules: capital first letter, because true does not work; and no quotes, because &quot;True&quot; is just text that spells the word.</p><div class="code-line"><span class="code-tag">INPUT</span>print(True)
+print(False)
+print(type(True))</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>True
+False
+&lt;class 'bool'&gt;</div><div class="tip"><span class="tip-tag">TIP</span>print(type(&quot;True&quot;)) says str, not bool. Quotes make text, even when the text spells a boolean.</div><div class="oldnew"><div class="old"><span class="tag">CRASHES</span>print(true)   # NameError: name 'true' is not defined</div><div class="new"><span class="tag">WORKS</span>print(True)   # True</div></div></section>
+<section class="sec"><p class="sec-num">02</p><h3>Asking questions with comparisons</h3><p>You rarely type True or False yourself. They arrive as answers to questions. A comparison is a question Python answers with a boolean: == asks 'equal?', != asks 'not equal?', &gt; and &lt; compare size, and &gt;= and &lt;= include the equal case. Python works out any maths first, then compares.</p><div class="code-line"><span class="code-tag">INPUT</span>print(5 &gt; 3)
+print(5 &lt; 3)
+print(5 == 5)
+print(5 != 5)
+print(5 &gt;= 5)
+print(5 &lt;= 4)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>True
+False
+True
+False
+True
+False</div><div class="tip"><span class="tip-tag">TIP</span>Python lets you chain comparisons like in maths: 1 &lt; age &lt; 20 asks 'is age between 1 and 20?' in one line.</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>A comparison is a bouncer at a door: it checks one thing ('are you 18 or older?') and gives one of two answers, yes or no. Where it stops working: a bouncer also decides what happens next, who goes in and who doesn't. A comparison only gives the answer. Deciding what to do with it is the next lesson.</div></section>
+<section class="sec"><p class="sec-num">03</p><h3>= and == are different</h3><p>The most common mistake in this lesson. One = puts a value into a box; it is an instruction and shows nothing. Two == asks whether two things are equal; it is a question and the answer is a boolean. They look alike and do completely different jobs.</p><div class="code-line"><span class="code-tag">INPUT</span>age = 18
+print(age == 18)
+print(age == 20)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>True
+False</div><div class="tip"><span class="tip-tag">TIP</span>Read = out loud as 'put into'. Read == out loud as 'is it the same as?'. When something behaves strangely, check whether you wrote one = where you needed two.</div><div class="oldnew"><div class="old"><span class="tag">STORES</span>age = 18   # puts 18 into the box</div><div class="new"><span class="tag">ASKS</span>age == 18   # asks: is it 18?</div></div></section>
+<div class="bp-box" data-bi="3"><p class="bp-label">BLUEPRINT · TAP OR HOVER EACH PIECE</p><div class="bp-container"><div class="bp-line"><button class="bp-token bp-var" data-ti="0">is_adult</button><button class="bp-token bp-assign" data-ti="1"> = </button><button class="bp-token bp-var" data-ti="2">age</button><button class="bp-token bp-operator" data-ti="3"> &gt;= </button><button class="bp-token bp-number" data-ti="4">18</button></div></div><p class="bp-note">Blueprint 1 of 1: storing an answer. Tap each piece.</p></div>
+<section class="sec"><p class="sec-num">04</p><h3>Keeping an answer in a box</h3><p>An answer is a value like any other, so it can go into a box. Python works out age &gt;= 18 first, then puts the answer in. Watch the box below: it keeps the answer from the moment you asked. It does not update when age changes later.</p><div class="code-line"><span class="code-tag">INPUT</span>age = 20
+is_adult = age &gt;= 18
+print(is_adult)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>True</div><div class="tip"><span class="tip-tag">TIP</span>The box holds a value, not a rule. To get a new answer, ask the question again. That is the labelled-box idea from Lesson 2.</div></section>
+<section class="sec"><div class="varbox" data-bi="5"><span class="varbox-label">is_adult</span><span class="varbox-value">(empty box)</span></div><div class="code-line"><span class="code-tag">INPUT</span><span class="varbox-code">(nothing run yet)</span></div><button class="btn-run" type="button">Run next line</button></section>
+<section class="sec"><p class="sec-num">05</p><h3>Comparing text</h3><p>== works on text too, character by character, and Python is not polite about case: &quot;Apple&quot; and &quot;apple&quot; are different to it. To compare without caring about capitals, put both sides in the same case first with .lower(), the method from Lesson 4.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;ADA&quot;
+print(name == &quot;ada&quot;)
+print(name.lower() == &quot;ada&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>False
+True</div><div class="tip"><span class="tip-tag">TIP</span>name.lower() makes a new lowercase string for the comparison. name itself is not changed, exactly as in Lesson 4.</div></section>
+<section class="sec"><p class="sec-num">06</p><h3>Different kinds of data</h3><p>A number and text are never equal: 5 == &quot;5&quot; is False. But a whole number and a decimal with the same value are equal: 5 == 5.0 is True. This is the trap from Lessons 6 and 7: input( ) always gives text, so a typed 18 is &quot;18&quot; until you convert it.</p><div class="code-line"><span class="code-tag">INPUT</span>age = &quot;18&quot;
+print(age == 18)
+age = int(age)
+print(age == 18)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>False
+True</div><div class="tip"><span class="tip-tag">TIP</span>&lt; and &gt; cannot order a number against text at all; they crash with TypeError. == does not crash, it just says False. Convert first and both behave.</div><div class="oldnew"><div class="old"><span class="tag">CRASHES</span>print(5 &gt; &quot;3&quot;)   # TypeError</div><div class="new"><span class="tag">WORKS</span>print(5 &gt; int(&quot;3&quot;))   # True</div></div></section>
+<section class="sec"><p class="sec-num">07</p><h3>Quick quiz: what does this print?</h3><p>What does print(2 + 2 == 5 - 1) show?</p><div class="quiz-box" data-bi="8"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">True</button><button class="quiz-opt" type="button" data-oi="1">False</button><button class="quiz-opt" type="button" data-oi="2">an error</button></div><p class="quiz-msg" hidden></p></div></section>
+<section class="sec"><p class="sec-num">08</p><h3>Quick quiz: what does this print?</h3><p>The person types 18. What does this print?
+age = input(&quot;Age: &quot;)
+print(age == 18)</p><div class="quiz-box" data-bi="9"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">True</button><button class="quiz-opt" type="button" data-oi="1">False</button><button class="quiz-opt" type="button" data-oi="2">an error</button></div><p class="quiz-msg" hidden></p></div></section>
+  <div id="task-slot"></div>
+  <div id="report-slot"><a class="report-link" href="mailto:omnipixel3@gmail.com?subject=PyBlueprint%20feedback">Report a mistake or suggest a lesson</a></div>
+</main>
+<script type="module" src="../js/site-header.js"></script>
+<script type="module" src="../js/hydrate-lesson.js"></script>
+<script type="module" src="../js/task.js"></script>
+<div id="py-input-overlay">
+  <span id="py-input-label"></span>
+  <input type="text" id="py-input-field" autocomplete="off">
+  <button id="py-input-submit" onclick="window.submitInput()">Enter</button>
+</div>
+</body>
+</html>

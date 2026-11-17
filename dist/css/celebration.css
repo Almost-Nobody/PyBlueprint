@@ -1,0 +1,61 @@
+/* css/celebration.css — celebration screen styles.
+   Shown after a lesson is solved. Friendly, warm, generous spacing.
+   Respects prefers-reduced-motion.
+*/
+
+.celebration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh;
+  padding: 24px;
+}
+.celebration-card {
+  text-align: center;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 40px 32px;
+  box-shadow: var(--shadow);
+  max-width: 480px;
+  width: 100%;
+  animation: celebrateIn 0.7s ease-out;
+}
+@keyframes celebrateIn {
+  from { opacity: 0; transform: scale(0.92) translateY(12px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+.celebration-emoji {
+  font-size: 3.5rem;
+  margin-bottom: 12px;
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.celebration-title {
+  font-family: var(--font-accent);
+  font-size: 1.6rem;
+  margin-bottom: 10px;
+  color: var(--text);
+}
+.celebration-message {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  color: var(--text-soft);
+  margin-bottom: 24px;
+  line-height: 1.55;
+}
+.celebration-btn {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.05rem;
+  padding: 12px 24px;
+}
+
+/* Reduced motion: remove all animation */
+@media (prefers-reduced-motion: reduce) {
+  .celebration-card { animation: none; }
+  .celebration-emoji { animation: none; }
+}

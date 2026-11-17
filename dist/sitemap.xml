@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://pyblueprint.pages.dev/</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/exam.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/about.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/lessons/01-print-hello-world.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/lessons/02-comments-variables.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/lessons/03-numbers-mathematics.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/lessons/04-strings.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/lessons/05-modern-string-formatting.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/lessons/06-getting-user-input.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/lessons/07-type-conversion.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/lessons/08-booleans-comparisons.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/lessons/09-making-decisions.html</loc><lastmod>2026-11-16</lastmod></url>
+  <url><loc>https://pyblueprint.pages.dev/lessons/10-logical-operators.html</loc><lastmod>2026-11-16</lastmod></url>
+</urlset>

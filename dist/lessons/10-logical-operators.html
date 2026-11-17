@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Logical Operators — Lesson 10 for beginners | PyBlueprint</title>
+<meta name="description" content="One question isn't always enough. Learn to ask several at once.">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="canonical" href="https://pyblueprint.pages.dev/lessons/10-logical-operators.html">
+<meta property="og:site_name" content="PyBlueprint">
+<meta property="og:title" content="Logical Operators — Lesson 10 for beginners | PyBlueprint">
+<meta property="og:description" content="One question isn't always enough. Learn to ask several at once.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyblueprint.pages.dev/lessons/10-logical-operators.html">
+<meta property="og:image" content="https://pyblueprint.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Logical Operators — Lesson 10 for beginners | PyBlueprint">
+<meta name="twitter:description" content="One question isn't always enough. Learn to ask several at once.">
+<meta name="twitter:image" content="https://pyblueprint.pages.dev/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fraunces:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site-header.css">
+<link rel="stylesheet" href="../css/lesson.css">
+</head>
+<body data-lesson="10">
+<header class="site-header">
+  <a class="wordmark" href="../index.html"><img class="logo-mark" src="../logo.svg" alt="">PyBlueprint</a>
+  <nav class="header-nav">
+    <a class="nav-link" href="../index.html#curriculum">Lessons</a>
+    <a class="nav-link" href="../about.html">About</a>
+  </nav>
+</header>
+<main class="lesson-page" id="lesson-page">
+  <p class="ep-label" id="ep-label">LESSON 10</p>
+  <h1 class="ep-title" id="ep-title">Logical Operators</h1>
+  <p class="ep-sub" id="ep-sub">One question isn't always enough. Learn to ask several at once.</p>
+  <p class="ep-uses" id="ep-uses">USES: True/False and comparisons (Lesson 8), if / elif / else (Lesson 9), input( ) and int( ) (Lessons 6 and 7), .lower( ) (Lesson 4).</p>
+<section class="sec"><p class="sec-num">01</p><h3>and: both must be true</h3><p>So far each if asked one question. Real decisions often need two. To get into a concert you need to be 18 or older AND have a ticket. and is only True when both sides are True. Here is the whole rule, printed:</p><div class="code-line"><span class="code-tag">INPUT</span>print(True and True)
+print(True and False)
+print(False and True)
+print(False and False)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>True
+False
+False
+False</div><div class="tip"><span class="tip-tag">TIP</span>has_ticket already holds True or False, so it can be a condition by itself. Do not write has_ticket == True. It works, but it is the long way round.</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>A door with two locks: you need both keys to open it. Where it stops working: with real locks you would try both keys. Python checks the left side first, and if it is False it never bothers with the right side, because the answer is already known.</div></section>
+<div class="bp-box" data-bi="1"><p class="bp-label">BLUEPRINT · TAP OR HOVER EACH PIECE</p><div class="bp-container"><div class="bp-line"><button class="bp-token bp-keyword" data-ti="0">if</button><button class="bp-token bp-var" data-ti="1"> age </button><button class="bp-token bp-operator" data-ti="2">&gt;=</button><button class="bp-token bp-number" data-ti="3">18</button><button class="bp-token bp-keyword" data-ti="4"> and </button><button class="bp-token bp-var" data-ti="5">has_ticket</button><button class="bp-token bp-colon" data-ti="6">:</button></div><div class="bp-line"><button class="bp-token bp-indent" data-ti="8">    </button><button class="bp-token bp-func" data-ti="9">print</button><button class="bp-token bp-paren" data-ti="10">(</button><button class="bp-token bp-string" data-ti="11">&quot;Welcome in&quot;</button><button class="bp-token bp-paren" data-ti="12">)</button></div></div><p class="bp-note">Blueprint 1 of 2: the and condition. Tap each piece.</p></div>
+<section class="sec"><p class="sec-num">02</p><h3>or: one is enough</h3><p>Sometimes either condition is enough. Weekends are Saturday or Sunday. or is False only when both sides are False.</p><div class="code-line"><span class="code-tag">INPUT</span>print(True or True)
+print(True or False)
+print(False or True)
+print(False or False)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>True
+True
+True
+False</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>An alarm that rings if the front door or the back door opens. Either one is enough.</div></section>
+<section class="sec"><p class="sec-num">03</p><h3>The or trap</h3><p>This next line looks right in English and is wrong in Python. On a Monday it prints Weekend! The reason: or joins two complete conditions, and &quot;Sunday&quot; on its own is not a question. Python treats any text that is not empty as meaning True, so the right side is always True and the whole or always passes. The fix is the full comparison on both sides.</p><div class="code-line"><span class="code-tag">INPUT</span>day = &quot;Monday&quot;
+if day == &quot;Saturday&quot; or &quot;Sunday&quot;:
+    print(&quot;Weekend!&quot;)
+else:
+    print(&quot;Work day&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Weekend!</div><div class="tip"><span class="tip-tag">TIP</span>If a condition always passes no matter what you type, look for an or with a plain value on one side. That value is being read as True.</div><div class="oldnew"><div class="old"><span class="tag">ALWAYS TRUE</span>day == &quot;Saturday&quot; or &quot;Sunday&quot;</div><div class="new"><span class="tag">CORRECT</span>day == &quot;Saturday&quot; or day == &quot;Sunday&quot;</div></div></section>
+<section class="sec"><p class="sec-num">04</p><h3>not: flip the answer</h3><p>not turns True into False and False into True. It reads naturally with a True/False variable: if not raining is already English.</p><div class="code-line"><span class="code-tag">INPUT</span>print(not True)
+print(not False)
+raining = False
+if not raining:
+    print(&quot;Go for a walk&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>False
+True
+Go for a walk</div><div class="tip"><span class="tip-tag">TIP</span>Names like is_raining or has_ticket make not read like English: if not has_ticket. Often a plain comparison says the same thing, like age &lt; 18 instead of not age &gt;= 18. Pick whichever reads more clearly.</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>An opposite switch: whatever the answer was, you get the other one.</div></section>
+<section class="sec"><p class="sec-num">05</p><h3>Mixing them, and the order</h3><p>You can combine all three in one condition. When you do, Python works out not first, then and, then or. Brackets change the order, exactly like in maths from Lesson 3.</p><div class="code-line"><span class="code-tag">INPUT</span>print(True or False and False)
+print((True or False) and False)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>True
+False</div><div class="tip"><span class="tip-tag">TIP</span>When you mix and and or, add brackets even if you do not strictly need them. They make your intention obvious to anyone reading, including you next month.</div></section>
+<section class="sec"><p class="sec-num">06</p><h3>Checking a range</h3><p>In Lesson 8 you saw the chained comparison 13 &lt;= age &lt;= 19. and gives you another way to write the same thing. Use the chained form for a simple range, and and when the two checks are different kinds of things.</p><div class="code-line"><span class="code-tag">INPUT</span>age = 15
+if age &gt;= 13 and age &lt;= 19:
+    print(&quot;Teen&quot;)
+print(13 &lt;= age &lt;= 19)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Teen
+True</div></section>
+<section class="sec"><p class="sec-num">07</p><h3>Putting it all together</h3><p>Now combine everything, with two answers from the user. Look at the line has_id = answer.lower() == &quot;yes&quot;: it is Lesson 8's idea of keeping an answer in a box. The question is asked once, and True or False goes into has_id. Typing YES, yes or Yes all work.</p><div class="code-line"><span class="code-tag">INPUT</span>age = int(input(&quot;Age: &quot;))
+answer = input(&quot;Do you have ID? (yes/no) &quot;)
+has_id = answer.lower() == &quot;yes&quot;
+if age &gt;= 18 and has_id:
+    print(&quot;Welcome in&quot;)
+else:
+    print(&quot;Sorry, not yet&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Welcome in</div></section>
+<div class="bp-box" data-bi="8"><p class="bp-label">BLUEPRINT · TAP OR HOVER EACH PIECE</p><div class="bp-container"><div class="bp-line"><button class="bp-token bp-var" data-ti="0">has_id</button><button class="bp-token bp-assign" data-ti="1"> = </button><button class="bp-token bp-var" data-ti="2">answer</button><button class="bp-token bp-func" data-ti="3">.lower()</button><button class="bp-token bp-operator" data-ti="4"> == </button><button class="bp-token bp-string" data-ti="5">&quot;yes&quot;</button></div></div><p class="bp-note">Blueprint 2 of 2: turning an answer into a boolean. Tap each piece.</p></div>
+<section class="sec"><p class="sec-num">08</p><h3>Quick quiz: what does this print?</h3><p>What does print(True and False or True) show?</p><div class="quiz-box" data-bi="9"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">True</button><button class="quiz-opt" type="button" data-oi="1">False</button><button class="quiz-opt" type="button" data-oi="2">an error</button></div><p class="quiz-msg" hidden></p></div></section>
+<section class="sec"><p class="sec-num">09</p><h3>Quick quiz: two lines</h3><p>x = 15
+print(x &gt; 10 and x &lt; 12)
+print(x &gt; 10 or x &lt; 12)
+What prints?</p><div class="quiz-box" data-bi="10"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">False then True</button><button class="quiz-opt" type="button" data-oi="1">True then True</button><button class="quiz-opt" type="button" data-oi="2">True then False</button><button class="quiz-opt" type="button" data-oi="3">False then False</button></div><p class="quiz-msg" hidden></p></div></section>
+<section class="sec"><p class="sec-num">10</p><h3>Quick quiz: which condition is correct?</h3><p>You want to check whether day is Saturday or Sunday. Which condition is correct?</p><div class="quiz-box" data-bi="11"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">day == &quot;Saturday&quot; or &quot;Sunday&quot;</button><button class="quiz-opt" type="button" data-oi="1">day == &quot;Saturday&quot; or day == &quot;Sunday&quot;</button><button class="quiz-opt" type="button" data-oi="2">day == &quot;Saturday&quot; and day == &quot;Sunday&quot;</button><button class="quiz-opt" type="button" data-oi="3">day = &quot;Saturday&quot; or day = &quot;Sunday&quot;</button></div><p class="quiz-msg" hidden></p></div></section>
+  <div id="task-slot"></div>
+  <div id="report-slot"><a class="report-link" href="mailto:omnipixel3@gmail.com?subject=PyBlueprint%20feedback">Report a mistake or suggest a lesson</a></div>
+</main>
+<script type="module" src="../js/site-header.js"></script>
+<script type="module" src="../js/hydrate-lesson.js"></script>
+<script type="module" src="../js/task.js"></script>
+<div id="py-input-overlay">
+  <span id="py-input-label"></span>
+  <input type="text" id="py-input-field" autocomplete="off">
+  <button id="py-input-submit" onclick="window.submitInput()">Enter</button>
+</div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern String Formatting — Lesson 5 for beginners | PyBlueprint</title>
+<meta name="description" content="Stop gluing text together by hand. Write the sentence once and let Python fill in the blanks.">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="canonical" href="https://pyblueprint.pages.dev/lessons/05-modern-string-formatting.html">
+<meta property="og:site_name" content="PyBlueprint">
+<meta property="og:title" content="Modern String Formatting — Lesson 5 for beginners | PyBlueprint">
+<meta property="og:description" content="Stop gluing text together by hand. Write the sentence once and let Python fill in the blanks.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyblueprint.pages.dev/lessons/05-modern-string-formatting.html">
+<meta property="og:image" content="https://pyblueprint.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Modern String Formatting — Lesson 5 for beginners | PyBlueprint">
+<meta name="twitter:description" content="Stop gluing text together by hand. Write the sentence once and let Python fill in the blanks.">
+<meta name="twitter:image" content="https://pyblueprint.pages.dev/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fraunces:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site-header.css">
+<link rel="stylesheet" href="../css/lesson.css">
+</head>
+<body data-lesson="05">
+<header class="site-header">
+  <a class="wordmark" href="../index.html"><img class="logo-mark" src="../logo.svg" alt="">PyBlueprint</a>
+  <nav class="header-nav">
+    <a class="nav-link" href="../index.html#curriculum">Lessons</a>
+    <a class="nav-link" href="../about.html">About</a>
+  </nav>
+</header>
+<main class="lesson-page" id="lesson-page">
+  <p class="ep-label" id="ep-label">LESSON 05</p>
+  <h1 class="ep-title" id="ep-title">Modern String Formatting</h1>
+  <p class="ep-sub" id="ep-sub">Stop gluing text together by hand. Write the sentence once and let Python fill in the blanks.</p>
+  <p class="ep-uses" id="ep-uses">USES: print( ), variables, strings, + and the comma, maths, len( ) and methods.</p>
+<section class="sec"><p class="sec-num">01</p><h3>The problem</h3><p>Last lesson you met two ways to mix text and numbers, and both have a weakness. Gluing with + crashes as soon as a number is involved. The comma works, but it is hard to read, you can't control the spaces, and it can't be stored as one string. Gluing sentences from pieces is slow and easy to get wrong. Python has a cleaner way.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;Ada&quot;
+age = 20
+print(&quot;Hi&quot;, name + &quot;,&quot;, &quot;you are&quot;, age)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Hi Ada, you are 20</div><div class="oldnew"><div class="old"><span class="tag">CRASHES</span>print(&quot;Hi &quot; + name + &quot;, you are &quot; + age)   # TypeError</div><div class="new"><span class="tag">WORKS</span>print(f&quot;Hi {name}, you are {age}&quot;)   # Hi Ada, you are 20</div></div></section>
+<section class="sec"><p class="sec-num">02</p><h3>The f-string</h3><p>Put the letter f right before the opening quote. Then write your variables inside curly braces { }. The f tells Python this string has blanks to fill, and Python swaps each { } for what is in the box. The number needed no conversion, and the spaces are exactly where you typed them.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;Ada&quot;
+age = 20
+print(f&quot;Hi {name}, you are {age}&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Hi Ada, you are 20</div><div class="tip"><span class="tip-tag">TIP</span>Old tutorials also teach &quot;Hi {}&quot;.format(name). They still work, but the blank and its value sit far apart, which makes them harder to read. In an f-string the blank and its value are in the same place.</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>An f-string is a form letter: &quot;Dear {name}, your order of {item} has shipped.&quot; You write it once, and the blanks fill in with each person's details. Where it stops working: in a real form letter, someone else fills in the blanks. Here Python reads the current value from the variable.</div><div class="oldnew"><div class="old"><span class="tag">OLD HABIT</span>&quot;Hi %s&quot; % name   # old tutorials</div><div class="new"><span class="tag">MODERN</span>f&quot;Hi {name}&quot;   # modern</div></div></section>
+<div class="bp-box" data-bi="2"><p class="bp-label">BLUEPRINT · TAP OR HOVER EACH PIECE</p><div class="bp-container"><div class="bp-line"><button class="bp-token bp-func" data-ti="0">print</button><button class="bp-token bp-paren" data-ti="1">(</button><button class="bp-token bp-operator" data-ti="2">f</button><button class="bp-token bp-string" data-ti="3">&quot;Hi </button><button class="bp-token bp-var" data-ti="4">{name}</button><button class="bp-token bp-string" data-ti="5">&quot;</button><button class="bp-token bp-paren" data-ti="6">)</button></div></div><p class="bp-note">Blueprint 1 of 1: the f-string. Tap each piece.</p></div>
+<section class="sec"><p class="sec-num">03</p><h3>Forgetting the f</h3><p>This is the most common mistake. Without the f, the braces are ordinary characters and Python shows them as they are. Compare the two lines below.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;Ada&quot;
+print(&quot;Hi {name}&quot;)
+print(f&quot;Hi {name}&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Hi {name}
+Hi Ada</div><div class="tip"><span class="tip-tag">TIP</span>If you ever see curly braces in your output, you forgot the f.</div></section>
+<section class="sec"><p class="sec-num">04</p><h3>Maths inside the braces</h3><p>The braces can hold more than a variable name. They can hold a calculation, and Python works it out first. You can also use the tools from Lesson 4, like methods and len( ). The braces act as a small workspace: Python works out whatever is inside, then drops the answer into the sentence.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;ada&quot;
+age = 20
+print(f&quot;Next year you will be {age + 1}&quot;)
+print(f&quot;{age} times 2 is {age * 2}&quot;)
+print(f&quot;{name.upper()} has {len(name)} letters&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Next year you will be 21
+20 times 2 is 40
+ADA has 3 letters</div><div class="tip"><span class="tip-tag">TIP</span>Keep the braces short. If the calculation is long, work it out first, store it in a variable, and put the variable in the braces. That is easier to read.</div></section>
+<section class="sec"><p class="sec-num">05</p><h3>Controlling decimals</h3><p>Python shows 4.5 as 4.5, but nobody writes a price that way. To set the number of decimals, add :.2f inside the braces, after the name. Reading it: the : means 'format this', .2 means '2 digits after the decimal point', and f means 'as a decimal number'. The number is rounded only when shown. The variable itself does not change.</p><div class="code-line"><span class="code-tag">INPUT</span>price = 4.5
+print(f&quot;Price: {price}&quot;)
+print(f&quot;Price: {price:.2f}&quot;)
+print(f&quot;One third: {10 / 3:.2f}&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Price: 4.5
+Price: 4.50
+One third: 3.33</div><div class="tip"><span class="tip-tag">TIP</span>You don't need to memorize the other options. :.2f covers money, averages and most everyday cases.</div></section>
+<section class="sec"><p class="sec-num">06</p><h3>Errors in f-strings</h3><p>Misspell a variable name inside the braces and Python stops with a NameError. This is normal, and it is useful: the message tells you exactly what Python could not find. Here it says there is no box called nme, so the fix is to check the spelling.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;Ada&quot;
+print(f&quot;Hi {nme}&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>NameError: name 'nme' is not defined</div></section>
+<section class="sec"><p class="sec-num">07</p><h3>Bonus: new lines</h3><p>A \n inside a string starts a new line. A backslash followed by n counts as one special character, not two. A \t adds a wide gap, called a tab, in the same way. Both work inside f-strings too.</p><div class="code-line"><span class="code-tag">INPUT</span>name = &quot;Ada&quot;
+age = 20
+print(f&quot;Name: {name}\nAge: {age}&quot;)
+print(f&quot;Name:\t{name}&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Name: Ada
+Age: 20
+Name:	Ada</div><div class="tip"><span class="tip-tag">TIP</span>This step is a bonus. You can skip it without missing anything in the lessons that follow.</div></section>
+<section class="sec"><p class="sec-num">08</p><h3>Quick quiz: what does this print?</h3><p>What does print(f&quot;{2 + 3}&quot;) show? Decide first, then check.</p><div class="quiz-box" data-bi="8"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">2 + 3</button><button class="quiz-opt" type="button" data-oi="1">5</button><button class="quiz-opt" type="button" data-oi="2">an error</button></div><p class="quiz-msg" hidden></p></div></section>
+<section class="sec"><p class="sec-num">09</p><h3>Quick quiz: what is missing?</h3><p>This code prints Hello {name} instead of Hello Ada. What fixes it?</p><div class="quiz-box" data-bi="9"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">put f before the opening quote</button><button class="quiz-opt" type="button" data-oi="1">put + between Hello and name</button><button class="quiz-opt" type="button" data-oi="2">remove the quotes</button></div><p class="quiz-msg" hidden></p></div></section>
+  <div id="task-slot"></div>
+  <div id="report-slot"><a class="report-link" href="mailto:omnipixel3@gmail.com?subject=PyBlueprint%20feedback">Report a mistake or suggest a lesson</a></div>
+</main>
+<script type="module" src="../js/site-header.js"></script>
+<script type="module" src="../js/hydrate-lesson.js"></script>
+<script type="module" src="../js/task.js"></script>
+<div id="py-input-overlay">
+  <span id="py-input-label"></span>
+  <input type="text" id="py-input-field" autocomplete="off">
+  <button id="py-input-submit" onclick="window.submitInput()">Enter</button>
+</div>
+</body>
+</html>

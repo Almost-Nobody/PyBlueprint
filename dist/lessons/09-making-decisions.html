@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Making Decisions — Lesson 9 for beginners | PyBlueprint</title>
+<meta name="description" content="Until now, your program ran every line, every time. Now it chooses.">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="canonical" href="https://pyblueprint.pages.dev/lessons/09-making-decisions.html">
+<meta property="og:site_name" content="PyBlueprint">
+<meta property="og:title" content="Making Decisions — Lesson 9 for beginners | PyBlueprint">
+<meta property="og:description" content="Until now, your program ran every line, every time. Now it chooses.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyblueprint.pages.dev/lessons/09-making-decisions.html">
+<meta property="og:image" content="https://pyblueprint.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Making Decisions — Lesson 9 for beginners | PyBlueprint">
+<meta name="twitter:description" content="Until now, your program ran every line, every time. Now it chooses.">
+<meta name="twitter:image" content="https://pyblueprint.pages.dev/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fraunces:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site-header.css">
+<link rel="stylesheet" href="../css/lesson.css">
+</head>
+<body data-lesson="09">
+<header class="site-header">
+  <a class="wordmark" href="../index.html"><img class="logo-mark" src="../logo.svg" alt="">PyBlueprint</a>
+  <nav class="header-nav">
+    <a class="nav-link" href="../index.html#curriculum">Lessons</a>
+    <a class="nav-link" href="../about.html">About</a>
+  </nav>
+</header>
+<main class="lesson-page" id="lesson-page">
+  <p class="ep-label" id="ep-label">LESSON 09</p>
+  <h1 class="ep-title" id="ep-title">Making Decisions</h1>
+  <p class="ep-sub" id="ep-sub">Until now, your program ran every line, every time. Now it chooses.</p>
+  <p class="ep-uses" id="ep-uses">USES: variables, comparisons and True/False (Lesson 8), input( ) and int( ) (Lessons 6 and 7), .lower( ) (Lesson 4).</p>
+<section class="sec"><p class="sec-num">01</p><h3>The bouncer gets a job</h3><p>In Lesson 8 your bouncer learned to ask 'are you 18 or older?' and answer True or False. But the bouncer never did anything with the answer. This lesson fixes that. Read it like English: if age is at least 18, then print &quot;Welcome in&quot;.</p><div class="code-line"><span class="code-tag">INPUT</span>age = 20
+if age &gt;= 18:
+    print(&quot;Welcome in&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Welcome in</div><div class="tip"><span class="tip-tag">TIP</span>Indentation is how Python knows which lines belong together. Many languages use brackets for this. Python uses spaces, which is why its code tends to look tidy.</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>The if is the bouncer with a clipboard: he checks one rule, and if the answer is yes, the indented lines run. Where it stops working: a real bouncer can use judgment. Python can only follow the rule exactly as written.</div></section>
+<div class="bp-box" data-bi="1"><p class="bp-label">BLUEPRINT · TAP OR HOVER EACH PIECE</p><div class="bp-container"><div class="bp-line"><button class="bp-token bp-keyword" data-ti="0">if</button><button class="bp-token bp-var" data-ti="1"> age </button><button class="bp-token bp-operator" data-ti="2">&gt;=</button><button class="bp-token bp-number" data-ti="3">18</button><button class="bp-token bp-colon" data-ti="4">:</button></div><div class="bp-line"><button class="bp-token bp-indent" data-ti="6">    </button><button class="bp-token bp-func" data-ti="7">print</button><button class="bp-token bp-paren" data-ti="8">(</button><button class="bp-token bp-string" data-ti="9">&quot;Welcome in&quot;</button><button class="bp-token bp-paren" data-ti="10">)</button></div></div><p class="bp-note">Blueprint 1 of 1: the anatomy of an if. Tap each piece, including the empty gap at the start of the second line.</p></div>
+<section class="sec"><p class="sec-num">02</p><h3>When the answer is False</h3><p>What if the person is too young? The condition is False, so the indented line is skipped. But print(&quot;Done&quot;) has no indentation, so it does not belong to the if. It runs every time.</p><div class="code-line"><span class="code-tag">INPUT</span>age = 15
+if age &gt;= 18:
+    print(&quot;Welcome in&quot;)
+print(&quot;Done&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Done</div><div class="tip"><span class="tip-tag">TIP</span>This is the key idea of the lesson: indented lines run only when the condition is True. Lines without indentation run no matter what.</div></section>
+<section class="sec"><p class="sec-num">03</p><h3>else, the other path</h3><p>Often you want one thing when the answer is True and something else when it is False. That is else. Exactly one of the two paths runs, never both and never neither.</p><div class="code-line"><span class="code-tag">INPUT</span>age = 15
+if age &gt;= 18:
+    print(&quot;Welcome in&quot;)
+else:
+    print(&quot;Sorry, not yet&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Sorry, not yet</div><div class="tip"><span class="tip-tag">TIP</span>else has no condition, because it catches everything that is left. It goes back to the same indentation as its if, and it also ends in a colon.</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>A fork in the road: you take one way, and the roads join up again below.</div></section>
+<section class="sec"><p class="sec-num">04</p><h3>elif, more than two paths</h3><p>Sometimes two paths are not enough. elif is short for 'else if'. Python checks the conditions from the top, one at a time. The first one that is True runs, and then Python skips the rest.</p><div class="code-line"><span class="code-tag">INPUT</span>score = 72
+if score &gt;= 90:
+    print(&quot;A&quot;)
+elif score &gt;= 80:
+    print(&quot;B&quot;)
+elif score &gt;= 70:
+    print(&quot;C&quot;)
+else:
+    print(&quot;F&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>C</div><div class="tip"><span class="tip-tag">TIP</span>As many elif branches as you like, and the final else is optional.</div><div class="metaphor"><span class="metaphor-tag">METAPHOR</span>A price table at the post office: under 1 kg costs 5, under 5 kg costs 10, anything else 20. You read from the top and stop at the first line that fits. Where it stops working: a person can read every line before choosing. Python stops at the first match and never looks at the rest.</div></section>
+<section class="sec"><p class="sec-num">05</p><h3>Order matters, because the first match wins</h3><p>What if the easy condition comes first? A score of 95 should be an A, but 95 &gt;= 70 is True, so Python stops at the first branch and prints C. Put the strictest condition first.</p><div class="code-line"><span class="code-tag">INPUT</span>score = 95
+if score &gt;= 70:
+    print(&quot;C&quot;)
+elif score &gt;= 90:
+    print(&quot;A&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>C</div></section>
+<section class="sec"><p class="sec-num">06</p><h3>Decisions with input</h3><p>Now combine it with everything from earlier lessons. Notice the int( ): this is the trap from Lessons 7 and 8. input( ) gives text, and text is never equal to or greater than a number. Convert first, then compare.</p><div class="code-line"><span class="code-tag">INPUT</span>age = int(input(&quot;How old are you? &quot;))
+if age &gt;= 18:
+    print(&quot;Welcome in&quot;)
+else:
+    print(&quot;Sorry, not yet&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Welcome in</div><div class="tip"><span class="tip-tag">TIP</span>Run it again in your head with 12: you get 'Sorry, not yet'. Same code, different path. That is the whole point.</div></section>
+<section class="sec"><p class="sec-num">07</p><h3>Decisions with text</h3><p>Text works too, and it is where .lower( ) earns its place. Without it, &quot;YES&quot; == &quot;yes&quot; is False, because Python is case-sensitive (Lesson 8). Lowercasing the answer first means every spelling of yes works.</p><div class="code-line"><span class="code-tag">INPUT</span>answer = input(&quot;Do you like Python? &quot;)
+answer = answer.lower()
+if answer == &quot;yes&quot;:
+    print(&quot;Great!&quot;)
+else:
+    print(&quot;Give it time.&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Great!</div></section>
+<section class="sec"><p class="sec-num">08</p><h3>Reading error messages</h3><p>Three mistakes show up constantly, so here they are on purpose. Missing indentation gives an IndentationError: expected an indented block. A missing colon gives SyntaxError: expected ':'. One = instead of two gives a SyntaxError in which Python even guesses you meant ==. None of these mean you are doing badly. Python is pointing at the exact spot: read the message, look at the line it names, fix it.</p><div class="code-line"><span class="code-tag">INPUT</span>age = 20
+if age &gt;= 18:
+print(&quot;Welcome in&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>IndentationError: expected an indented block after 'if' statement on line 2</div><div class="tip"><span class="tip-tag">TIP</span>Keep indentation consistent: always four spaces, never a mix of tabs and spaces. In the Run box, Tab now inserts four spaces for you, and Enter after a colon indents the next line automatically.</div></section>
+<section class="sec"><p class="sec-num">09</p><h3>Quick quiz: which branch runs?</h3><p>temp = 30
+if temp &gt; 25:
+    print(&quot;Hot&quot;)
+elif temp &gt; 15:
+    print(&quot;Nice&quot;)
+else:
+    print(&quot;Cold&quot;)
+What prints?</p><div class="quiz-box" data-bi="9"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">Hot</button><button class="quiz-opt" type="button" data-oi="1">Nice</button><button class="quiz-opt" type="button" data-oi="2">Hot and Nice</button><button class="quiz-opt" type="button" data-oi="3">Cold</button></div><p class="quiz-msg" hidden></p></div></section>
+<section class="sec"><p class="sec-num">10</p><h3>Quick quiz: one if or two?</h3><p>x = 5
+if x &gt; 3:
+    print(&quot;A&quot;)
+if x &gt; 4:
+    print(&quot;B&quot;)
+else:
+    print(&quot;C&quot;)
+What prints?</p><div class="quiz-box" data-bi="10"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">A</button><button class="quiz-opt" type="button" data-oi="1">A and B on two lines</button><button class="quiz-opt" type="button" data-oi="2">A and C on two lines</button><button class="quiz-opt" type="button" data-oi="3">A, B and C</button></div><p class="quiz-msg" hidden></p></div></section>
+<section class="sec"><p class="sec-num">11</p><h3>Quick quiz: which line always runs?</h3><p>n = 3
+if n &gt; 5:
+    print(&quot;big&quot;)
+print(&quot;end&quot;)
+Which line always runs?</p><div class="quiz-box" data-bi="11"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">big</button><button class="quiz-opt" type="button" data-oi="1">end</button><button class="quiz-opt" type="button" data-oi="2">big and end</button><button class="quiz-opt" type="button" data-oi="3">nothing</button></div><p class="quiz-msg" hidden></p></div></section>
+  <div id="task-slot"></div>
+  <div id="report-slot"><a class="report-link" href="mailto:omnipixel3@gmail.com?subject=PyBlueprint%20feedback">Report a mistake or suggest a lesson</a></div>
+</main>
+<script type="module" src="../js/site-header.js"></script>
+<script type="module" src="../js/hydrate-lesson.js"></script>
+<script type="module" src="../js/task.js"></script>
+<div id="py-input-overlay">
+  <span id="py-input-label"></span>
+  <input type="text" id="py-input-field" autocomplete="off">
+  <button id="py-input-submit" onclick="window.submitInput()">Enter</button>
+</div>
+</body>
+</html>

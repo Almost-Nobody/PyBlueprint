@@ -1,0 +1,126 @@
+/*
+ * css/hero.css - Hero Section styles for PyBlueprint
+ * Lines kept under 80
+ */
+
+.hero {
+  position: relative;
+  background-color: var(--bg-primary);
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(47, 107, 255, 0.03) 10px,
+    rgba(47, 107, 255, 0.03) 11px
+  );
+  border: 1px solid var(--border-blue);
+  border-radius: 12px;
+  padding: 3rem;
+  margin: 2rem auto;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+@media (max-width: 768px) {
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 2rem;
+  }
+}
+
+.hero-branding {
+  font-family: system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
+}
+
+.hero-headline {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 2.5rem;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.hero-subheadline {
+  font-family: system-ui, sans-serif;
+  font-size: 1.125rem;
+  color: var(--text-muted);
+  margin: 1rem 0 0;
+  max-width: 80%;
+}
+
+.hero-right {
+  position: relative;
+}
+
+.hero-codebox {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-blue);
+  border-radius: 8px;
+  padding: 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 1.5rem;
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-codebox::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border-blue), transparent);
+}
+
+.hero-token {
+  position: relative;
+  display: inline-block;
+  transition: all 0.2s ease;
+  cursor: help;
+}
+
+.hero-token:hover {
+  color: var(--accent-green);
+  text-shadow: 0 0 8px rgba(61, 255, 154, 0.5);
+}
+
+.hero-annotation {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-blue);
+  border-radius: 6px;
+  padding: 0.5rem 0.75rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  color: var(--text-primary);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+  z-index: 10;
+}
+
+.hero-token:hover .hero-annotation {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-token,
+  .hero-annotation {
+    transition: none;
+  }
+}

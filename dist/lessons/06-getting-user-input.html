@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Getting User Input — Lesson 6 for beginners | PyBlueprint</title>
+<meta name="description" content="Until now your programs talked. Now they listen.">
+<link rel="icon" type="image/svg+xml" href="../logo.svg">
+<link rel="canonical" href="https://pyblueprint.pages.dev/lessons/06-getting-user-input.html">
+<meta property="og:site_name" content="PyBlueprint">
+<meta property="og:title" content="Getting User Input — Lesson 6 for beginners | PyBlueprint">
+<meta property="og:description" content="Until now your programs talked. Now they listen.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pyblueprint.pages.dev/lessons/06-getting-user-input.html">
+<meta property="og:image" content="https://pyblueprint.pages.dev/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Getting User Input — Lesson 6 for beginners | PyBlueprint">
+<meta name="twitter:description" content="Until now your programs talked. Now they listen.">
+<meta name="twitter:image" content="https://pyblueprint.pages.dev/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Fraunces:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/site-header.css">
+<link rel="stylesheet" href="../css/lesson.css">
+</head>
+<body data-lesson="06">
+<header class="site-header">
+  <a class="wordmark" href="../index.html"><img class="logo-mark" src="../logo.svg" alt="">PyBlueprint</a>
+  <nav class="header-nav">
+    <a class="nav-link" href="../index.html#curriculum">Lessons</a>
+    <a class="nav-link" href="../about.html">About</a>
+  </nav>
+</header>
+<main class="lesson-page" id="lesson-page">
+  <p class="ep-label" id="ep-label">LESSON 06</p>
+  <h1 class="ep-title" id="ep-title">Getting User Input</h1>
+  <p class="ep-sub" id="ep-sub">Until now your programs talked. Now they listen.</p>
+  <p class="ep-uses" id="ep-uses">USES: print( ), variables, strings, f-strings, len( ).</p>
+<section class="sec"><p class="sec-num">01</p><h3>Programs that ask</h3><p>Every program so far does the same thing every time you run it. The name is written inside the code, so to change it you have to edit the code. Real programs ask the person using them. Python's tool for that is a function called input( ). When Python reaches input( ), it pauses, waits for the person to type something, and continues when they press Enter.</p></section>
+<div class="bp-box" data-bi="1"><p class="bp-label">BLUEPRINT · TAP OR HOVER EACH PIECE</p><div class="bp-container"><div class="bp-line"><button class="bp-token bp-var" data-ti="0">name</button><button class="bp-token bp-assign" data-ti="1"> = </button><button class="bp-token bp-func" data-ti="2">input</button><button class="bp-token bp-paren" data-ti="3">(</button><button class="bp-token bp-string" data-ti="4">&quot;What is your name? &quot;</button><button class="bp-token bp-paren" data-ti="5">)</button></div></div><p class="bp-note">Blueprint 1 of 1: the input. Tap each piece.</p></div>
+<section class="sec"><p class="sec-num">02</p><h3>The prompt is just a string</h3><p>The text inside the brackets is the question the person sees. It's an ordinary string. Tip: put a space at the end of the prompt, inside the quotes. Without it, the person's typing starts right against the question mark.</p><div class="code-line"><span class="code-tag">INPUT</span>food = input(&quot;What is your favourite food? &quot;)
+print(f&quot;{food} is a great choice.&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>(Waiting for input...)</div></section>
+<section class="sec"><p class="sec-num">03</p><h3>The catch: everything is text</h3><p>Here is the surprise. Try asking for a number. If the person types 25, and you try to add 10, Python crashes. Why? Because input( ) ALWAYS gives you text (a string). It doesn't know you wanted a number. It treats '25' as the letters '2' and '5', not the number twenty-five.</p><div class="code-line"><span class="code-tag">INPUT</span>age = input(&quot;How old are you? &quot;)
+print(f&quot;In 10 years you will be {age + 10}&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>TypeError: can only concatenate str (not &quot;int&quot;) to str</div><div class="tip"><span class="tip-tag">TIP</span>Don't worry about the fix yet. It's one small function, and it's the whole point of the next lesson. For now, remember: input( ) always gives text.</div></section>
+<section class="sec"><p class="sec-num">04</p><h3>The silent bug</h3><p>Sometimes it doesn't crash, it just does the wrong thing. If you ask for two numbers and add them, Python glues the text together instead of doing maths. '5' + '3' becomes '53', not 8. This is the same trap from Lesson 4.</p><div class="code-line"><span class="code-tag">INPUT</span>x = input(&quot;First number: &quot;)
+y = input(&quot;Second number: &quot;)
+print(x + y)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>(Waiting for input...)</div></section>
+<section class="sec"><p class="sec-num">05</p><h3>Quick quiz: what does this show?</h3><p>The person types 4. What does this print?
+x = input(&quot;Number: &quot;)
+print(x * 3)</p><div class="quiz-box" data-bi="5"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">12</button><button class="quiz-opt" type="button" data-oi="1">444</button><button class="quiz-opt" type="button" data-oi="2">an error</button></div><p class="quiz-msg" hidden></p></div></section>
+  <div id="task-slot"></div>
+  <div id="report-slot"><a class="report-link" href="mailto:omnipixel3@gmail.com?subject=PyBlueprint%20feedback">Report a mistake or suggest a lesson</a></div>
+</main>
+<script type="module" src="../js/site-header.js"></script>
+<script type="module" src="../js/hydrate-lesson.js"></script>
+<script type="module" src="../js/task.js"></script>
+<div id="py-input-overlay">
+  <span id="py-input-label"></span>
+  <input type="text" id="py-input-field" autocomplete="off">
+  <button id="py-input-submit" onclick="window.submitInput()">Enter</button>
+</div>
+</body>
+</html>
