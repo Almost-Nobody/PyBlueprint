@@ -145,6 +145,16 @@ function renderBlocks(L) {
   }).join("\n");
 }
 
+function nextNavHtml(L) {
+  const i = LESSONS.findIndex((x) => x.id === L.id);
+  const next = LESSONS[i + 1];
+  let href, label;
+  if (L.id === "07" && EXAM_1) { href = "../exam.html"; label = "Take Exam 1"; }
+  else if (next) { href = "../" + lessonUrl(next); label = "Next lesson: " + next.title; }
+  else { href = "../index.html#curriculum"; label = "Back to curriculum"; }
+  return '<a class="btn-ghost" href="../index.html#curriculum">All lessons</a><a class="btn-run" href="' + esc(href) + '">' + esc(label) + " →</a>";
+}
+
 function lessonPage(L) {
   const url = lessonUrl(L);
   const prefix = "../";
@@ -176,6 +186,7 @@ function lessonPage(L) {
     '  <p class="ep-uses" id="ep-uses">' + esc(L.uses) + "</p>\n" +
     renderBlocks(L) + "\n" +
     '  <div id="task-slot"></div>\n' +
+    '  <nav class="lesson-next">\n' + nextNavHtml(L) + '\n  </nav>\n' +
     "  " + REPORT_HTML + "\n" +
     "</main>\n" +
     '<script type="module" src="' + prefix + 'js/site-header.js"></script>\n' +

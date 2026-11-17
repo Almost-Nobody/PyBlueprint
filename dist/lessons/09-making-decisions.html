@@ -65,12 +65,12 @@ if score &gt;= 70:
     print(&quot;C&quot;)
 elif score &gt;= 90:
     print(&quot;A&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>C</div></section>
-<section class="sec"><p class="sec-num">06</p><h3>Decisions with input</h3><p>Now combine it with everything from earlier lessons. Notice the int( ): this is the trap from Lessons 7 and 8. input( ) gives text, and text is never equal to or greater than a number. Convert first, then compare.</p><div class="code-line"><span class="code-tag">INPUT</span>age = int(input(&quot;How old are you? &quot;))
+<section class="sec"><p class="sec-num">06</p><h3>Decisions with input</h3><p>Now combine it with everything from earlier lessons. Notice the int( ): this is the trap from Lessons 7 and 8. input( ) gives text, and text is never equal to or greater than a number. Convert first, then compare.</p><div class="code-line"><span class="code-tag">INPUT</span>age = int(&quot;20&quot;)   # the typed answer, converted
 if age &gt;= 18:
     print(&quot;Welcome in&quot;)
 else:
     print(&quot;Sorry, not yet&quot;)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Welcome in</div><div class="tip"><span class="tip-tag">TIP</span>Run it again in your head with 12: you get 'Sorry, not yet'. Same code, different path. That is the whole point.</div></section>
-<section class="sec"><p class="sec-num">07</p><h3>Decisions with text</h3><p>Text works too, and it is where .lower( ) earns its place. Without it, &quot;YES&quot; == &quot;yes&quot; is False, because Python is case-sensitive (Lesson 8). Lowercasing the answer first means every spelling of yes works.</p><div class="code-line"><span class="code-tag">INPUT</span>answer = input(&quot;Do you like Python? &quot;)
+<section class="sec"><p class="sec-num">07</p><h3>Decisions with text</h3><p>Text works too, and it is where .lower( ) earns its place. Without it, &quot;YES&quot; == &quot;yes&quot; is False, because Python is case-sensitive (Lesson 8). Lowercasing the answer first means every spelling of yes works.</p><div class="code-line"><span class="code-tag">INPUT</span>answer = &quot;YES&quot;   # what the person typed
 answer = answer.lower()
 if answer == &quot;yes&quot;:
     print(&quot;Great!&quot;)
@@ -101,6 +101,9 @@ if n &gt; 5:
 print(&quot;end&quot;)
 Which line always runs?</p><div class="quiz-box" data-bi="11"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">big</button><button class="quiz-opt" type="button" data-oi="1">end</button><button class="quiz-opt" type="button" data-oi="2">big and end</button><button class="quiz-opt" type="button" data-oi="3">nothing</button></div><p class="quiz-msg" hidden></p></div></section>
   <div id="task-slot"></div>
+  <nav class="lesson-next">
+<a class="btn-ghost" href="../index.html#curriculum">All lessons</a><a class="btn-run" href="../lessons/10-logical-operators.html">Next lesson: Logical Operators →</a>
+  </nav>
   <div id="report-slot"><a class="report-link" href="mailto:omnipixel3@gmail.com?subject=PyBlueprint%20feedback">Report a mistake or suggest a lesson</a></div>
 </main>
 <script type="module" src="../js/site-header.js"></script>

@@ -73,8 +73,8 @@ if age &gt;= 13 and age &lt;= 19:
     print(&quot;Teen&quot;)
 print(13 &lt;= age &lt;= 19)</div><div class="code-out"><span class="code-out-tag">OUTPUT</span>Teen
 True</div></section>
-<section class="sec"><p class="sec-num">07</p><h3>Putting it all together</h3><p>Now combine everything, with two answers from the user. Look at the line has_id = answer.lower() == &quot;yes&quot;: it is Lesson 8's idea of keeping an answer in a box. The question is asked once, and True or False goes into has_id. Typing YES, yes or Yes all work.</p><div class="code-line"><span class="code-tag">INPUT</span>age = int(input(&quot;Age: &quot;))
-answer = input(&quot;Do you have ID? (yes/no) &quot;)
+<section class="sec"><p class="sec-num">07</p><h3>Putting it all together</h3><p>Now combine everything, with two answers from the user. Look at the line has_id = answer.lower() == &quot;yes&quot;: it is Lesson 8's idea of keeping an answer in a box. The question is asked once, and True or False goes into has_id. Typing YES, yes or Yes all work.</p><div class="code-line"><span class="code-tag">INPUT</span>age = int(&quot;20&quot;)
+answer = &quot;YES&quot;
 has_id = answer.lower() == &quot;yes&quot;
 if age &gt;= 18 and has_id:
     print(&quot;Welcome in&quot;)
@@ -88,6 +88,9 @@ print(x &gt; 10 or x &lt; 12)
 What prints?</p><div class="quiz-box" data-bi="10"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">False then True</button><button class="quiz-opt" type="button" data-oi="1">True then True</button><button class="quiz-opt" type="button" data-oi="2">True then False</button><button class="quiz-opt" type="button" data-oi="3">False then False</button></div><p class="quiz-msg" hidden></p></div></section>
 <section class="sec"><p class="sec-num">10</p><h3>Quick quiz: which condition is correct?</h3><p>You want to check whether day is Saturday or Sunday. Which condition is correct?</p><div class="quiz-box" data-bi="11"><div class="quiz-options"><button class="quiz-opt" type="button" data-oi="0">day == &quot;Saturday&quot; or &quot;Sunday&quot;</button><button class="quiz-opt" type="button" data-oi="1">day == &quot;Saturday&quot; or day == &quot;Sunday&quot;</button><button class="quiz-opt" type="button" data-oi="2">day == &quot;Saturday&quot; and day == &quot;Sunday&quot;</button><button class="quiz-opt" type="button" data-oi="3">day = &quot;Saturday&quot; or day = &quot;Sunday&quot;</button></div><p class="quiz-msg" hidden></p></div></section>
   <div id="task-slot"></div>
+  <nav class="lesson-next">
+<a class="btn-ghost" href="../index.html#curriculum">All lessons</a><a class="btn-run" href="../index.html#curriculum">Back to curriculum →</a>
+  </nav>
   <div id="report-slot"><a class="report-link" href="mailto:omnipixel3@gmail.com?subject=PyBlueprint%20feedback">Report a mistake or suggest a lesson</a></div>
 </main>
 <script type="module" src="../js/site-header.js"></script>
