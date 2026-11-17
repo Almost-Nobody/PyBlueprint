@@ -68,6 +68,27 @@ function metaBlock(urlPath, title, desc, prefix) {
   return tags.join("\n");
 }
 
+function courseJsonLd() {
+  const data = {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    name: SITE_NAME + " — Python for absolute beginners",
+    description: "A free, interactive Python course for absolute beginners. Ten lessons and a 30-mark exam. Every bracket, quote and comma explained. No accounts, no ads, no cost.",
+    provider: { "@type": "Organization", name: SITE_NAME, sameAs: SITE_URL },
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+    educationalLevel: "Beginner",
+    teaches: "Python programming basics: print, variables, maths, strings, f-strings, input, type conversion, booleans, decisions, logical operators",
+    hasCourseInstance: { "@type": "CourseInstance", courseMode: "online" },
+    hasPart: LESSONS.map((L) => ({
+      "@type": "Course",
+      name: L.title,
+      url: SITE_URL + "/" + lessonUrl(L)
+    }))
+  };
+  return '<script type="application/ld+json">' + JSON.stringify(data).replace(/</g, "\\u003c") + "</script>";
+}
+
 const REPORT_HTML =
   '<div id="report-slot"><a class="report-link" href="mailto:' + esc(REPORT_EMAIL) +
   '?subject=PyBlueprint%20feedback">Report a mistake or suggest a lesson</a></div>';
@@ -363,7 +384,7 @@ export function buildAll() {
   const indexPath = path.join(ROOT, "index.html");
   let index = fs.readFileSync(indexPath, "utf8");
   index = replaceMeta(index, metaBlock("", "PyBlueprint — Learn modern Python from zero",
-    "A free, visual Python course for absolute beginners. Every bracket, quote and comma explained. No accounts, no ads.", ""));
+    "A free, visual Python course for absolute beginners. Every bracket, quote and comma explained. No accounts, no ads.", "") + "\n" + courseJsonLd());
   index = replaceCurriculum(index);
   index = ensureReport(index, "index");
   fs.writeFileSync(indexPath, index, "utf8");
