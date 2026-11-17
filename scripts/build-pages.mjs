@@ -238,6 +238,7 @@ function lessonPage(L) {
     '  <a class="wordmark" href="' + prefix + 'index.html"><img class="logo-mark" src="' + prefix + 'logo.svg" alt="">PyBlueprint</a>\n' +
     '  <nav class="header-nav">\n' +
     '    <a class="nav-link" href="' + prefix + 'index.html#curriculum">Lessons</a>\n' +
+    '    <a class="nav-link" href="' + prefix + 'start.html">Start</a>\n' +
     '    <a class="nav-link" href="' + prefix + 'about.html">About</a>\n' +
     "  </nav>\n" +
     "</header>\n" +
@@ -282,6 +283,7 @@ function startPage() {
     '  <a class="wordmark" href="index.html"><img class="logo-mark" src="logo.svg" alt="">PyBlueprint</a>\n' +
     '  <nav class="header-nav">\n' +
     '    <a class="nav-link" href="index.html#curriculum">Lessons</a>\n' +
+    '    <a class="nav-link" href="start.html">Start</a>\n' +
     '    <a class="nav-link" href="about.html">About</a>\n' +
     "  </nav>\n" +
     "</header>\n" +
