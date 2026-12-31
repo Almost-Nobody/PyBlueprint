@@ -35,7 +35,7 @@ Then open http://localhost:8000 in your browser.
 ## Project structure
 
 ```
-python-teach/
+PyBlueprint/
 ├── index.html
 ├── server.js                # tiny local static server (Node.js) — for testing only
 ├── css/
