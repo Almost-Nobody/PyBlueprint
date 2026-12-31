@@ -1,4 +1,4 @@
-# Python Teach
+# PyBlueprint
 
 A free, static website that teaches modern Python to absolute beginners. Runs in the browser — no backend, no accounts, no paid services.
 
